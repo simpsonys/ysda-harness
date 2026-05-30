@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local scratch
+.screenshot/
+.local/
+.tmp/
+
+# secrets / private data
+.env
+*.key
+*.pem
+secrets/
+private/
+raw-private/
+
+# build artifacts
+build/
+dist/
+out/
+.cache/
