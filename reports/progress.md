@@ -1,6 +1,20 @@
 # YSDA 하네스 적용 진행 보고서 (Progress Report)
 
-본 문서는 `ysda-harness` 표준 저장소의 v2.8.6 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
+본 문서는 `ysda-harness` 표준 저장소의 v2.8.7 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
+
+---
+
+## 스프린트 진행 일지 (2026-05-31) - v2.8.7 업데이트
+
+* **작업 내용:**
+  * 하네스 표준 v2.8.7 동기화 (무결성 및 일관성 강화)
+  * `AGENTS.md` Mirror Marker 도입 및 버전 동기화
+  * `harness-version.json` 메타데이터 구조 개선 (`adoption_depth` 추가)
+  * 저장소 가이드 및 진화 이력 v2.8.7 갱신
+* **검증:**
+  * `harness-version.json` 스키마 준수 확인
+  * `AGENTS.md` 미러 버전 마커 삽입 확인
+* **커밋 메시지:** `chore: update harness artifacts and metadata to v2.8.7`
 
 ---
 

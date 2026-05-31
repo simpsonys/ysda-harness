@@ -1,4 +1,4 @@
-# 저장소 활성 구조 가이드 (Harness Repository Structure Guide v2.8.6)
+# 저장소 활성 구조 가이드 (Harness Repository Structure Guide v2.8.7)
 
 ## 1. 권장 활성 작업 트리 구조
 

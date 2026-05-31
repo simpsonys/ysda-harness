@@ -1,4 +1,4 @@
-# YSDA Harness Common Core v2.8.6
+# YSDA Harness Common Core v2.8.7
 
 > Single source of the reusable, project-neutral, provider-neutral rules shared by both YSDA harness
 > standards (Init and Existing-Project Adoption). Those standards reference sections here as `Common §Cn`
@@ -50,7 +50,8 @@ standards/
   ysda-existing-project-harness-adoption-standard.md
 ```
 
-Version history is carried by Git commits/tags and `docs/harness-evolution-history.md`, not by accumulating
+Version history is carried by Git commits/tags and `doc/harness-evolution-history.md` (an internal doc, so `doc/`
+per §C2; a canonical repo that publishes a hosted site may mirror it under `docs/`), not by accumulating
 `*_v1_*`, `*_v2_*`, and zip copies in the active tree. Historical files may be deleted from the working tree
 after their useful decisions are captured in ADRs/history and the state is preserved by Git.
 
@@ -72,8 +73,9 @@ or update it. A minimal valid shape:
 
 ```json
 {
-  "harness_version": "2.8.6",
+  "harness_version": "2.8.7",
   "applied_mode": "init | adopt | audit | scoped | upgrade | self-hosted",
+  "adoption_depth": "lite | standard | full | null",
   "applied_date": "YYYY-MM-DD",
   "canonical_root": "<git url or local sync path>",
   "common_file": ".ysda-harness/harness-common.md",
@@ -82,12 +84,27 @@ or update it. A minimal valid shape:
   "source_mode": "standards/<selected-mode-standard>.md",
   "common_checksum": "<sha256>",
   "mode_checksum": "<sha256>",
+  "agents_md_mirror_version": "2.8.7",
   "notes": [
     "Project-local snapshot. Update through harness init/adopt/upgrade, not manual edits.",
     "Official Windows command is .\ysdadev.cmd <command>."
   ]
 }
 ```
+
+Field semantics:
+
+- `applied_mode` is the **lifecycle operation** the agent performed: `init` (greenfield, Init standard),
+  `adopt`/`audit`/`scoped` (Existing-Project standard), `upgrade` (re-sync an existing harness to a newer
+  canonical), `self-hosted` (the canonical `ysda-harness` repo applying itself per §C30).
+- `adoption_depth` records the Existing-Project **depth mode** (§E3) when `applied_mode` is `adopt`: `lite`,
+  `standard`, or `full`. For `audit`/`scoped` the depth equals the mode and `adoption_depth` is `null`. For
+  `init`/`upgrade`/`self-hosted` it is `null`. This keeps the two axes (operation vs depth) from colliding.
+- `agents_md_mirror_version` records which canonical Common version was last mirrored into `AGENTS.md` (§C4,
+  §C31). When it lags `harness_version`, the runtime Work Cycle / Closure Gate text in `AGENTS.md` is stale and
+  must be re-mirrored. The agent stamps this on every init/adopt/upgrade. See §C4 mirror-marker rule.
+- **Scoped sidecar (§E10):** in an unowned/handoff bundle, redact or omit `canonical_root`, `source_common`,
+  and `source_mode` if they would leak internal infrastructure paths (Common §C20).
 
 Discipline:
 
@@ -113,6 +130,12 @@ During normal work the agent reads only: `AGENTS.md`, `workflow/STATUS.md`, the 
 task-specific skills when needed. Read the full standard only at init/adopt/upgrade or on explicit request.
 
 Runtime-critical workflow must be mirrored into `AGENTS.md`. The standards remain bootstrap/reference documents, but rules required for every coding session — especially the Runtime Work Cycle (§C31), task closure (§C9), git safety (§C20), and compact output (§C19) — must be summarized in `AGENTS.md` during init/adopt/upgrade. Daily prompts stay short because the agent reads `AGENTS.md`, not the full standard.
+
+**Mirror marker (drift detection).** The mirrored runtime block in `AGENTS.md` must open with a version marker
+comment, e.g. `<!-- ysda-runtime-mirror: Common v2.8.7 (C31/C9/C20/C19) -->`, and the same version must be
+recorded as `agents_md_mirror_version` in `harness-version.json` (§C3). On init/adopt/upgrade the agent compares
+this marker against `harness_version`; if they differ, the `AGENTS.md` runtime section is stale and must be
+re-mirrored before relying on it. This makes the mirror versioned instead of silently rotting across upgrades.
 
 ## C5. User-facing language
 
@@ -195,7 +218,10 @@ decision → ADR, leave a link. ≤ ~5 entries/session. Format `날짜 / Q / A·
 ## C12. ID allocation
 
 Numbered artifacts (spec/adr/task/QS/TC/eval): scan dir, allocate `max+1`. No reuse, renumber, or gap-filling.
-On suspected collision, stop and report.
+On suspected collision, stop and report. **Multi-agent (§C6):** `max+1` is not race-safe across parallel
+sessions, so concurrent agents must serialize ID allocation — reserve the ID by creating the file stub (or a
+placeholder entry in `artifact-registry.md`) before doing the work, and on a detected duplicate ID, stop and
+report rather than auto-renumber.
 
 ## C13. Quality Bar Lite
 
@@ -495,17 +521,11 @@ Use only commands declared in the project-local devtool contract or documented p
 
 ### 5. Close artifacts before commit
 
-Before local commit:
+Before any commit that claims a task/checkpoint/milestone is complete, run the **Artifact Closure Gate (§C9)** —
+that gate is the single source for closure steps (Task → ADR → Status → Traceability → Stage & Inspect). Do not
+maintain a separate closure checklist here; follow §C9 so the two never drift.
 
-```text
-Update task DoD/status
-Update STATUS
-Update progress/eval if validation happened
-Update artifact-registry / traceability only when new durable artifacts or test mappings were added
-Check staged file list
-```
-
-Task closure must happen before commit, not after commit/amend.
+Task and ADR closure must happen before commit, not after commit/amend.
 
 ### 6. Commit locally only when coherent
 
@@ -526,6 +546,14 @@ Do not paste full diffs, logs, or long restatements unless needed to diagnose a 
 ## Changelog
 
 ```text
+v2.8.7 — consistency / traceability / maintainability pass (cross-file integrity fixes).
+  C3: added `agents_md_mirror_version` + `adoption_depth` to version.json; documented applied_mode semantics and the `self-hosted` (§C30) operation; required Scoped redaction of canonical_root/source paths.
+  C4: added the AGENTS.md runtime mirror version-marker rule so mirror drift across upgrades is detectable.
+  C9/C31: removed the duplicate closure checklist — C31 step 5 now references the single §C9 Artifact Closure Gate (added explicit ADR closure to the runtime path).
+  C12: added multi-agent ID-reservation rule (max+1 is not race-safe).
+  C2/C3: fixed doc/ vs docs/ — harness-evolution-history.md lives under `doc/` (docs/ is hosted-site only).
+  synced Init (I2/I5) and Existing-Project (E2/E3/E9/E10/E11/E13) to these fixes.
+
 v2.8.6 — added runtime workflow and artifact closure gate.
   added C31: Runtime Work Cycle mirrored into AGENTS.md so owner prompts stay short.
   updated C4/C13: runtime-critical workflow and Artifact Closure Gate mirrored in AGENTS.md.

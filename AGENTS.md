@@ -1,6 +1,6 @@
 # YSDA Harness Agent Runtime Rules
 
-We are in the YSDA Harness v2.8.6 canonical repository (`ysda-harness`).
+We are in the YSDA Harness v2.8.7 canonical repository (`ysda-harness`).
 
 ## Rules of Engagement
 
@@ -11,6 +11,7 @@ We are in the YSDA Harness v2.8.6 canonical repository (`ysda-harness`).
 5. **No remote push**: Never run `git push` without explicit owner approval. Remote push is strictly forbidden.
 6. **No data deletion**: No data or migration-path deletion without a written ADR.
 
+<!-- ysda-runtime-mirror: Common v2.8.7 (C31/C9/C20/C19) -->
 ## Runtime Work Cycle
 
 Daily prompts are intentionally short. For normal work, follow this cycle:

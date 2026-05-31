@@ -1,6 +1,6 @@
-# YSDA Existing Project Harness Adoption Standard v2.8.6
+# YSDA Existing Project Harness Adoption Standard v2.8.7
 
-> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.6**
+> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.7**
 > (`ysda-harness-common.md`), referenced as `Common §Cn`. This file holds only adoption-specific behavior.
 > First goal is **visibility, not refactoring.** Primary mode for company work and pre-AGENTS.md projects.
 > Bootstrap/reference document — not loaded during normal work (Common §C4).
@@ -23,7 +23,11 @@ harness a burden.
 
 ## E2. `.ysda-harness/` for adoption
 
-Apply Common §C3 with `applied_mode` ∈ `adopt`/`audit`/`scoped`/`upgrade`.
+Apply Common §C3 with `applied_mode` ∈ `adopt`/`audit`/`scoped`/`upgrade`. Record the §E3 **depth** separately
+in `adoption_depth`: a Lite/Standard/Full run uses `applied_mode="adopt"` with `adoption_depth` =
+`lite`/`standard`/`full`; an Audit run uses `applied_mode="audit"` (`adoption_depth=null`); a Scoped run uses
+`applied_mode="scoped"` (`adoption_depth=null`). This keeps the operation axis and the depth axis from colliding
+(Common §C3). The agent also stamps `agents_md_mirror_version` (Common §C4/§C3).
 
 Default project-local form:
 
@@ -64,7 +68,11 @@ reports/progress.md  reports/qna-log.md
 ```
 
 Audit adds: `arch/legacy-architecture-review.md`, `workflow/adr-candidates.md`,
-`quality/technical-debt-register.md`, `maintenance/repo-hygiene-report.md`. `AGENTS.md` must include a compact Runtime Work Cycle section mirrored from Common §C31. Existing-project adoption should not rely on long owner prompts for closure discipline; artifact closure must be part of the runtime workflow. **Do not create generic durable implementation plan files such as `implementation_plan.md` or generic `plan.md`.** Don't create
+`quality/technical-debt-register.md`, `maintenance/repo-hygiene-report.md`. `AGENTS.md` must include a compact Runtime Work Cycle section mirrored from Common §C31, carrying the Common
+version marker (§C4) with `agents_md_mirror_version` stamped in version.json. Existing-project adoption should
+not rely on long owner prompts for closure discipline; artifact closure must be part of the runtime workflow
+(Common §C9 Artifact Closure Gate, which is also the single source for the generic-plan-file ban — no
+`implementation_plan.md` / generic `plan.md`). Don't create
 spec/test-cases/traceability/final-architecture unless the next milestone needs them. Apply Common §C7/§C8/§C16
 only to **new** work going forward.
 
@@ -118,7 +126,10 @@ debt-register; surfaced as a single glance queue in STATUS:
 ```
 
 Triggers: next milestone start, before release, when touching the area, owner-initiated (no time-based
-nagging). Never blocks the current milestone unless it rises to an active blocker (§E6).
+nagging). Never blocks the current milestone unless it rises to an active blocker (§E6). To avoid a silent
+graveyard when a trigger never fires, do a single lightweight sweep at each release/milestone boundary: list
+checkpoints whose area was never revisited and ask the owner once to keep / promote / drop each — still no
+recurring nagging.
 
 ## E10. Scoped mode — large / company slice
 
@@ -133,10 +144,13 @@ not host-repo files.
    ```
 3. **Read-only / no-commit default**; if commit allowed, branch/fork + explicit approval only.
 4. **Confidentiality** (Common §C20): don't copy host code out / send externally without approval; redact
-   identifiers/secrets in the bundle.
+   identifiers/secrets in the bundle, including `harness-version.json` `canonical_root`/`source_common`/
+   `source_mode` if they expose internal infrastructure paths.
 5. **Scoped discovery** (§E7 + boundary lenses).
 6. **Shareable deliverable** — self-contained for a colleague; analyze and hand off, don't fix; unknowns →
-   `open-questions.md`. Caps still apply (5 candidates, 10 debt).
+   `open-questions.md`. Caps still apply (5 candidates, 10 debt). The Korean-first default (Common §C5) is an
+   owner-facing convention; if the bundle will be handed to a non-Korean colleague, the Scoped bundle may be
+   written in the colleague's language so the handoff stays self-contained.
 
 ## E11. ysdadev adoption — map, don't rewrite
 
@@ -155,8 +169,8 @@ Do not install or depend on a global/portfolio `ysdadev`. If a legacy global `ys
 local wrapper, remove/rename it or document that official commands use `.\ysdadev.cmd` / `./ysdadev` only.
 Bare `ysdadev ...` is a local shell convenience, not the project contract.
 
-Scoped mode: expose only read-only verbs (`info`/`list`/`doctor`/`status`); never wire
-install/run/device/migration into a repo you don't own.
+Scoped mode: expose only read-only verbs defined in Common §C25 (`info`/`list`/`doctor`, plus a read-only
+`release verify` if it touches nothing); never wire install/run/device/migration into a repo you don't own.
 
 ## E12. current-architecture snapshot
 
@@ -175,7 +189,7 @@ else legacy debt → record as checkpoint (§E9) and continue
 
 Don't pause the project because the audit found old problems. Before running, answer: Project/slice; purpose/
 question; Mode; Owned repo? (Scoped: often No); modify code? (No default); change deps? (No); push? (No);
-legacy debt blocking? (No unless active risk). When adoption work or follow-up implementation creates a completion commit, apply Common §C31 Runtime Work Cycle and Common §C9 Artifact Closure Gate before committing. **Do not create generic durable implementation plan files such as `implementation_plan.md` or generic `plan.md`.** Do not use commit/amend as the normal way to fix stale task state.
+legacy debt blocking? (No unless active risk). When adoption work or follow-up implementation creates a completion commit, apply Common §C31 Runtime Work Cycle and Common §C9 Artifact Closure Gate before committing (§C9 is also the single source for the generic-plan-file ban — no `implementation_plan.md` / generic `plan.md`). Do not use commit/amend as the normal way to fix stale task state.
 
 
 ## E14. CI/CD adoption — observe, map, then improve
@@ -230,6 +244,13 @@ legacy debt는 active blocker가 아니면 Checkpoint(§E9). dependency 추가·
 
 ## Changelog
 ```text
+v2.8.7 — synced to Common v2.8.7 integrity pass.
+  E2/E3: record §E3 depth in `adoption_depth`; Lite/Standard/Full → applied_mode="adopt" + depth, so the operation/depth axes no longer collide (Common §C3).
+  E4/E13: AGENTS.md runtime mirror must carry the Common version marker (§C4); the generic-plan-file ban now references the single Common §C9 source instead of restating it.
+  E9: added a release/milestone checkpoint sweep so checkpoints whose trigger never fires don't rot silently.
+  E10: redact version.json source paths in Scoped bundles; allow a non-Korean bundle language for colleague handoff.
+  E11: fixed the undefined `status` verb to the Common §C25 read-only set (`info`/`list`/`doctor` + read-only `release verify`).
+
 v2.8.6 — references Common Runtime Work Cycle.
   updated E4/E13: existing-project adoption must mirror Common C31 into AGENTS.md and apply Artifact Closure Gate before completion commits.
   updated E4/E13: explicitly banned generic durable implementation plan files.
