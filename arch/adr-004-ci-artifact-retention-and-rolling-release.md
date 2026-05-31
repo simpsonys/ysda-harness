@@ -1,46 +1,57 @@
-# ADR-004 — CI Artifact Retention + Rolling Latest Release Policy
+# ADR-004 — CI/CD 빌드 산출물 보존 한계 및 최신 배포 채널 아키텍처
 
-Status: Accepted
+Status: Accepted  
 Date: 2026-05-31
 
-## Decision brief
+---
 
-Recommended: Treat CI artifacts as temporary diagnostics and release assets as the stable owner download surface.
+## 1. 결정 요약 (Decision Brief)
 
-Why: Projects that produce APKs/installers/static bundles can exhaust CI artifact storage or lose useful builds if retention is unmanaged.
+* **추천안:** CI 파이프라인(예: GitHub Actions)에서 가동하는 자동 빌드 결과물(Artifact)의 기본 보존 기한을 단기(3~7일)로 극도로 제한하고, 소유자가 다운로드받아야 하는 최종 산출물은 롤링 배포 채널(Rolling Release) 또는 태그 릴리즈(Tagged Release) 에셋으로 이원화 관리합니다.
+* **근거:** 매 빌드마다 APK, Wheel, Zip 아카이브 등 대용량 산출물을 클라우드 영구 저장소에 전부 누적 보존할 경우, 스토리지 스케일 압박 및 비용이 급격하게 발생하며, 최신 빌드를 추적하는 마찰(Friction)이 계속 높아집니다.
+* **소유자 조치:** 아키텍처 방향성에 대한 추가 의견이 없다면 별도의 작업이 필요하지 않습니다.
 
-Owner action: No action required unless the owner wants to revise the harness direction.
+---
 
-## Context
+## 2. 발생 배경 및 컨텍스트 (Context)
 
-YSDA Notify Capture needed GitHub Actions APK builds with short artifact retention and a rolling latest release so the newest APK remains available without accumulating long-lived CI artifacts.
+프로젝트 빌드가 성공할 때마다 대용량 배포판 바이너리가 지속적으로 보존 대장에 업로드됩니다. 이는 디버깅이나 문제 추적 단계에서는 유용하나, 단순히 "최신 빌드를 즉시 사용하고 싶다"는 일상적인 유스케이스에서는 소유자가 어떤 빌드가 진짜 완성작인지 알 수 없게 만들고 저장소 스토리지 용량을 급격하게 낭비하는 폐단이 있었습니다.
 
-## Decision drivers
+---
 
-- Keep the harness reusable across projects and AI services.
-- Reduce repeated owner prompting and command memorization.
-- Avoid drift between similar standards.
-- Preserve important rationale without keeping noisy historical files forever.
-- Keep daily runtime context small.
+## 3. 의사결정 동기 및 드라이버 (Decision Drivers)
 
-## Options considered
+* 클라우드 리소스 및 스토리지 용량의 효율적 절약.
+* "최신 빌드 확보" 프로세스의 소유자 마찰 극소화.
+* 배포용 릴리즈 바이너리와 개발 도중의 중간 디버그 바이너리의 완벽한 성격 분리.
+* 로컬 `ysdadev build`와의 확실한 일치성 제공.
 
-| Option | Storage pressure | Latest build availability | Complexity | Result |
-|---|---:|---:|---:|---|
-| Long-lived Actions artifacts | High | Medium | Low | Rejected |
-| Short artifacts only | Low | Low | Low | Insufficient |
-| Short artifacts + rolling latest release | Low | High | Medium | Accepted |
+---
 
-## Decision
+## 4. 고려된 대안 대조군 비교 (Options Considered)
 
-Harness Common includes a project-neutral CI/CD artifact retention rule. Android APKs are an example, not the only target. Signing/secrets/deploy remain owner-gated.
+| 대안 후보 | 스토리지 비용 위험도 | 최신 빌드 접근성 | 빌드 이력 추적 안정성 | 최종 결과 |
+|---|---|---|---|---|
+| **모든 CI 빌드 산출물 영구 누적 보존** | 매우 높음 | 보통 (선택 혼선) | 매우 높음 | 반려 |
+| **CI 스토리지 미사용 (로컬 빌드 전용)** | 없음 | 낮음 (자동화 부재) | 낮음 | 반려 |
+| **단기 보존 + 최신 롤링 릴리즈 아카이빙** (추천) | **매우 낮음** | **매우 높음** (항상 최신) | **높음** (안정 릴리즈 분리) | **승인 (Accepted)** |
 
-## Consequences
+---
 
-- Personal/internal tools can keep latest build available without growing artifact storage.
-- Public releases still need versioned tags and release notes.
-- Unsigned release artifacts must not be called install-pass.
+## 5. 최종 결정 (Decision)
 
-## Follow-up
+GitHub Actions 등 CI 상에서 실행되는 개별 PR 및 커밋 단위의 빌드 산출물은 진단용 임시물로 한정하고 `retention-days: 3` (또는 최대 7일)을 적용해 자동 영구 삭제되게 조치합니다. 소유자용 메인 채널에는 `latest` 또는 `nightly` 라는 이름의 롤링 배포판(Rolling Release Channel)을 생성하여 기존 자산을 매번 신규 덮어쓰기 방식으로 갱신 보존하며, 최종 릴리즈는 정규 버전 태그를 지정해 영구 분리 배포합니다.
 
-- Add CI/CD only after local `ysdadev build` works, unless CI is the explicit validation goal.
+---
+
+## 6. 기대 효과 및 Consequences
+
+* 불필요하게 클라우드 저장 공간을 점유하던 낡은 빌드 찌꺼기가 주기적으로 자동 소거됩니다.
+* 소유자는 빌드 히스토리를 뒤질 필요 없이, 롤링 릴리즈 경로만 참조하여 언제든 작동하는 가장 신선한 최신 빌드를 즉시 다운로드할 수 있습니다.
+* 개인 인증 토큰 및 민감 서명 시크릿은 커밋에서 엄격히 배제되며, 로컬 `ysdadev build release` 명령어와 온전하게 연동됩니다.
+
+---
+
+## 7. 후속 조치 (Follow-up)
+
+* 신규 개발 파이프라인 설계 시 본 단기 보존과 롤링 릴리즈 이원화 정책을 CI 설계 가이드라인의 필수 원칙(Common §C29)으로 준수합니다.

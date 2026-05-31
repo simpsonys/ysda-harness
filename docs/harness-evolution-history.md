@@ -1,40 +1,47 @@
-# YSDA Harness Evolution History
+# YSDA 하네스 진화 이력 (Harness Evolution History)
 
-This is a readable summary of major harness direction changes. Detailed historical file content should live in Git history, not as active duplicate templates.
+본 문서는 YSDA 하네스의 주요 설계 방향성 변화를 요약한 가독성 중심의 기록입니다. 구체적인 과거 시점의 파일 내용들은 활성 작업 트리를 어지럽히지 않고 Git 커밋 이력을 통해 안전하게 관리됩니다.
 
-## v2.6 — lifecycle foundation
+---
 
-- Established the core lifecycle: runtime context, roles/IO contract, spec/ADR/task rules, quality bar, traceability, test/evaluation gate, compact output, git/external-data safety, provider routing, and initial DevTool vocabulary.
-- Key idea: AI work must leave reviewable traces, not just code.
+## v2.6 — 수명 주기 기초 (Lifecycle Foundation)
+* **주요 내용:** AI 협업 수명 주기의 뼈대를 최초 확립했습니다. 에이전트 런타임 규칙 파일(`AGENTS.md`), 역할 경계 계약서(ROLES/IO-CONTRACT), Spec/ADR/Task 작성 규칙, 품질 기준선(Quality-bar), 요구사항 추적 격자 표, 수동 검증 체크리스트 및 DevTool의 명령어 규격을 정의했습니다.
+* **핵심 철학:** AI 지원 개발물은 단순 코드 결과물뿐 아니라, 그 뒤에 숨겨진 **추적 가능한 결정 기록**을 반드시 저장소에 남겨두어야 한다는 것입니다.
 
-## v2.7 — execution-friction tuning
+---
 
-- Added Fast MVP exception for low-blast-radius personal projects.
-- Clarified that user-visible milestones should remain large while tasks stay rollbackable.
-- Reduced concept/Q&A capture noise.
-- Rejected a default portfolio-level DevTool orchestrator; preferred project-local adapters.
+## v2.7 — 실행 마찰력 튜닝 (Execution-Friction Tuning)
+* **주요 내용:** 낮은 위험도의 개인용 소규모 프로젝트를 개발할 때 생산성이 저하되는 현상을 막기 위해 **Fast MVP** 예외 규정을 전격 도입했습니다.
+* **조정 사항:**
+  * 사용자 체감 마일스톤은 굵직하게 가져가고, 개별 커밋/롤백 단위인 Task는 작게 분할하여 실행 마찰을 완화했습니다.
+  * 불필요하게 늘어지는 개념 문서화와 Q&A 기록을 정제하여 소음을 낮췄습니다.
+  * monorepo 전체를 관장하는 무거운 글로벌 DevTool 오케스트레이터 방식을 지양하고, 개별 프로젝트 로컬 어댑터 구조를 권장하기 시작했습니다.
 
-## v2.8.2 — Common/mode split
+---
 
-- Extracted shared rules into Common Core.
-- Init and existing-project adoption became lifecycle-specific mode adapters.
-- Goal: prevent drift between two mostly duplicated standards.
+## v2.8.2 — Common Core와 Mode 어댑터 분리
+* **주요 내용:** 공통으로 적용되는 규칙들을 `ysda-harness-common.md` (Common Core)로 한곳에 추출했습니다.
+* **의의:** Greenfield 신규 초기화용(`Init`) 표준과 기존 프로젝트 retrofitting용(`Adoption`) 표준이 서로 중복되면서 발생하는 문서 관리상의 불일치(Drift) 문제를 근본적으로 해결했습니다.
 
-## v2.8.3 — project-local ysdadev and global command retirement
+---
 
-- Formalized project-local `ysdadev` as owner-facing façade.
-- Retired global/portfolio-level `ysdadev` because it shadowed project-local wrappers.
-- Official command on Windows is `.\ysdadev.cmd <command>`.
+## v2.8.3 — 프로젝트 로컬 ysdadev 정착 및 글로벌 퇴출
+* **주요 내용:** 개별 프로젝트 단위의 로컬 `ysdadev`를 공식 인터페이스(Façade)로 공식화했습니다.
+* **의의:** 기존 글로벌 포트폴리오 수준의 `ysdadev` 도구가 개별 프로젝트 내부 래퍼 명령어를 가려버리는(Command Shadowing) 혼선을 원천적으로 방지하기 위해 글로벌 퇴출 결정을 내렸습니다. Windows에서의 공식 명시적 실행 명령어는 `.\ysdadev.cmd <command>`로 통일되었습니다.
 
-## v2.8.4 — CI/CD artifact retention and release asset policy
+---
 
-- Added project-neutral CI/CD build artifact retention rules.
-- Treated Actions artifacts as temporary diagnostics and release assets as the stable owner/download surface.
-- Generalized Android `build release` / `install release` into profile/variant semantics.
+## v2.8.4 — CI/CD 빌드 산출물 보존 및 릴리즈 규칙 추가
+* **주요 내용:** 프로젝트 성격에 따른 범용적인 CI/CD 빌드 산출물(Artifact) 보존 정책을 설계했습니다.
+* **조정 사항:**
+  * GitHub Actions 등에서 생성되는 대용량 빌드 파일은 진단용 임시 보존(3~7일)으로 처리하고, 안정적인 다운로드는 릴리즈 에셋(Release Asset)을 통해 관리하도록 이원화했습니다.
+  * 안드로이드의 `debug`/`release`로 한정되어 있던 CLI 규격을 범용적인 프로파일/배포판 규격으로 승격시켜 일반 프로젝트도 동일한 혜택을 받도록 범용화했습니다.
 
-## v2.8.5 — simplified operations and self-hosting
+---
 
-- Removed default flat bundle generation from the normal operating model.
-- Project snapshots now use two files: `harness-common.md` + `harness-mode.md`.
-- Agent creates/updates `harness-version.json`; owner should not maintain it manually.
-- Canonical harness repo keeps current active standards only; version history is Git commits + ADRs.
+## v2.8.5 — 운영 모델 단순화 및 자체 호스팅
+* **주요 내용:** 인공지능 성능 향상에 맞춰, 불필요한 단일 파일 번들링(Flat Bundle) 생성을 표준 프로세스에서 제외했습니다.
+* **의의:**
+  * 로컬 프로젝트 하네스는 `harness-common.md`와 `harness-mode.md` 두 개의 명확한 파일 스냅샷으로만 이원화하여 직관성을 높였습니다.
+  * 에이전트가 `.ysda-harness/harness-version.json` 메타데이터를 자동 갱신하도록 규칙을 명시했습니다.
+  * 본 표준 저장소 자체는 과거 불필요한 버전별 백업(v1_3, v2_4, zip 등)을 활성 작업 트리에서 깨끗이 지우고, 버전 이력은 Git 히스토리와 ADR 및 본 문서로 단일화했습니다.

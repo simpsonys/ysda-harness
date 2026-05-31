@@ -1,46 +1,57 @@
-# ADR-001 — Common Core + Mode Adapter Split
+# ADR-001 — Common Core 및 Mode 어댑터 분리 구조 설계
 
-Status: Accepted
+Status: Accepted  
 Date: 2026-05-31
 
-## Decision brief
+---
 
-Recommended: Use one common rules document plus thin init/adoption mode adapters.
+## 1. 결정 요약 (Decision Brief)
 
-Why: Shared rules had begun to duplicate across init and existing-project adoption; separating them prevents drift.
+* **추천안:** 공통 코어 규칙(Common Core Rules)을 단일 파일로 정의하고, 수명 주기별로 얇은 초기화(Init) 및 적용(Adoption) 어댑터 스펙을 분리합니다.
+* **근거:** 신규 프로젝트 초기화 문서와 기존 프로젝트 적용 문서 간의 동일 규칙 중복이 늘어나면서 양 문서의 관리적 불일치(Drift) 리스크가 증가했습니다.
+* **소유자 조치:** 아키텍처 방향성에 대한 추가 의견이 없다면 별도의 작업이 필요하지 않습니다.
 
-Owner action: No action required unless the owner wants to revise the harness direction.
+---
 
-## Context
+## 2. 발생 배경 및 컨텍스트 (Context)
 
-Init and adoption standards both need Compact Output, ADR format, quality-bar, external-data gates, Code Assist routing, and ysdadev rules. Keeping two full copies made every future improvement error-prone.
+프로젝트 초기화(Init) 표준과 프로젝트 적용(Adoption) 표준 모두 일률적으로 간결한 출력(Compact Output), ADR 규격, 품질 기준(Quality-bar), 개인 정보 격리, 그리고 로컬 래퍼 명령어 규정을 공유해야 했습니다. 이를 양쪽 문서에 중복 기술함으로 인해 향후 개선 사항이 발생할 때마다 양 문서가 어긋나는 심각한 관리 마찰을 야기했습니다.
 
-## Decision drivers
+---
 
-- Keep the harness reusable across projects and AI services.
-- Reduce repeated owner prompting and command memorization.
-- Avoid drift between similar standards.
-- Preserve important rationale without keeping noisy historical files forever.
-- Keep daily runtime context small.
+## 3. 의사결정 동기 및 드라이버 (Decision Drivers)
 
-## Options considered
+* 하네스 규격이 여러 프로젝트와 다양한 AI 코딩 모델 환경에서 통용 가능한 보편성을 유지해야 함.
+* 소유자의 프롬프트 피로감과 복잡한 명령어 암기 마찰 최소화.
+* 유사 규격 간의 관리 불일치(Drift) 예방.
+* 과거 템플릿의 장황함을 줄여 일상적인 런타임 토큰 소모를 최소화.
 
-| Option | Drift risk | AI usability | Maintenance | Result |
-|---|---:|---:|---:|---|
-| One giant standard | Low | Medium | Medium | Too broad for mode-specific work |
-| Two duplicated standards | High | High | Low initially | Rejected due to drift |
-| Common + mode adapters | Low | High | Medium | Accepted |
+---
 
-## Decision
+## 4. 고려된 대안 대조군 비교 (Options Considered)
 
-Maintain `standards/ysda-harness-common.md` as the only source of shared rules. Keep init/adoption files limited to lifecycle-specific behavior.
+| 대안 후보 | 불일치(Drift) 위험도 | AI 가독성 및 효율 | 장기 유지보수성 | 최종 결과 |
+|---|---|---|---|---|
+| **하나의 거대한 통합 표준서** | 매우 낮음 | 보통 (너무 방대함) | 보통 | 보류 |
+| **두 개의 완벽히 중복된 표준서** | 매우 높음 | 높음 (개별 인지 우수) | 매우 낮음 | 반려 |
+| **Common 코어 + Mode 어댑터 분리** (추천) | **매우 낮음** | **매우 높음** (토큰 효율 극대화) | **높음** (단일 지점 수정) | **승인 (Accepted)** |
 
-## Consequences
+---
 
-- Future shared-rule changes happen in one place.
-- Mode files stay short and easier to review.
-- Agent prompts can still be short because mode files reference Common sections.
+## 5. 최종 결정 (Decision)
 
-## Follow-up
+모든 프로젝트 공통의 중립적 핵심 규칙은 `standards/ysda-harness-common.md` 단 한 곳에서만 관리합니다. Greenfield 초기화(`Init`) 및 갈색 필드 Retrofitting(`Adoption`) 표준은 각각의 고유한 흐름과 수명 주기별 행동 지침만 담는 얇은 어댑터 구조로 분리 유지합니다.
 
-- When a new lifecycle appears, add another mode adapter rather than copying Common.
+---
+
+## 6. 기대 효과 및 Consequences
+
+* 향후 하네스 공통 규칙 변경이 필요할 때 단 한 곳(Common Core)만 편집하면 됩니다.
+* 수명 주기 어댑터 파일들이 극도로 슬림해져 소유자 검토가 매우 단순해집니다.
+* 에이전트가 공통 기준의 특정 조항(예: Common §Cn)을 간결하게 지칭할 수 있어 프롬프트가 단축됩니다.
+
+---
+
+## 7. 후속 조치 (Follow-up)
+
+* 향후 감사(Audit)나 다른 특수 용도의 수명 주기가 추가될 경우, Common Core를 다시 복사하지 않고 새로운 얇은 Mode 어댑터만 정의해 붙입니다.

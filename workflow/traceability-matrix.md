@@ -1,12 +1,12 @@
-# YSDA Harness Traceability Matrix
+# YSDA 하네스 요구사항 추적성 매트릭스 (Traceability Matrix)
 
-Every important requirement has a design decision and a test, preventing developer drift (Common §C14).
+Common §C14 가이드라인에 따라 모든 핵심 요구사항 및 아키텍처 의사결정이 누락되지 않고 완벽하게 검증(Test)되었는지를 단 한 눈에 투명하게 관리합니다.
 
-| Feature / Goal | Spec | ADR | Quality Bar | Test Case | Status |
+| 요구사항 / 아키텍처 마일스톤 | 명세서 (Spec) | 결정서 (ADR) | 품질 기준 (Quality Bar) | 테스트 케이스 (Test Case) | 상태 (Status) |
 |---|---|---|---|---|---|
-| Core/Adapter Split | None (Trivial) | [ADR-001](../arch/adr-001-common-core-and-mode-adapters.md) | Simplicity | None | Passed |
-| Local Façade | None (Trivial) | [ADR-002](../arch/adr-002-project-local-ysdadev-facade.md) | Reproducibility | Local doctor/check | Passed |
-| Two-File Snapshot | None (Trivial) | [ADR-003](../arch/adr-003-two-file-snapshot-no-default-flat-bundle.md) | Maintainability | None | Passed |
-| CI Retention Rules | None (Trivial) | [ADR-004](../arch/adr-004-ci-artifact-retention-and-rolling-release.md) | Simplicity | None | Passed |
-| Clean Repository | None (Trivial) | [ADR-005](../arch/adr-005-git-history-over-versioned-file-hoarding.md) | Maintainability | `ysdadev check` template | Passed |
-| Self-Adoption | None (Trivial) | [ADR-006](../arch/adr-006-self-apply-harness-to-canonical-repo.md) | Simplicity | `ysdadev check` files | Passed |
+| **Core/어댑터 분리** | 해당 없음 (단순화) | [ADR-001](../arch/adr-001-common-core-and-mode-adapters.md) | Simplicity (간결성) | 해당 없음 | Passed |
+| **프로젝트 로컬 래퍼 구축** | 해당 없음 (단순화) | [ADR-002](../arch/adr-002-project-local-ysdadev-facade.md) | Reproducibility (재현성) | 로컬 `doctor`/`check` 실행 검증 | Passed |
+| **2파일 로컬 스냅샷 포맷** | 해당 없음 (단순화) | [ADR-003](../arch/adr-003-two-file-snapshot-no-default-flat-bundle.md) | Maintainability (유지보수성) | 해당 없음 | Passed |
+| **CI 산출물 임시 보존** | 해당 없음 (단순화) | [ADR-004](../arch/adr-004-ci-artifact-retention-and-rolling-release.md) | Simplicity (간결성) | 해당 없음 | Passed |
+| **저장소 클러터 백업 제거** | 해당 없음 (단순화) | [ADR-005](../arch/adr-005-git-history-over-versioned-file-hoarding.md) | Maintainability (유지보수성) | `ysdadev check` 클러터 탐지 | Passed |
+| **본 레포 자체 하네스 적용** | 해당 없음 (단순화) | [ADR-006](../arch/adr-006-self-apply-harness-to-canonical-repo.md) | Simplicity (간결성) | `ysdadev check` 구성 요소 체크 | Passed |

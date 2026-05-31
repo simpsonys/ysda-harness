@@ -1,28 +1,33 @@
-# YSDA Harness Reorganization Progress Report
+# YSDA 하네스 적용 진행 보고서 (Progress Report)
 
-Tracks the timeline and completion status of our self-adoption of YSDA Harness v2.8.5.
+본 문서는 `ysda-harness` 표준 저장소의 v2.8.5 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
 
-## Reorganization Journal (2026-05-31)
+---
 
-### Phase 0: Plan & Staging (완료)
-- [x] Extracted `ysda_harness_v2_8_5_package.zip` into `temp_unzip/` for detailed research.
-- [x] Created `implementation_plan.md` artifact outlining the cleanup.
-- [x] Updated `.gitignore` to exclude `temp_unzip/` and the zip file.
-- [x] Staged all untracked files and made a local baseline snapshot commit:
-  - Commit hash: `a2418c0`
-  - Message: `chore: snapshot harness workspace before v2.8.5 cleanup`
+## 스프린트 진행 일지 (2026-05-31)
 
-### Phase 1: Standards Deployment (완료)
-- [x] Copied versionless active standards: `ysda-harness-common.md`, `ysda-project-init-harness-standard.md`, `ysda-existing-project-harness-adoption-standard.md` to `standards/`.
-- [x] Copied evolution history and structure guides to `docs/`.
-- [x] Updated root `README.md` to point to the new standard files.
+### Phase 0: 계획 및 사전 작업 (완료)
+* [x] `ysda_harness_v2_8_5_package.zip` 임시 해제 후 세부 검토 수행.
+* [x] 현지화 및 배포를 위한 `implementation_plan.md` 및 `task.md` 수립.
+* [x] 임시 디렉터리 제외를 위해 `.gitignore` 파일 보강.
+* [x] 정리 전 전체 템플릿 역사를 로컬 Git에 반영하기 위해 안전 스냅샷 베이스라인 커밋 생성:
+  * 커밋 메시지: `chore: snapshot harness workspace before v2.8.5 cleanup`
 
-### Phase 2: Runtime Rules & Workflows (진행 중)
-- [x] Created `AGENTS.md` specifying rules of engagement.
-- [x] Created dashboard `workflow/STATUS.md` in Korean-first format.
-- [x] Created roles definition `workflow/ROLES.md`.
-- [x] Created hand-off contract `workflow/IO-CONTRACT.md`.
-- [x] Created `workflow/artifact-registry.md`.
-- [x] Created `workflow/traceability-matrix.md`.
-- [x] Created `quality/quality-bar.md`.
-- [/] Creating progress logs and Q&A log.
+### Phase 1: 하네스 규격 배치 및 활성 트리 구성 (완료)
+* [x] 영어 canonical standards 배치 완료 (`ysda-harness-common.md` 등 3개 문서).
+* [x] `ysdadev.cmd` 및 `ysdadev` 로컬 래퍼, `scripts/ysdadev.py` 검증 도구 구현 완료.
+* [x] 구버전 `templates/` 백업 파일 찌꺼기 및 구형 프롬프트 파일 완벽하게 제거 및 활성 트리 정돈.
+
+### Phase 2: 소유자용 문서 한글 현지화 (완료)
+* [x] `AGENTS.md` 파일 수동 확인 및 영어 고정 수립 완료.
+* [x] `README.md` 한글화 및 상단 1줄 영문 요약 추가 완료.
+* [x] `docs/` 하위 가이드 문서 5개 한글 현지화 완료 (`quickstart.md`, `project-start-method.md` 등).
+* [x] `workflow/` 하위 제반 대시보드 문서 5개 한글 현지화 및 링크 연동 완료 (`STATUS.md`, `ROLES.md` 등).
+* [x] 아키텍처 결정 레코드(ADR 001~006) 6개 결정 문서 한글 현지화 완료.
+* [x] `quality-bar.md`, `progress.md`, `qna-log.md` 한글화 완료.
+* [x] `prompts/` 하위 목적별 AI 복사용 프롬프트 묶음 한글화 완료.
+
+### Phase 3: 최종 검증 및 원격 배포 (대기 중)
+* [ ] 로컬 도구 준수 여부 진증 (`.\ysdadev.cmd check`) 실행.
+* [ ] 로컬 Git 상태 검사 (`git status --short`).
+* [ ] 로컬 현지화 커밋 생성 및 소유자 지시에 따른 최종 원격 배포(`git push`) 실행.

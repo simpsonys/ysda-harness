@@ -1,23 +1,29 @@
-# YSDA Harness Quality Bar
+# YSDA 하네스 저장소 품질 기준선 (Quality Bar)
 
-Defines the 5 core quality bars that govern development inside the `ysda-harness` repository, in accordance with Common §C13.
+Common §C13 가이드라인에 따라, `ysda-harness` canonical 표준 저장소 내부 개발 및 유지보수 과정에서 엄격히 준수해야 하는 **5대 품질 기준**을 다음과 같이 정량적으로 정의합니다.
 
-## 1. Simplicity (간결성)
-- **Requirement**: No unnecessary third-party packages or complex dependencies. The `ysdadev` façade must run out-of-the-box using the standard Python library.
-- **Verification**: Ensure no `pip install` is required for core local check operations.
+---
 
-## 2. Reproducibility (재현성)
-- **Requirement**: Any developer cloning this repository must be able to verify harness compliance immediately using the project-local wrapper `.\ysdadev.cmd` or `./ysdadev`.
-- **Verification**: Run `.\ysdadev.cmd doctor` to confirm the local environment meets all requirements.
+## 1. 간결성 (Simplicity)
+* **품질 목표:** 불필요한 제3자 라이브러리(dependencies)나 외부 환경의 의존성을 최소화합니다.
+* **측정 기준:** 로컬 도구 `ysdadev` 실행 시, 추가적인 외부 의존 패키지(예: `pip install`) 없이 표준 Python 내장 라이브러리만으로 `doctor`, `check` 등 핵심 검증 명령어가 무중단 동작해야 합니다.
 
-## 3. Maintainability (유지보수성)
-- **Requirement**: Active standards must remain versionless in the filesystem. History belongs in Git commits, tags, and `docs/harness-evolution-history.md`. No file hoarding of old versioned files.
-- **Verification**: Run `.\ysdadev.cmd check` to ensure no historical versioned files remain in the active workspace.
+## 2. 재현성 (Reproducibility)
+* **품질 목표:** 저장소를 새로 클론한 임의의 개발자 및 도구가 로컬 환경에서 동일하게 진단하고 하네스를 작동시킬 수 있어야 합니다.
+* **측정 기준:** 프로젝트 루트 경로에서 로컬 래퍼 명령어(`.\ysdadev.cmd doctor` 또는 `./ysdadev doctor`)를 작동시켰을 때, 환경 충돌 없이 100% 정상 실행 결과를 반환해야 합니다.
 
-## 4. Testability (테스트 용이성)
-- **Requirement**: Devtool CLI commands must return reliable exit codes (0 for success, non-zero for failure) and clear error messages.
-- **Verification**: Standard check procedures can be executed locally and headlessly.
+## 3. 유지보수성 (Maintainability)
+* **품질 목표:** 과거 구버전의 중복 카피 파일을 배제하고 활성 작업 트리를 항상 정돈된 상태로 유지합니다.
+* **측정 기준:** 
+  * 활성 파일명에 버전을 수동으로 붙여 관리하지 않고 오직 버전리스(versionless) 고정 이름을 사용합니다.
+  * `.\ysdadev.cmd check` 실행 시, 과거 버전의 템플릿 파일이 잔존하지 않고 0개의 에러와 경고를 반환해야 합니다.
 
-## 5. Safety (안전성)
-- **Requirement**: No remote git push operation should ever be automated or executed by the AI agent. Credentials and secrets must never be committed.
-- **Verification**: Manual audit of staged files before any local commits.
+## 4. 테스트 용이성 (Testability)
+* **품질 목표:** 하네스 검증 명령어가 명확하고 제어가 용이하도록 표준화된 반환값과 출력을 제공합니다.
+* **측정 기준:** `ysdadev` 명령어 호출 시 표준 반환값(Exit code 0은 성공, non-zero는 실패)을 완벽하게 지원하여, 헤드리스(headless) 검증 및 CI 파이프라인 연동이 원활해야 합니다.
+
+## 5. 안전성 (Safety)
+* **품질 목표:** 개인의 기밀 정보 누출이나 시스템 파괴 등 심각한 부작용을 일으키는 소거적 동작을 격리합니다.
+* **측정 기준:** 
+  * API 자격 증명서나 세션 쿠키, 민감한 개인 정보가 커밋 이력에 기입되지 않도록 사전에 `.gitignore` 규칙을 강화합니다.
+  * 소유자의 명시적인 사전 동의 없이 에이전트가 단독으로 `git push`를 작동시킬 수 없습니다.

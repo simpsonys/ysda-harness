@@ -1,69 +1,76 @@
-# Project Start Method
+# 프로젝트 시작 방법론 (Project Start Method)
 
-## Purpose
+## 1. 목적 (Purpose)
 
-This method prevents AI-assisted development from becoming untraceable vibe coding.
+본 방법론은 AI 협업 개발이 통제력을 잃고 방황하는 이른바 '느낌적인 코딩(Vibe Coding)'으로 전락하는 것을 예방합니다.
 
-The owner should know:
+소유자(Owner)는 프로젝트 진행 시 항상 다음 정보를 명확하게 인지하고 있어야 합니다:
+* **무엇을** 만들고 있는지
+* **왜** 특정 아키텍처나 주요 결정을 내렸는지
+* 프로젝트가 현재 **어느 단계**에 도달해 있는지
+* 구현된 코드가 **어떻게 검증**되는지
+* 다음 세션에서 수행할 **다음 액션**이 무엇인지
 
-- what is being built
-- why a key decision was made
-- where the project currently is
-- what must be tested
-- what the next action is
+---
 
-## Start flow
+## 2. 작업 시작 흐름 (Start Flow)
 
 ```mermaid
 flowchart TD
-    A[Project purpose] --> B[Initialize harness]
-    B --> C[Create STATUS dashboard]
-    C --> D[Create first spec or task]
-    D --> E{Architecture decision needed?}
-    E -- Yes --> F[Write Proposed ADR]
-    F --> G[Owner review]
-    G --> H[Accept or revise ADR]
-    E -- No --> I[Implementation readiness]
+    A[프로젝트 목표 명확화] --> B[하네스 초기화 bootstrap]
+    B --> C[STATUS 대시보드 생성]
+    C --> D[첫 번째 Spec 또는 Task 생성]
+    D --> E{아키텍처 결정이 필요한가?}
+    E -- 예 --> F[Proposed 상태의 ADR 작성]
+    F --> G[소유자 검토 및 피드백]
+    G --> H[ADR을 Accepted 상태로 승인]
+    E -- 아니오 --> I[구현 준비성 Readiness 통과]
     H --> I
-    I --> J[Goal-first implementation]
-    J --> K[Test and evaluation report]
-    K --> L[Update STATUS]
+    I --> J[목표 중심 구현 sprint]
+    J --> K[QA 검증 및 평가 보고서 작성]
+    K --> L[STATUS 대시보드 갱신]
 ```
 
-## ADR rule
+---
 
-Never ask the owner to choose among options without context.
+## 3. ADR (아키텍처 결정 레코드) 규칙
 
-Correct flow:
+소유자에게 아무런 맥락 없이 아키텍처나 라이브러리를 임의로 고르게 해서는 안 됩니다.
 
-1. create `Status: Proposed` ADR
-2. include recommendation, alternatives, comparison table, and consequences
-3. owner reviews
-4. update the same ADR to `Status: Accepted`
-5. implement
+**올바른 의사결정 프로세스:**
+1. 에이전트가 먼저 `Status: Proposed` 상태의 ADR을 작성합니다.
+2. ADR 내부에 추천 선택지, 대안 후보들, 장단점 비교 표, 그리고 이 결정에 따른 결과(Consequences)를 성실히 작성합니다.
+3. 소유자가 이 제안을 검토합니다.
+4. 검토 완료 후, 소유자의 승인을 얻어 해당 ADR의 상태를 `Status: Accepted`로 전환합니다.
+5. 승인된 규칙에 기반해 실질적인 코드를 구현합니다.
 
-## Decision brief rule
+---
 
-Every ADR should start with a short decision brief:
+## 4. 결정 요약 (Decision Brief) 작성 규칙
+
+모든 주요 ADR 제안은 문서 최상단에 아주 간결한 **결정 요약(Decision Brief)**을 반드시 포함해야 합니다:
 
 ```markdown
 ## Decision brief
 
-Recommended: <recommended option>
+추천안: <추천하는 아키텍처/옵션 명시>
 
-Why: <short reason>
+이유: <추천안을 선택해야 하는 핵심 비즈니스/기술적 근거 요약>
 
-Owner action: approve / revise / reject before implementation.
+소유자 확인 사항: 구현 시작 전, 이 결정을 승인(Approve), 수정(Revise), 또는 반려(Reject)해주시기 바랍니다.
 ```
 
-## Next action rule
+---
 
-If the next action is ADR review, the agent response and `STATUS.md` must show the decision brief summary. The owner should be able to approve simple decisions without opening every file.
+## 5. 다음 액션 규칙 (Next Action)
 
-## Documentation budget
+만약 다음 세션에서 다룰 작업이 ADR 검토라면, 에이전트의 응답 요약과 `STATUS.md`에 반드시 **Decision Brief 요약**을 제공해야 합니다. 이를 통해 소유자는 개별 ADR 파일을 일일이 열어보지 않고도 간단한 결정 사항을 대시보드 상에서 즉시 확인하고 빠르게 의사결정을 내릴 수 있습니다.
 
-Do not generate unlimited artifacts.
+---
 
-- Lite: minimum status and task tracking
-- Standard: enough for a real usable app
-- Full: only for assignments, patents, public frameworks, or company-grade architecture work
+## 6. 문서 예산 제도 (Documentation Budget)
+
+불필요하게 방대한 문서를 양산하여 개발 속도를 저해해서는 안 됩니다.
+* **Lite:** 최소한의 STATUS 현황과 태스크 진행 목록만 유지합니다. (소규모 토이 프로젝트에 적합)
+* **Standard:** 실제 출시가 가능한 안정적인 제품 개발에 충분한 수준으로 유지합니다. (실무 개발용)
+* **Full:** 대학 과제 제출, 특허 출원용 문서화, 또는 여러 부서가 공유하는 공용 구조 설계 시에만 엄격하게 적용합니다.

@@ -1,38 +1,42 @@
-# YSDA Harness I/O Contract
+# YSDA 하네스 산출물 입출력 계약서 (I/O Contract)
 
-This file defines the input/output dependencies and hand-off boundaries between development phases and roles.
+본 문서는 개발 단계별 산출물의 종속성과 역할 간의 원활한 핸드오프(Hand-off)를 돕는 입출력 흐름과 최소 검증 요건을 정의합니다.
 
-## Phase Flow & Contracts
+---
+
+## 1. 단계별 산출물 흐름 (Phase Flow)
 
 ```mermaid
 graph TD
-    A[Planner: requirements] --> B[Architect: proposed ADRs]
-    B --> C[Owner: Accepted ADRs]
-    C --> D[Architect: final-architecture]
-    D --> E[QA: test-cases]
-    E --> F[Implementer: code & tests]
-    F --> G[QA: evaluation report]
-    G --> H[Owner: release verification]
+    A[기획자: 요구사항 정리 및 Spec 설계] --> B[설계자: Proposed ADR 제안서 작성]
+    B --> C[소유자: 검토 및 Accepted 상태로 승인]
+    C --> D[설계자: final-architecture 최종 설계 반영]
+    D --> E[QA: test-cases 상세 테스트 설계]
+    E --> F[구현자: 제품 코드 및 자동화 테스트 구현]
+    F --> G[QA: 평가 보고서 및 테스트 결과 컴파일]
+    G --> H[소유자: 수동 검증 및 배포 승인]
 ```
 
-## Core Handoff Checklists
+---
 
-### 1. Specification Readiness
-- **Inputs**: User requirements.
-- **Outputs**: `spec/spec-{nnn}-*.md` file.
-- **Verify**: Outlines goals, non-goals, and measurable acceptance criteria.
+## 2. 핵심 핸드오프 검증 체크리스트
 
-### 2. Architecture Readiness
-- **Inputs**: Approved Specification.
-- **Outputs**: `arch/adr-{nnn}-*.md` in `Proposed` state.
-- **Verify**: Contains comparative analysis with at least 2 options, drivers, and consequences. Moves to `Accepted` only via explicit Owner comment.
+### 명세 설계 단계 (Specification Readiness)
+* **주요 요건:** 구현하려는 기능의 범위를 명확히 하는 단계입니다.
+* **필수 출력:** `spec/spec-{nnn}-*.md` 명세 문서.
+* **검증 기준:** 개발의 목적(Goals), 명확한 비개발 범위(Non-Goals), 그리고 정량적으로 확인 가능한 인수 조건(Acceptance Criteria)이 명시되어 있어야 합니다.
 
-### 3. Implementation Readiness
-- **Inputs**: Approved Spec + Accepted ADRs + Test Cases + Task List.
-- **Outputs**: PASS/FAIL gate transition in `STATUS.md`.
-- **Verify**: The Readiness Gate (Common §C17) must pass before writing code.
+### 아키텍처 결정 단계 (Architecture Readiness)
+* **주요 요건:** 기술적 의사결정을 내리고 합의를 획득하는 단계입니다.
+* **필수 출력:** `arch/adr-{nnn}-*.md` 문서 (최초 생성 시 `Proposed` 상태).
+* **검증 기준:** 반드시 2개 이상의 아키텍처 대안 옵션이 드라이버 매트릭스 형태로 비교 제시되어야 하며, 장단점과 영향도가 서술되어야 합니다. 소유자의 승인 피드백이 등록될 때 비로소 `Accepted`로 전환됩니다.
 
-### 4. Evaluation Readiness
-- **Inputs**: Implemented code and tests.
-- **Outputs**: `reports/eval/eval-{nnn}-*.md` or manual verification PASS log.
-- **Verify**: All test cases verified, no failing unit tests, quality-bar checks completed.
+### 구현 준비 완료 단계 (Implementation Readiness Gate)
+* **주요 요건:** 실제 코드를 작성하기 직전에 거쳐야 하는 게이트웨이 단계입니다.
+* **필수 조건:** 승인된 Spec + `Accepted` ADR + 설계된 Test Cases + 쪼개진 구체적 Task 구성.
+* **검증 기준:** Common §C17에 의거하여 위의 문서 요건이 전부 갖춰졌는지를 확인한 후에만 [STATUS.md](STATUS.md)의 단계를 '구현 진행 가능'으로 갱신하고 코딩에 착수합니다. (단, Fast MVP 예외 적용 시 약소화 가능).
+
+### 평가 및 인수 단계 (Evaluation & Handoff)
+* **주요 요건:** 개발 완료 후 품질을 선언하는 마지막 단계입니다.
+* **필수 출력:** `reports/eval/eval-{nnn}-*.md` 평가서 또는 수동 검증 테스트 결과 PASS 로그.
+* **검증 기준:** 사전에 설계된 모든 핵심 경로의 테스트 케이스를 통과해야 하며, 빌드 오류나 실패하는 단위 테스트가 존재해서는 안 됩니다.

@@ -1,34 +1,38 @@
-# Public Release Checklist
+# 공개 배포 체크리스트 (Public Release Checklist)
 
-Start private. Make public only after this checklist passes.
+프로젝트는 비공개(private) 상태로 시작하는 것을 원칙으로 합니다. 본 체크리스트를 완벽하게 통과한 후에만 공개(public)로 전환하십시오.
 
-## Remove private content
+## 1. 개인/기밀 정보 제거 (Remove private content)
 
-- [ ] No real KakaoTalk messages or financial raw data
-- [ ] No personal paths that reveal private machine layout unless acceptable
-- [ ] No company-specific internal information
-- [ ] No private project notes accidentally copied from another repository
-- [ ] No API keys, tokens, passwords, cookies, session data
-- [ ] No screenshots with personal or company data
+* [ ] **실제 데이터 제거:** 실제 카카오톡 메시지 원문, 금융 원문 거래 데이터, 개인 신상 정보 등 절대 누락 없음.
+* [ ] **개인적인 시스템 경로 마스킹:** 개인 장비의 고유 사용자명이나 디스크 레이아웃 정보 등 노출 방지.
+* [ ] **회사 기밀 정보 제거:** 회사 내부 프로세스, 특정 자산 식별자, 배포 서버 URL 등 노출 방지.
+* [ ] **타 저장소 흔적 제거:** 다른 프로젝트에서 템플릿 복사 중 유입된 타 프로젝트 명세나 주석 확인 및 제거.
+* [ ] **자격 증명 및 시크릿 배제:** API 키, 인증 토큰, 비밀번호, 쿠키, 세션 ID 및 기밀 환경 변수(.env) 점검.
+* [ ] **스크린샷 점검:** 스크린샷 내에 개인 대화 내용이나 민감 정보가 포함되어 있지 않은지 확인.
 
-## Generalize wording
+---
 
-- [ ] Project-specific examples are marked as examples
-- [ ] Personal workflow assumptions are not presented as universal truth
-- [ ] Korean-first output rule is described as a default preference, not a universal requirement
-- [ ] Provider-specific notes are accurate and optional
+## 2. 표현의 일반화 (Generalize wording)
 
-## Repository hygiene
+* [ ] **프로젝트 예시 구체성 완화:** 특정 애플리케이션에 종속된 예시는 단순 '예시(Example)'로 명확히 표시.
+* [ ] **개인적 워크플로우 분리:** 개인의 독특한 작업 방식이나 주관적 전제를 보편적 표준인 것처럼 서술하지 않음.
+* [ ] **한국어 기본 원칙 설명:** 에이전트 한국어 소통 규칙은 '저장소 소유자의 기본 선호 방식'으로 설명하고 보편적 강제 사항이 아님을 명시.
+* [ ] **인프라 의존성 독립:** 특정 클라우드 서비스나 벤더 플랫폼에 결합된 가이드는 선택 사항으로 안내.
 
-- [ ] README explains purpose and quickstart
-- [ ] License decision made
-- [ ] `.gitignore` present
-- [ ] No generated local build/cache artifacts
-- [ ] No large binary files unless required
-- [ ] All links in README work
+---
 
-## Publication decision
+## 3. 저장소 무결성 확보 (Repository hygiene)
 
-Recommended initial mode: **private**.
+* [ ] **README 완성:** 저장소 목적과 빠른 시작 가이드(Quickstart)가 명확하게 작성됨.
+* [ ] **라이선스 결정:** 오픈소스 라이선스(MIT, Apache 2.0 등)가 올바르게 선택 및 추가됨.
+* [ ] **`.gitignore` 무결성:** 빌드 산출물, 컴파일러 캐시, OS 숨김 파일 등이 완벽하게 제외됨.
+* [ ] **바이너리 파일 최소화:** 꼭 필요한 자산이 아닌 대용량 빌드 바이너리나 불필요한 zip 백업 파일 제외.
+* [ ] **링크 무결성:** README 및 가이드 문서 내에 삽입된 모든 마크다운 링크가 정상 동작함.
 
-Public release is reasonable after the harness is sanitized and separated from private project history.
+---
+
+## 4. 최종 배포 결정 (Publication decision)
+
+가장 권장되는 최초 배포 모드는 **비공개(Private)**입니다.
+하네스를 완전히 정리하고, 저장소의 민감한 개발 히스토리와 자격 증명이 확실하게 마스킹된 것을 확인한 후에만 안전하게 공개 전환을 진행하십시오.

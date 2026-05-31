@@ -1,17 +1,19 @@
-# YSDA Harness Q&A Log
+# YSDA 하네스 질의응답 로그 (Q&A Log)
 
-Persisted log of repository-relevant design decisions and clarifications.
+개발자 건망증을 방지하기 위해 프로젝트 핵심 의사결정 및 소유자 피드백 합의 내역을 영구히 아카이빙합니다 (Common §C11).
 
-## Session Log (2026-05-31)
+---
 
-### Q1: Should the canonical repository copy standard files to `.ysda-harness/`?
-- **Answer**: No. According to Common §C30, the canonical repository itself owns the standards, so `.ysda-harness/harness-version.json` should point directly to the files in `standards/` rather than creating redundant copies inside `.ysda-harness/`.
-- **References**: Common §C30 (Canonical Repository Maintenance), [ADR-006](../arch/adr-006-self-apply-harness-to-canonical-repo.md).
+## 2026-05-31 세션 기록
 
-### Q2: What is the official command facade on Windows?
-- **Answer**: On Windows, the official explicit command is `.\ysdadev.cmd <command>`. Bare `ysdadev` is only for owner shell aliases. Global/portfolio `ysdadev` is completely retired to prevent shadowing local project commands.
-- **References**: Common §C25, [ADR-002](../arch/adr-002-project-local-ysdadev-facade.md).
+### Q1: canonical 표준 저장소 자체의 스냅샷은 어떻게 관리합니까?
+* **답변:** 본 `ysda-harness` 레포지토리는 규격서의 원천 생산지이므로, `.ysda-harness/` 밑에 별도의 규격 파일 사본을 복제해두지 않습니다. 대신 `.ysda-harness/harness-version.json` 파일이 루트의 `standards/` 경로를 직접 가리키도록 설정하는 **자체 호스팅(Self-Hosted) 방식**을 적용합니다.
+* **관련 문서:** Common §C30 (Canonical Harness Repository Maintenance), [ADR-006](../arch/adr-006-self-apply-harness-to-canonical-repo.md).
 
-### Q3: How do we handle historical versioned templates?
-- **Answer**: We stage all active old versioned templates (e.g. `templates/project_init_harness_standard_v1_3.md`, etc.) and commit them as a local baseline snapshot commit first (`chore: snapshot harness workspace before v2.8.5 cleanup`), and then delete them. Their design rationale is preserved in ADRs and `docs/harness-evolution-history.md`, while the exact previous content can always be recovered using Git history.
-- **References**: Common §C3, §C30, [ADR-005](../arch/adr-005-git-history-over-versioned-file-hoarding.md).
+### Q2: 템플릿 정리 시 과거 개발 역사의 유실을 막으려면 어떻게 해야 합니까?
+* **답변:** 과거 `templates/` 하위에 방치되어 있던 구버전의 파일들은 active tree에서 삭제하지만, 삭제를 수행하기 직전에 현재 상태 전체를 로컬 Git에 스냅샷 커밋(`chore: snapshot harness workspace before v2.8.5 cleanup`)으로 먼저 저장합니다. 이를 통해 활성 작업 공간은 극도로 간결하게 청소되면서도, 과거 규격 내용은 언제든지 Git 기록을 통해 안전하게 역추적할 수 있습니다.
+* **관련 문서:** Common §C3, §C30, [ADR-005](../arch/adr-005-git-history-over-versioned-file-hoarding.md).
+
+### Q3: AI 동작 규칙서인 `AGENTS.md` 파일도 한글화해야 합니까?
+* **답변:** 아니오. `AGENTS.md` 파일은 사람이 읽기보다는 AI 에이전트가 런타임에 직접 구문 파싱하는 런타임 규칙 파일이므로, 문맥 충돌이나 파싱 오작동을 원천 방지하기 위해 **영문 상태를 고정하여 유지**합니다. 
+* **관련 문서:** Common §C24.

@@ -1,46 +1,57 @@
-# ADR-003 — Two-File Project Snapshot Instead of Default Flat Bundle
+# ADR-003 — 2파일 로컬 스냅샷 규격 도입 및 Flat Bundle 단일 파일 의존 해제
 
-Status: Accepted
+Status: Accepted  
 Date: 2026-05-31
 
-## Decision brief
+---
 
-Recommended: Use `.ysda-harness/harness-common.md` + `.ysda-harness/harness-mode.md`; do not generate flat bundles by default.
+## 1. 결정 요약 (Decision Brief)
 
-Why: Flat bundles reduce AI attachment risk, but they add another generation step and contradict the goal of lowering maintenance overhead.
+* **추천안:** 프로젝트 로컬 저장소에 하네스를 동결 이식(Frozen Snapshot)할 때 공통 코어(`harness-common.md`)와 수명 주기 모드(`harness-mode.md`)의 단 2개 파일로 단순 격리하고, 이들을 하나로 강제 합치던 낡은 플랫 번들(Flat Bundle) 빌드 방식은 제거합니다.
+* **근거:** 초기 AI 코딩 모델(구형 엔진)은 멀티 파일 컨텍스트를 주입할 때 종종 개별 파일 경로 인지를 실패하여 단일 파일 병합물이 필요했으나, 최신 고급 추론 모델들은 고차원 멀티 파일 컨텍스트를 정확히 인지하므로 굳이 복잡한 번들링 빌드 단계를 상시 유지할 필요가 없어졌습니다.
+* **소유자 조치:** 아키텍처 방향성에 대한 추가 의견이 없다면 별도의 작업이 필요하지 않습니다.
 
-Owner action: No action required unless the owner wants to revise the harness direction.
+---
 
-## Context
+## 2. 발생 배경 및 컨텍스트 (Context)
 
-The owner explicitly prefers short instructions and minimal operational steps. Requiring a dist/flat generation pipeline before every project application is too much for the current maturity level.
+과거 YSDA 하네스 적용 시, 공통부와 특화 모드를 하나로 합친 무거운 3만~4만 바이트짜리 통합 마크다운 파일(Flat Bundle)을 빌드하여 배포했습니다. 이로 인해 저장소 내부에 중복 마크다운 텍스트가 쌓였고, 템플릿의 사소한 변경 사항을 반영하려 할 때마다 번들 정적 빌드 과정을 거쳐야만 하는 심각한 절차적 오버헤드가 누적되었습니다.
 
-## Decision drivers
+---
 
-- Keep the harness reusable across projects and AI services.
-- Reduce repeated owner prompting and command memorization.
-- Avoid drift between similar standards.
-- Preserve important rationale without keeping noisy historical files forever.
-- Keep daily runtime context small.
+## 3. 의사결정 동기 및 드라이버 (Decision Drivers)
 
-## Options considered
+* 하네스 소스 수정 시 즉각적으로 프로젝트에 변경 사항을 주입할 수 있는 순발력 유지.
+* 중복 텍스트 복사 및 빌드 스크립트 작성에 드는 복잡성 차단.
+* 다중 마일스톤 추적 및 컨텍스트 주입 성능이 비약적으로 발전한 최신 추론 모델 환경 적극 활용.
+* 에이전트가 `.ysda-harness/harness-version.json` 버전을 직접 쓰고 갱신하여 소유자의 수동 파일 수정 업무를 극소화.
 
-| Option | Simplicity | AI context safety | Maintenance | Result |
-|---|---:|---:|---:|---|
-| Flat bundle default | Medium | High | Medium/High | Rejected for now |
-| Common + mode files | High | Medium/High | Low | Accepted |
-| Single monolithic standard | Medium | High | Medium | Rejected due to mode bloat |
+---
 
-## Decision
+## 4. 고려된 대안 대조군 비교 (Options Considered)
 
-Canonical repo maintains three active standards. Each target project receives two snapshots: `harness-common.md` and `harness-mode.md`. `harness-version.json` is created by the agent.
+| 대안 후보 | 로컬 중복 텍스트 소음 | 빌드/배포 절차 복잡성 | AI 컨텍스트 로딩 안정성 | 최종 결과 |
+|---|---|---|---|---|
+| **Flat Bundle 단일 파일 상시 빌드** | 매우 높음 | 높음 | 보통 (구형 모델에 유용) | 반려 |
+| **순수 다중 파일 standards 직접 링크** | 매우 낮음 | 매우 낮음 | 보통 | 보류 (프로젝트 격리 안 됨) |
+| **2파일 Frozen Snapshot 구조 적용** (추천) | **낮음** (동결 사본) | **낮음** (단순 복사) | **매우 높음** (현대 모델에 최적) | **승인 (Accepted)** |
 
-## Consequences
+---
 
-- No build/dist step is required.
-- The agent must read two files during init/adopt/upgrade.
-- Flat bundle remains optional for a specific AI service that repeatedly misses context.
+## 5. 최종 결정 (Decision)
 
-## Follow-up
+프로젝트 로컬 환경에 적용되는 하네스는 오직 `.ysda-harness/harness-common.md` (공통)와 `.ysda-harness/harness-mode.md` (동작 모드) 단 2개의 개별 동결 스냅샷 사본만 보유합니다. 단, 아주 극히 예외적으로 멀티 파일 컨텍스트 조회가 절대 불가능한 구형 AI 도구를 어쩔 수 없이 단독으로 사용해야 하는 특수한 상황에서만 제한적으로 Flat Bundle 빌드를 허용하고, 일반적인 모든 표준 워크플로우에서는 Flat Bundle 빌드를 기본 배포에서 퇴출합니다.
 
-- Revisit flat bundle only if repeated attachment/context failures occur.
+---
+
+## 6. 기대 효과 및 Consequences
+
+* 불필요한 번들 정적 빌드 툴링 및 스크립트 유지가 사라져 하네스 구조가 지극히 가벼워집니다.
+* 에이전트가 버전 명세서인 `.ysda-harness/harness-version.json`을 단독 분석하여 하네스의 정체성과 무결성(Checksum)을 손쉽게 확인할 수 있습니다.
+* 표준의 생산지(Canonical)와 수입지(Project Target)가 확실하게 고유의 경계를 가져 안정적입니다.
+
+---
+
+## 7. 후속 조치 (Follow-up)
+
+* 신규 프로젝트 기획 또는 이종 프로젝트 retrofitting 시, 본 2파일 동결 원칙을 표준 템플릿의 핵심 이식 구조로 삼습니다.

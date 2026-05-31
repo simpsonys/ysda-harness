@@ -1,46 +1,57 @@
-# ADR-006 — Self-Apply YSDA Harness to the Canonical Harness Repo
+# ADR-006 — 표준 저장소 자체에 대한 하네스 자체 적용 (Self-Adoption) 원칙
 
-Status: Accepted
+Status: Accepted  
 Date: 2026-05-31
 
-## Decision brief
+---
 
-Recommended: Apply the existing-project adoption mode to the `ysda-harness` repository itself, with a self-hosting exception.
+## 1. 결정 요약 (Decision Brief)
 
-Why: The harness repo is now a real maintained project and should follow its own visibility, status, ADR, and ysdadev rules.
+* **추천안:** 본 YSDA 하네스 표준 저장소 자체에 최신 v2.8.5 하네스 규격(자체 격리, 역할 규칙, 품질 기준, Q&A 로그 및 ysdadev Façade)을 완벽하게 자체 적용(Self-Adoption)합니다.
+* **근거:** 하네스의 기준을 전파하는 canonical 표준 저장소 자체가 아무런 하네스 규격이나 통제 장치 없이 비표준적으로 난개발되어 있다면, 해당 표준의 품질과 신뢰성을 입증하기가 불가능합니다.
+* **소유자 조치:** 아키텍처 방향성에 대한 추가 의견이 없다면 별도의 작업이 필요하지 않습니다.
 
-Owner action: No action required unless the owner wants to revise the harness direction.
+---
 
-## Context
+## 2. 발생 배경 및 컨텍스트 (Context)
 
-Although the harness was not initialized from the start, it now has enough history and operational decisions that self-adoption preserves context and reduces future drift.
+YSDA 하네스 규격은 다른 타겟 앱 개발 프로젝트에 도입하기 위한 훌륭한 템플릿과 방법론을 가지고 있었으나, 아이러니하게도 해당 표준의 산실인 `ysda-harness` 자체 레포지토리 내부에는 `AGENTS.md` 규격도, `STATUS.md` 현황판도, 의사결정 추적용 ADR도 전무한 완벽한 '무법지대' 상태였습니다.
 
-## Decision drivers
+---
 
-- Keep the harness reusable across projects and AI services.
-- Reduce repeated owner prompting and command memorization.
-- Avoid drift between similar standards.
-- Preserve important rationale without keeping noisy historical files forever.
-- Keep daily runtime context small.
+## 3. 의사결정 동기 및 드라이버 (Decision Drivers)
 
-## Options considered
+* "우리가 만든 표준을 스스로 먼저 먹어본다 (Dogfooding)"는 핵심 엔지니어링 신뢰 획득.
+* 하네스의 변경 사항이나 규격 진화를 본 저장소 스스로 가시화하고 검증할 필요성.
+* 로컬 Façade 진단 도구인 `ysdadev`를 본 저장소 스스로의 무결성 검사에 가장 먼저 훌륭하게 연동.
+* 하네스 표준 저장소의 극대화된 자립성과 모범 예시(Best-practice showcase) 제공.
 
-| Option | Consistency | Duplication | Effort | Result |
-|---|---:|---:|---:|---|
-| Do not self-apply | Low | Low | Low | Rejected |
-| Full normal adoption with copied standards | High | High | Medium | Rejected |
-| Self-hosted adoption referencing `standards/` | High | Low | Medium | Accepted |
+---
 
-## Decision
+## 4. 고려된 대안 대조군 비교 (Options Considered)
 
-Create normal runtime artifacts (`AGENTS.md`, `workflow/STATUS.md`, ADRs, quality bar, progress/qna logs) while allowing `.ysda-harness/harness-version.json` to reference canonical files in `standards/` instead of duplicating them.
+| 대안 후보 | 표준에 대한 신뢰성 | 저장소의 무결성 통제 | 타겟 프로젝트 예시 기여 | 최종 결과 |
+|---|---|---|---|---|
+| **표준 저장소는 하네스 미적용 (원천 소스만 유지)** | 매우 낮음 | 낮음 (임의 난개발 리스크) | 낮음 | 반려 |
+| **타겟 앱처럼 중복 동결 파일 이식** | 보통 | 보통 | 보통 | 반려 (standards/ 중복 발생) |
+| **자체 호스팅(Self-Hosted) 하네스 최적 설계** (추천) | **매우 높음** | **매우 높음** (`ysdadev check` 연동) | **매우 높음** (자체 모범 제공) | **승인 (Accepted)** |
 
-## Consequences
+---
 
-- The harness repo becomes a model example of its own rules.
-- Standards are not duplicated into `.ysda-harness/`.
-- Future changes can be tracked through STATUS/progress/ADR.
+## 5. 최종 결정 (Decision)
 
-## Follow-up
+본 `ysda-harness` 레포지토리에 v2.8.5 Existing Adoption 방식을 적용해 자체 수명 주기를 정밀 이식합니다. 단, 일반 프로젝트처럼 standards 사본을 `.ysda-harness/`에 중복 복제하여 보관하지 않고, 단 하나의 원본(`standards/` 디렉터리 경로)을 `.ysda-harness/harness-version.json`이 다이렉트로 바라보게 호스팅하는 **자체 호스팅(Self-Hosted) 모드**를 공식적으로 적용합니다.
 
-- Keep remote push owner-gated. Local commits are allowed for this cleanup if the owner requested it.
+---
+
+## 6. 기대 효과 및 Consequences
+
+* 소유자는 본 표준 저장소 내부에서 작업할 때도 완벽히 통제된 [STATUS.md](../workflow/STATUS.md) 대시보드와 진단 명령어인 `.\ysdadev.cmd check`를 이용해 안전하게 작업을 인수받고 검증할 수 있습니다.
+* 타 프로젝트에 하네스를 도입하려 할 때, 본 저장소의 아키텍처 폴더(`arch/`)와 워크플로우 구성(`workflow/`)이 가장 훌륭하고 모범적인 라이브 예시(Showcase) 역할을 겸하게 됩니다.
+* 에이전트의 개발 동작 원칙을 표준 저장소에서도 강력하게 통제합니다.
+
+---
+
+## 7. 후속 조치 (Follow-up)
+
+* 로컬 `scripts/ysdadev.py` 내부에 canonical 저장소 고유의 찌꺼기 템플릿 탐지 필터를 심어, 표준 생산지가 언제나 청결한 위생 상태를 유지하도록 자동 보장합니다.

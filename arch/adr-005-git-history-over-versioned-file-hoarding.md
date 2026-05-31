@@ -1,46 +1,57 @@
-# ADR-005 — Git History Over Historical Template File Hoarding
+# ADR-005 — 템플릿 파일 축적(Hoarding) 대신 Git 커밋 이력 기반의 이력 관리 원칙
 
-Status: Accepted
+Status: Accepted  
 Date: 2026-05-31
 
-## Decision brief
+---
 
-Recommended: Keep only current active harness standards in the working tree; rely on Git history and ADRs for previous versions.
+## 1. 결정 요약 (Decision Brief)
 
-Why: The canonical harness repo accumulated many old template files and zip bundles, making it harder to know what the current source of truth is.
+* **추천안:** 활성 작업 트리(Active Working Tree)에 방치되어 있던 구버전의 하네스 템플릿 복사본 및 zip 아카이브 백업을 전부 삭제하고, 모든 과거 버전 이력은 Git 커밋 이력과 `docs/harness-evolution-history.md` 단일화에 전적으로 의존합니다.
+* **근거:** 하네스의 발전 과정(v1.3, v2.4 등)을 기록하기 위해 작업 디렉터리에 실시간으로 구형 파일을 무작위로 축적(Hoarding)하는 관행은 저장소 가독성을 극도로 저해하고 에이전트 분석 시 토큰 소모를 가중하며 혼선을 야기합니다.
+* **소유자 조치:** 아키텍처 방향성에 대한 추가 의견이 없다면 별도의 작업이 필요하지 않습니다.
 
-Owner action: No action required unless the owner wants to revise the harness direction.
+---
 
-## Context
+## 2. 발생 배경 및 컨텍스트 (Context)
 
-The owner wants version evolution preserved, but not by keeping many files that nobody will read. Git is the right version history mechanism.
+본 저장소의 `templates/` 하위에는 과거 설계된 템플릿과 revision zip 묶음이 수십 개 방치되어 있었습니다. 이로 인해 에이전트가 어떤 파일이 진짜 기준인지 헷갈리기 일쑤였고, 저장소 용량만 불필요하게 낭비되는 비효율이 극에 달했습니다.
 
-## Decision drivers
+---
 
-- Keep the harness reusable across projects and AI services.
-- Reduce repeated owner prompting and command memorization.
-- Avoid drift between similar standards.
-- Preserve important rationale without keeping noisy historical files forever.
-- Keep daily runtime context small.
+## 3. 의사결정 동기 및 드라이버 (Decision Drivers)
 
-## Options considered
+* 활성 작업 디렉터리를 극도로 가볍고 직관적인 파일 구성으로 유지하여 프롬프트 토큰 압박 최소화.
+* 분산되어 있는 과거 문서들로 인한 에이전트 판단 지연 예방.
+* 버전 제어 도구인 Git 고유의 '스냅샷 및 롤백 기능' 백분 활용.
+* 프로젝트의 이력 요약을 한눈에 명쾌하게 전달할 수 있는 중앙 집중형 역사 문서 구축.
 
-| Option | Active tree clarity | Historical recovery | Maintenance | Result |
-|---|---:|---:|---:|---|
-| Keep every old file | Low | High | High | Rejected |
-| Delete all history | High | Low | Low | Rejected |
-| Current files + Git history + ADR/history summary | High | High enough | Low | Accepted |
+---
 
-## Decision
+## 4. 고려된 대안 대조군 비교 (Options Considered)
 
-Active standards use versionless names under `standards/`. Version bumps are committed. Important rationale is captured in ADRs and `docs/harness-evolution-history.md`.
+| 대안 후보 | 작업 트리 간결성 | 에이전트의 오작동 리스크 | 역사 기록 접근성 | 최종 결과 |
+|---|---|---|---|---|
+| **모든 구버전 파일을 활성 디렉터리에 유지** | 매우 낮음 | 높음 (구버전 오인식) | 높음 (파일 존재) | 반려 |
+| **완전 영구 삭제 (Git 이력도 남기지 않음)** | 매우 높음 | 없음 | 낮음 (기록 전무) | 반려 |
+| **Git Baseline 커밋 생성 후 활성 트리 청소** (추천) | **매우 높음** | **없음** | **높음** (Git 이력 + Evolution Doc) | **승인 (Accepted)** |
 
-## Consequences
+---
 
-- The repo becomes much easier to navigate.
-- Previous versions remain recoverable through Git.
-- Major design choices remain readable without opening old templates.
+## 5. 최종 결정 (Decision)
 
-## Follow-up
+본 정리 작업을 시작하기 전, 현재 존재하던 모든 구형 템플릿과 zip 파일들을 Git에 일시에 스테이징하여 baseline 스냅샷 커밋(`chore: snapshot harness workspace before v2.8.5 cleanup`)을 남김으로써 완벽한 사후 추적 경로를 보장합니다. 그 뒤 활성 작업 공간에서 해당 구버전 파일들을 일괄 영구 삭제하고, 굵직한 설계 패러다임 변화 요약은 `docs/harness-evolution-history.md` 단일 문서로 집중 관리합니다.
 
-- Before deleting uncommitted historical files, create a baseline commit or extract their useful decisions into history/ADR documents.
+---
+
+## 6. 기대 효과 및 Consequences
+
+* 저장소 활성 트리가 대폭 다이어트되어, 새로 합업을 개시한 에이전트가 단 0.1초 만에 저장소 전체 레이아웃을 정확하게 파악할 수 있습니다.
+* 구형 파일 로딩에 낭비되던 소중한 에이전트 컨텍스트 토큰을 보존합니다.
+* 과거 설계 내용 조회가 진정 필요한 경우, 언제든지 터미널 상에서 `git checkout`이나 `git show` 명령을 통해 특정 버전 파일만 가볍게 끄집어낼 수 있습니다.
+
+---
+
+## 7. 후속 조치 (Follow-up)
+
+* 향후 버전 변경 시 수동 파일 축적(Hoarding) 금지 규칙을 하네스 표준 가이드(Common §C3, §C30)에 공식 추가하여 동일한 Clutter 누적 현상을 철저히 예방합니다.

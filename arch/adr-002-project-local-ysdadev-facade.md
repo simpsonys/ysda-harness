@@ -1,46 +1,57 @@
-# ADR-002 — Project-Local `ysdadev` Façade, No Global Orchestrator
+# ADR-002 — 프로젝트 로컬 `ysdadev` Façade 도입 및 글로벌 도구 퇴출
 
-Status: Accepted
+Status: Accepted  
 Date: 2026-05-31
 
-## Decision brief
+---
 
-Recommended: Use project-local `ysdadev` wrappers and retire global/portfolio-level `ysdadev`.
+## 1. 결정 요약 (Decision Brief)
 
-Why: The owner wants one command vocabulary without memorizing Gradle/NPM/Python/ADB commands, but a global tool caused command shadowing.
+* **추천안:** 프로젝트별로 완전히 독립된 `ysdadev` 로컬 실행 래퍼와 핵심 설정 스키마를 구성하고, 레거시 글로벌/포트폴리오 단위의 오케스트레이터 도구는 영구 퇴출합니다.
+* **근거:** 소유자가 Gradle/NPM/Python/ADB 등 이종 에코시스템의 개별 빌드 명령어를 암기하지 않고 통합 단어를 사용하는 편의를 제공하되, 글로벌 도구와 프로젝트 로컬 래퍼가 꼬여서 엉뚱한 명령어가 호출되는 섀도잉 문제를 방지합니다.
+* **소유자 조치:** 아키텍처 방향성에 대한 추가 의견이 없다면 별도의 작업이 필요하지 않습니다.
 
-Owner action: No action required unless the owner wants to revise the harness direction.
+---
 
-## Context
+## 2. 발생 배경 및 컨텍스트 (Context)
 
-In `ysda-kakao-capture`, bare `ysdadev list` invoked the old global portfolio command, while `./ysdadev.cmd list` invoked the intended project-local façade. That ambiguity is unsafe.
+기존 레거시 환경인 `ysda-kakao-capture` 프로젝트 개발 시, 단순히 터미널에 `ysdadev list`라고 입력하면 엉뚱한 글로벌 포트폴리오 유틸리티가 트리거되었고, 명시적으로 `./ysdadev.cmd list`를 입력해야만 비로소 프로젝트 로컬 래퍼가 동작하는 심각한 실행의 모호성(Shadowing)이 발생했습니다. 이러한 모호성은 예기치 못한 빌드 부작용이나 잘못된 기기 배포 등으로 이어질 수 있는 고위험 요소입니다.
 
-## Decision drivers
+---
 
-- Keep the harness reusable across projects and AI services.
-- Reduce repeated owner prompting and command memorization.
-- Avoid drift between similar standards.
-- Preserve important rationale without keeping noisy historical files forever.
-- Keep daily runtime context small.
+## 3. 의사결정 동기 및 드라이버 (Decision Drivers)
 
-## Options considered
+* 복잡한 빌드/검증 인프라 명칭을 추상화하여 소유자 및 AI의 명령어 암기 최소화.
+* 글로벌 명령어 충돌 및 터미널 해석의 모호성 완전 예방.
+* 외부 환경(Global tool)의 설치 상태에 의존하지 않는 저장소 자체 완결성 확보.
+* 소유자 승인 없이 에이전트가 단독으로 민감하거나 파괴적인 쉘 명령어를 날리는 오작동 차단.
 
-| Option | Owner friction | Collision risk | Maintainability | Result |
-|---|---:|---:|---:|---|
-| Global `ysdadev` orchestrator | Low | High | Medium/High | Rejected |
-| Per-project unrelated scripts | High | Low | Low | Rejected |
-| Project-local wrapper with common vocabulary | Low | Low | Medium | Accepted |
+---
 
-## Decision
+## 4. 고려된 대안 대조군 비교 (Options Considered)
 
-Each project owns `ysdadev.cmd`, optional `ysdadev`, `scripts/ysdadev.py`, and `.ysda-harness/devtool.json`. Official Windows invocation is `./ysdadev.cmd <command>` or `.\ysdadev.cmd <command>` in PowerShell.
+| 대안 후보 | 소유자 사용 마찰 | 도구 충돌 리스크 | 유지보수 및 자립성 | 최종 결과 |
+|---|---|---|---|---|
+| **글로벌 `ysdadev` 오케스트레이터 단독 사용** | 매우 낮음 | 매우 높음 (섀도잉 발생) | 보통 (글로벌 변경에 종속) | 반려 |
+| **프로젝트별 임의 설계 개별 쉘 스크립트** | 매우 높음 | 없음 | 보통 | 반려 |
+| **프로젝트 로컬 래퍼 + 공통 단어 규격 적용** (추천) | **낮음** | **없음** (명시적 로컬 한정) | **높음** (저장소 자체 완결) | **승인 (Accepted)** |
 
-## Consequences
+---
 
-- No global command is required.
-- The owner gets a consistent vocabulary: `build`, `test`, `install`, `run`, `doctor`.
-- Agents must only use commands declared by the project.
+## 5. 최종 결정 (Decision)
 
-## Follow-up
+모든 프로젝트는 고유한 `ysdadev.cmd`, POSIX용 `ysdadev` 래퍼, 실제 로컬 검증 스크립트 `scripts/ysdadev.py`, 그리고 선언적 명령어 스키마인 `.ysda-harness/devtool.json`을 단독 독립물로 보유합니다. Windows 파워쉘 환경에서 사용 시 모호한 환경 변수 경로 해석을 막기 위해 항상 명시적으로 `.\ysdadev.cmd <command>` 형태의 로컬 실행법만을 공식적으로 사용하고 가이드합니다.
 
-- Keep any future portfolio dashboard under a different name or make it a non-shadowing delegator.
+---
+
+## 6. 기대 효과 및 Consequences
+
+* 소유자는 어떤 저장소에 들어가든 상관없이 일관된 Vocabulary(`info`, `list`, `doctor`, `check`, `build`, `test`)로 작업을 완벽하게 통제할 수 있습니다.
+* 외부 환경 설정에 관계없이 프로젝트를 클론하자마자 바로 `doctor`와 `check`를 가동시킬 수 있습니다.
+* 에이전트는 `.ysda-harness/devtool.json`에 승인되어 선언된 범위의 명령어 외에 임의의 커스텀 명령을 임의로 상상하여 실행할 수 없습니다.
+
+---
+
+## 7. 후속 조치 (Follow-up)
+
+* 포트폴리오 관리 대시보드나 멀티 프로젝트 수집기가 필요하게 되더라도 절대 `ysdadev` 명칭을 가로채거나 섀도잉하지 않는 고유의 다른 명칭으로 빌드하여 배포합니다.
