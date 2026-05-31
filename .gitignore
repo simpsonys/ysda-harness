@@ -22,3 +22,15 @@ build/
 dist/
 out/
 .cache/
+
+# temp package extraction / zip
+temp_unzip/
+ysda_harness_v2_8_5_package.zip
+*.zip
+
+# YSDA Harness ignored directories
+.ysda-harness/local/
+.ysda-harness/tmp/
+.ysda-harness/run/
+.ysda-harness/cache/
+
