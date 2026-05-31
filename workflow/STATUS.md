@@ -31,7 +31,7 @@
 ## 6. 핵심 문서 바로가기
 - [AGENTS.md](../AGENTS.md) (에이전트 런타임 규칙 - v2.8.7)
 - [standards/ysda-harness-common.md](../standards/ysda-harness-common.md) (v2.8.7 공통 코어)
-- [arch/adr-007-v2.8.6-runtime-closure-workflow.md](../arch/adr-007-v2.8.6-runtime-closure-workflow.md) (v2.8.6/2.8.7 업데이트 의결서)
+- [arch/adr-008-v2.8.7-integrity-consistency-pass.md](../arch/adr-008-v2.8.7-integrity-consistency-pass.md) (v2.8.7 업데이트 의결서)
 - [quality/quality-bar.md](../quality/quality-bar.md) (품질 기준선)
 
 ## 7. 다음 액션 (Next Action)

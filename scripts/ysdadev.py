@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-YSDA Harness DevTool Façade implementation v2.8.5
+YSDA Harness DevTool Façade implementation v2.8.7
 Supports local repository compliance checks and metadata display.
 """
 
@@ -9,6 +9,7 @@ import os
 import sys
 import json
 import subprocess
+import re
 
 def load_version_info():
     version_path = os.path.join(".ysda-harness", "harness-version.json")
@@ -40,8 +41,10 @@ def cmd_info():
     print("YSDA Harness DevTool Façade v" + info.get("harness_version", "unknown"))
     print("=========================================")
     print(f"적용 모드 (Applied Mode): {info.get('applied_mode', 'unknown')}")
+    print(f"도입 깊이 (Adoption Depth): {info.get('adoption_depth', 'null')}")
     print(f"적용 날짜 (Applied Date): {info.get('applied_date', 'unknown')}")
     print(f"표준 저장소 (Canonical): {info.get('canonical_root', 'unknown')}")
+    print(f"AGENTS 미러 버전: {info.get('agents_md_mirror_version', 'unknown')}")
     print("설명:")
     for note in info.get("notes", []):
         print(f" - {note}")
@@ -129,13 +132,28 @@ def cmd_check():
     # 2. Check JSON parsing of harness-version.json
     print("\n2. 메타데이터 설정 파일 점검:")
     info = load_version_info()
+    target_version = "2.8.7"
     if info:
         print("  [ PASS ] .ysda-harness/harness-version.json 파싱 완료")
-        if info.get("harness_version") == "2.8.5":
+        if info.get("harness_version") == target_version:
             print(f"  [ PASS ] Harness 버전: {info.get('harness_version')}")
         else:
-            print(f"  [ WARN ] Harness 버전 정보 불일치: {info.get('harness_version')} (v2.8.5 권장)")
+            print(f"  [ WARN ] Harness 버전 정보 불일치: {info.get('harness_version')} (v{target_version} 권장)")
             warnings += 1
+        
+        # v2.8.7 Taxonomy check
+        if "adoption_depth" in info:
+            print(f"  [ PASS ] adoption_depth 필드 존재: {info.get('adoption_depth')}")
+        else:
+            print("  [ ERROR ] adoption_depth 필드가 누락되었습니다. (v2.8.7 핵심)")
+            errors += 1
+            
+        if "agents_md_mirror_version" in info:
+            print(f"  [ PASS ] agents_md_mirror_version 필드 존재: {info.get('agents_md_mirror_version')}")
+        else:
+            print("  [ ERROR ] agents_md_mirror_version 필드가 누락되었습니다. (v2.8.7 핵심)")
+            errors += 1
+
         if info.get("applied_mode") == "self-hosted":
             print(f"  [ PASS ] 적용 모드: {info.get('applied_mode')}")
         else:
@@ -145,16 +163,43 @@ def cmd_check():
         print("  [ ERROR ] .ysda-harness/harness-version.json 파일이 존재하지 않거나 JSON 형식이 아닙니다.")
         errors += 1
 
-    # 3. Check legacy templates/zips in active tree
-    print("\n3. 과거 버전 템플릿/Clutter 찌꺼기 존재 여부 점검:")
+    # 3. Check AGENTS.md mirror marker
+    print("\n3. AGENTS.md 미러 마커 점검:")
+    if os.path.exists("AGENTS.md"):
+        try:
+            with open("AGENTS.md", "r", encoding="utf-8") as f:
+                content = f.read()
+                marker_match = re.search(r"<!-- ysda-runtime-mirror: Common v([\d\.]+) \(C31/C9/C20/C19\) -->", content)
+                if marker_match:
+                    mirror_ver = marker_match.group(1)
+                    print(f"  [ PASS ] 미러 마커 발견: v{mirror_ver}")
+                    if info and mirror_ver != info.get("agents_md_mirror_version"):
+                        print(f"  [ ERROR ] 메타데이터와 미러 버전 불일치: 메타{info.get('agents_md_mirror_version')} vs 미러{mirror_ver}")
+                        errors += 1
+                else:
+                    print("  [ ERROR ] AGENTS.md 상단에 필수 미러 마커가 누락되었습니다.")
+                    errors += 1
+        except Exception as e:
+            print(f"  [ ERROR ] AGENTS.md 읽기 실패: {str(e)}")
+            errors += 1
+    else:
+        print("  [ ERROR ] AGENTS.md 파일이 없습니다.")
+        errors += 1
+
+    # 4. Check legacy templates/zips in active tree
+    print("\n4. 과거 버전 템플릿/Clutter 찌꺼기 존재 여부 점검:")
     clutter_paths = [
         "templates",
-        os.path.join("prompts", "ysda_notify_capture_harness_v2_8_apply_prompt.md")
+        os.path.join("prompts", "ysda_notify_capture_harness_v2_8_apply_prompt.md"),
+        "docs" # v2.8.7 renames docs to doc
     ]
     
     for path in clutter_paths:
         if os.path.exists(path):
-            print(f"  [ ERROR ] 오래된 템플릿/Clutter 잔존: '{path}' (반드시 삭제해야 합니다.)")
+            if path == "docs":
+                print(f"  [ ERROR ] v2.8.7 규정 위반: 'docs' 폴더가 존재합니다. 'doc'으로 이름 변경이 필요합니다.")
+            else:
+                print(f"  [ ERROR ] 오래된 템플릿/Clutter 잔존: '{path}' (반드시 삭제해야 합니다.)")
             errors += 1
         else:
             print(f"  [ PASS ] 오래된 잔여 파일 없음: '{path}'")
@@ -166,9 +211,10 @@ def cmd_check():
         print("=========================================")
         sys.exit(1)
     else:
-        print("[ RESULT ] 저장소가 YSDA Harness v2.8.5 표준을 완벽히 충족합니다! (PASS)")
+        print(f"[ RESULT ] 저장소가 YSDA Harness v{target_version} 표준을 완벽히 충족합니다! (PASS)")
         print("=========================================")
         sys.exit(0)
+
 
 def main():
     if len(sys.argv) < 2:

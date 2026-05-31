@@ -63,8 +63,8 @@
 
 ## 5. 시작 가이드
 
-* [Quickstart 가이드](docs/quickstart.md) — 신규 또는 기존 프로젝트에 적용하는 빠른 실행 흐름.
-* [프로젝트 시작 방법론](docs/project-start-method.md) — 에이전트와 의사소통할 때 지켜야 할 철학.
-* [저장소 구조 가이드](docs/repository-structure.md) — 상세 폴더 예시와 README의 역할.
-* [오픈소스 전환 체크리스트](docs/public-release-checklist.md) — 비공개 저장소를 공개 저장소로 전환할 때 주의할 점.
+* [Quickstart 가이드](doc/quickstart.md) — 신규 또는 기존 프로젝트에 적용하는 빠른 실행 흐름.
+* [프로젝트 시작 방법론](doc/project-start-method.md) — 에이전트와 의사소통할 때 지켜야 할 철학.
+* [저장소 구조 가이드](doc/repository-structure.md) — 상세 폴더 예시와 README의 역할.
+* [오픈소스 전환 체크리스트](doc/public-release-checklist.md) — 비공개 저장소를 공개 저장소로 전환할 때 주의할 점.
 * [단축 프롬프트 묶음](prompts/README.md) — 즉시 사용 가능한 복사용 프롬프트 모음.

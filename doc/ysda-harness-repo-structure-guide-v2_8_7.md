@@ -14,7 +14,7 @@ D:\Project\ysda-harness\
     ysda-project-init-harness-standard.md
     ysda-existing-project-harness-adoption-standard.md
 
-  docs/                     # 소유자용 한국어 가이드 문서
+  doc/                      # 소유자용 한국어 가이드 문서
     quickstart.md
     project-start-method.md
     repository-structure.md
@@ -76,7 +76,7 @@ D:\Project\ysda-harness\
 * `templates/harness_v284/` 하위 전체 및 zip 복사본
 * `prompts/ysda_notify_capture_harness_v2_8_apply_prompt.md`
 
-이들의 역사적 핵심 의결 사항은 `docs/harness-evolution-history.md` 및 `arch/adr-005-git-history-over-versioned-file-hoarding.md`에 정리되어 보존됩니다.
+이들의 역사적 핵심 의결 사항은 `doc/harness-evolution-history.md` 및 `arch/adr-005-git-history-over-versioned-file-hoarding.md`에 정리되어 보존됩니다.
 
 ---
 

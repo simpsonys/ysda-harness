@@ -45,9 +45,9 @@
 ### Phase 2: 소유자용 문서 한글 현지화 (완료)
 * [x] `AGENTS.md` 파일 수동 확인 및 영어 고정 수립 완료.
 * [x] `README.md` 한글화 및 상단 1줄 영문 요약 추가 완료.
-* [x] `docs/` 하위 가이드 문서 5개 한글 현지화 완료 (`quickstart.md`, `project-start-method.md` 등).
+* [x] `doc/` 하위 가이드 문서 5개 한글 현지화 완료 (`quickstart.md`, `project-start-method.md` 등).
 * [x] `workflow/` 하위 제반 대시보드 문서 5개 한글 현지화 및 링크 연동 완료 (`STATUS.md`, `ROLES.md` 등).
-* [x] 아키텍처 결정 레코드(ADR 001~006) 6개 결정 문서 한글 현지화 완료.
+* [x] 아키텍처 결정 레코드(ADR 001~008) 8개 결정 문서 한글 현지화 및 갱신 완료.
 * [x] `quality-bar.md`, `progress.md`, `qna-log.md` 한글화 완료.
 * [x] `prompts/` 하위 목적별 AI 복사용 프롬프트 묶음 한글화 완료.
 
