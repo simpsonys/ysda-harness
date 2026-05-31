@@ -1,28 +1,41 @@
 # YSDA 하네스 저장소 상태 대시보드 (STATUS)
 
+## 0. 프로젝트 개요
+- **Project:** YSDA Harness (Canonical Standards)
+- **Owner:** YOUNGSOO
+- **Mode:** Self-Hosted (Existing Adoption)
+- **Current Milestone:** v2.8.6 Runtime Closure Workflow Update
+
 ## 1. 현재 단계
-- **Phase 0** — 소유자(Owner)용 문서 한글 현황 현지화 완료 및 최종 배포(Push) 대기 중
+- **Phase:** Phase 7 — Release Readiness (v2.8.6)
+- **Health:** Green (구현 및 검증 완료, 최종 배포 대기 중)
 
 ## 2. 마일스톤 (Milestone)
-- [x] YSDA Harness v2.8.6 저장소 자체 적용 완료 (목표: 2026-05-31)
-- [x] 소유자용 문서 한국어 현지화 및 정리 완료 (목표: 2026-05-31)
-- [ ] 원격 저장소 배포(Push) 최종 실행 (목표: 2026-05-31)
+- [x] YSDA Harness v2.8.6 표준 업데이트 및 Artifact Closure Gate 도입 (목표: 2026-05-31)
+- [x] 저장소 자체 Artifact Closure Gate 적용 및 로컬 커밋 (목표: 2026-05-31)
+- [ ] 원격 저장소 최종 Push (목표: 2026-05-31)
 
-## 3. 구현 가능 여부 (Implementation Feasibility)
-- 구현 가능 (모든 검증 테스트 패스 및 현지화 마크다운 빌드 이상 없음)
+## 3. 활성 작업 (Active Tasks)
+- 없음 (모든 v2.8.6 업데이트 작업 완료)
 
-## 4. 대기 중인 의사결정 (Blockers)
-- 없음 (소유자의 배포(push) 지시 획득 완료)
+## 4. 최근 이벤트 (Recent Events)
+- v2.8.6 표준 문서(Common, Init, Existing) 업데이트 완료 (2026-05-31)
+- ADR-007 (Artifact Closure Gate) 의결 및 수립 (2026-05-31)
+- AGENTS.md 런타임 워크 사이클 미러링 완료 (2026-05-31)
+- `tasks/task-001-v2.8.6-update.md` 폐쇄 (2026-05-31)
+- 로컬 `ysdadev` 진단 통과 (2026-05-31)
 
-## 5. 핵심 문서 바로가기
-- [AGENTS.md](../AGENTS.md) (에이전트 런타임 규칙 - 영어)
-- [standards/ysda-harness-common.md](../standards/ysda-harness-common.md) (공통 코어 표준 - 영어)
-- [workflow/ROLES.md](ROLES.md) (협업 역할 정의서)
+## 5. 대기 중인 의사결정 (Blockers)
+- 없음
+
+## 6. 핵심 문서 바로가기
+- [AGENTS.md](../AGENTS.md) (에이전트 런타임 규칙 - v2.8.6)
+- [standards/ysda-harness-common.md](../standards/ysda-harness-common.md) (v2.8.6 공통 코어)
+- [arch/adr-007-v2.8.6-runtime-closure-workflow.md](../arch/adr-007-v2.8.6-runtime-closure-workflow.md) (v2.8.6 업데이트 의결서)
 - [quality/quality-bar.md](../quality/quality-bar.md) (품질 기준선)
-- [arch/adr-006-self-apply-harness-to-canonical-repo.md](../arch/adr-006-self-apply-harness-to-canonical-repo.md) (저장소 자체 적용 의결서)
 
-## 6. 다음 액션 (Next Action)
-- 로컬 검증(`.\ysdadev.cmd check`) 및 Git 상태 확인 후, 로컬 커밋 및 최종 원격 `git push` 실행.
+## 7. 다음 액션 (Next Action)
+- 최종 로컬 커밋 확인 후 원격 `git push` 실행.
 
-## 7. 체크포인트 (Checkpoints)
+## 8. 체크포인트 (Checkpoints)
 - 없음
