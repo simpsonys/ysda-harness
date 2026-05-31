@@ -1,6 +1,6 @@
-# YSDA Project Init Harness Standard v2.8.5
+# YSDA Project Init Harness Standard v2.8.6
 
-> Greenfield (new project) standard. All shared rules live in **YSDA Harness Common Core v2.8.5** (`ysda-harness-common.md`),
+> Greenfield (new project) standard. All shared rules live in **YSDA Harness Common Core v2.8.6** (`ysda-harness-common.md`),
 > referenced here as `Common §Cn`. This file holds only init-specific lifecycle. For existing projects use the
 > companion `ysda-existing-project-harness-adoption-standard.md`.
 > Bootstrap/reference document — not loaded during normal work (Common §C4).
@@ -25,7 +25,7 @@ doc/
 .ysda-harness/   (harness-common.md + harness-mode.md frozen snapshots, agent-created harness-version.json with applied_mode="init", invocation-prompts.md)
 ```
 
-Source of truth: `AGENTS.md`, `workflow/STATUS.md`, `ROLES.md`, `IO-CONTRACT.md` (Common §C6). Generate
+Source of truth: `AGENTS.md`, `workflow/STATUS.md`, `ROLES.md`, `IO-CONTRACT.md` (Common §C6). `AGENTS.md` must include a compact Runtime Work Cycle section mirrored from Common §C31, including the Artifact Closure Gate before commit, so normal owner prompts can remain short. Generate
 spec/ADR/task/concept thin skills under `.agents/skills/` pointing back to Common §C7/§C8/§C9/§C10. README
 timing per Common §C23. `ysdadev` façade per Common §C25 — create at init unless deferred under Fast MVP (§C15). If the project produces downloadable artifacts, apply Common §C29 before push/public release. The agent, not the owner, creates/updates `.ysda-harness/harness-version.json` (Common §C3).
 
@@ -62,6 +62,7 @@ Runner (Common §C26). For training/certification/high-risk, expand to a full ar
 
 Implementation begins only after the Readiness Gate (Common §C17) passes, or under the Fast MVP minimum set
 (Common §C15) with deferred gates recorded in STATUS. Trivial work (Common §C15) proceeds with a task only.
+During implementation, follow the Runtime Work Cycle mirrored in `AGENTS.md` (Common §C31). Completion commits must pass the Artifact Closure Gate (Common §C9).
 
 ## I6. Existing projects
 
@@ -88,7 +89,8 @@ owner explicitly asks. For Fast MVP, CI/CD can be deferred and recorded in STATU
 ### A.1 Init
 ```text
 이 프로젝트를 현재 YSDA Harness Standard 기준으로 초기화해줘.
-프로젝트 성격을 파악해서 필요한 workflow 문서와 owner용 ysdadev command façade까지 준비해줘. 다운로드 가능한 산출물이 있는 프로젝트면 CI/CD artifact retention 정책도 필요한 최소 수준으로 준비해줘.
+AGENTS.md에는 짧은 runtime work cycle을 포함해서 이후 작업 prompt가 길어지지 않게 해줘.
+프로젝트 성격을 파악해서 필요한 workflow 문서와 owner용 ysdadev command façade까지 준비해줘.
 제품 기능 구현은 아직 하지 말고, 결과는 한국어로 compact하게 요약해줘.
 ```
 Optional when the standard isn't in the repo: `Harness standard: <path> / Local: <path> / Git: <remote> / Purpose: <…>`.
@@ -114,6 +116,10 @@ push는 하지 말고 다음 액션만 compact하게.
 
 ## Changelog
 ```text
+v2.8.6 — references Common Runtime Work Cycle.
+  updated I2/I5: AGENTS.md must mirror Common C31 and implementation must pass Artifact Closure Gate before completion commits.
+  owner prompts remain short; process lives in harness runtime docs.
+
 v2.8.5 — aligned with Common v2.8.5 snapshot simplification.
   changed: project-local snapshot is `harness-common.md` + `harness-mode.md`; no default flat bundle.
   clarified: agent creates/updates `.ysda-harness/harness-version.json` during init.

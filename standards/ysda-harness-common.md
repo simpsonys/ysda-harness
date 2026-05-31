@@ -1,4 +1,4 @@
-# YSDA Harness Common Core v2.8.5
+# YSDA Harness Common Core v2.8.6
 
 > Single source of the reusable, project-neutral, provider-neutral rules shared by both YSDA harness
 > standards (Init and Existing-Project Adoption). Those standards reference sections here as `Common §Cn`
@@ -72,7 +72,7 @@ or update it. A minimal valid shape:
 
 ```json
 {
-  "harness_version": "2.8.5",
+  "harness_version": "2.8.6",
   "applied_mode": "init | adopt | audit | scoped | upgrade | self-hosted",
   "applied_date": "YYYY-MM-DD",
   "canonical_root": "<git url or local sync path>",
@@ -111,6 +111,8 @@ metadata under `.ysda-harness/`. See §C30.
 The full standard is a bootstrap reference, not a per-task input — this is what keeps daily token/latency low.
 During normal work the agent reads only: `AGENTS.md`, `workflow/STATUS.md`, the active spec/ADR/task, and
 task-specific skills when needed. Read the full standard only at init/adopt/upgrade or on explicit request.
+
+Runtime-critical workflow must be mirrored into `AGENTS.md`. The standards remain bootstrap/reference documents, but rules required for every coding session — especially the Runtime Work Cycle (§C31), task closure (§C9), git safety (§C20), and compact output (§C19) — must be summarized in `AGENTS.md` during init/adopt/upgrade. Daily prompts stay short because the agent reads `AGENTS.md`, not the full standard.
 
 ## C5. User-facing language
 
@@ -162,6 +164,20 @@ inside an option). Tables default; Mermaid when clearer. Not an essay.
 Owner stop only for: data-loss risk, schema/migration, external auth, deploy, real-user-data write/apply,
 public release, ADR-needing decision, 2 consecutive failures. Otherwise auto-proceed and update STATUS. No
 micro-checkpoints.
+
+### Artifact Closure Gate
+
+Before creating a local commit that claims a task, checkpoint, or milestone is complete, close all linked durable artifacts first. **Do not create generic durable planning files such as `implementation_plan.md` or generic `plan.md`.** Use `tasks/task-*` for work execution and `reports/progress.md` for session history.
+
+Required before commit:
+
+1. **Task Closure**: Re-open every active `tasks/task-*` file touched or completed. Mark DoD items as checked; mark incomplete items as Deferred with reason + follow-up. Record validation command + PASS/FAIL.
+2. **ADR Closure**: If the work implemented an approved ADR, ensure the ADR status is updated (e.g., `Proposed` → `Accepted`).
+3. **Status Sync**: Update `workflow/STATUS.md` to reflect the current state of tasks and milestones.
+4. **Traceability**: Update `reports/progress.md` and linked eval/registry files if validation or new durable artifacts were added.
+5. **Stage & Inspect**: Stage and inspect changed files before commit. Artifact updates must be included in the commit that claims completion.
+
+A commit must not claim completion while linked artifacts remain inconsistent or have unchecked required DoD items (unless explicitly deferred).
 
 ## C10. Concept capture
 
@@ -234,7 +250,7 @@ create it — don't merely recommend. But keep ADRs `Proposed`; don't implement 
 Default for all agents (override only to diagnose a failure). Omit full diffs/file contents/long logs/unchanged
 code/restated project docs/intermediate reasoning. Include: one sentence per change (what/why); validation as
 command + PASS/FAIL; on failure, failing command + cause + next action; code refs as path+lines. Passing tasks
-≤ 30 lines. Shape: `수정한 파일 / 현재 상태 / 다음 액션`. Don't repeat compliance checklists; mention non-actions only
+≤ 30 lines. Shape: `수정한 파일 / 현재 상태 / 다음 액션`. For committed work, include task/ADR closure status: active task file, Done / Partial / Deferred, ADR accepted status, validation command + PASS/FAIL, local commit hash, and push status. Don't repeat compliance checklists; mention non-actions only
 when owner asked, a stop gate blocked work, or safety/ambiguity requires it.
 
 ## C20. Git & safety + external data gate
@@ -321,13 +337,18 @@ Vocabulary + gating:
 | `build` / `build <profile>` | build artifact/profile/variant | agent-safe |
 | `test unit` / `test smoke` / `test localhost` | tests / local web smoke | agent-safe |
 | `clean` | remove build/cache only (no source/data) | agent-safe |
-| `test device` | device/instrumented checks | owner-gated |
+| `device list` / `device doctor` | list connected devices / check connectivity | agent-safe |
+| `device connect <target>` | connect to a specific device/emulator | owner-gated |
+| `package status <pkg>` | check if package is installed / version | agent-safe |
+| `package uninstall <pkg>` | remove package from device (destructive) | owner-gated |
 | `install` / `install <profile>` | install local artifact/profile to device/runtime | owner-gated |
+| `install clean <profile>` | uninstall existing package then install (destructive) | owner-gated |
+| `test device` | device/instrumented checks | owner-gated |
 | `run` / `run <profile>` | launch app/process/profile | owner-gated |
 | `release prepare` / `release verify` | local release readiness checks; no upload/push | owner-gated unless read-only |
 
 `<profile>` is an optional project-local name such as `debug`, `release`, `web`, `desktop`, `package`, `device`,
-or `main`. Expose only profiles that actually work today. A profile may be buildable but not installable; for
+or `main`. Expose only profiles that actually work today. Destructive actions (uninstall, clean install) must carry a clear data-loss warning for the owner. A profile may be buildable but not installable; for
 example an unsigned Android `release` APK can validate path/build mapping but may fail device install with a
 signing error. Treat that as `mapping verified / install blocked by signing`, not as a successful install. If the
 owner wants installable release builds, add an explicit signing decision/gate instead of silently using secrets.
@@ -437,11 +458,82 @@ Suggested local commit flow:
 4. Commit later changes as normal version increments, e.g. chore: update harness standard to v2.8.6
 ```
 
+## C31. Runtime Work Cycle
+
+This is the default per-session workflow for implementation or maintenance work. It must be mirrored into `AGENTS.md` during init/adopt/upgrade so daily prompts can remain short.
+
+### 1. Load runtime context
+
+Read only the runtime source of truth unless the owner explicitly asks for a harness upgrade:
+
+```text
+AGENTS.md
+workflow/STATUS.md
+active spec / ADR / task
+project-local devtool guide when commands are needed
+```
+
+Do not read the full harness standards during normal work unless this is init/adopt/upgrade or an explicit owner request.
+
+### 2. Identify the active unit
+
+Before editing product code, identify the active unit:
+
+```text
+Task / ADR / checkpoint / bugfix / trivial change
+```
+
+If no task exists and the work is non-trivial, create a task first. For trivial work, update STATUS/progress after completion.
+
+### 3. Make the smallest coherent change
+
+Implement the active unit only. Do not silently expand scope. If a new architecture/deployment/privacy/rollback decision appears, stop product-code changes and create/update ADR candidate or Proposed ADR.
+
+### 4. Validate with declared commands
+
+Use only commands declared in the project-local devtool contract or documented project scripts. Do not invent command names. Record the exact command and PASS/FAIL.
+
+### 5. Close artifacts before commit
+
+Before local commit:
+
+```text
+Update task DoD/status
+Update STATUS
+Update progress/eval if validation happened
+Update artifact-registry / traceability only when new durable artifacts or test mappings were added
+Check staged file list
+```
+
+Task closure must happen before commit, not after commit/amend.
+
+### 6. Commit locally only when coherent
+
+A commit may be created only when code + docs + task/status agree. No remote push without explicit owner approval.
+
+### 7. Report compactly
+
+Final report follows §C19:
+
+```text
+수정한 파일 / 검증 / task closure status / commit hash / push 여부 / 다음 액션
+```
+
+Do not paste full diffs, logs, or long restatements unless needed to diagnose a failure.
+
 ---
 
 ## Changelog
 
 ```text
+v2.8.6 — added runtime workflow and artifact closure gate.
+  added C31: Runtime Work Cycle mirrored into AGENTS.md so owner prompts stay short.
+  updated C4/C13: runtime-critical workflow and Artifact Closure Gate mirrored in AGENTS.md.
+  updated C9: Artifact Closure Gate (Task/ADR/Status/Traceability) before completion commits.
+  updated C19: committed work reports include task/ADR closure status, local commit hash, and push status.
+  updated C25: added device and package lifecycle commands.
+  updated E4/E13: explicitly banned generic durable implementation plan files.
+
 v2.8.5 — simplified snapshot operation and added canonical-repo self-hosting.
   changed C3: default project snapshot is now two files (`harness-common.md` + `harness-mode.md`), not a flat bundle.
   added C3: agent must create/update `harness-version.json`; owner should not maintain it manually.

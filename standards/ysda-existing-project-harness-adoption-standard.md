@@ -1,6 +1,6 @@
-# YSDA Existing Project Harness Adoption Standard v2.8.5
+# YSDA Existing Project Harness Adoption Standard v2.8.6
 
-> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.5**
+> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.6**
 > (`ysda-harness-common.md`), referenced as `Common §Cn`. This file holds only adoption-specific behavior.
 > First goal is **visibility, not refactoring.** Primary mode for company work and pre-AGENTS.md projects.
 > Bootstrap/reference document — not loaded during normal work (Common §C4).
@@ -64,7 +64,7 @@ reports/progress.md  reports/qna-log.md
 ```
 
 Audit adds: `arch/legacy-architecture-review.md`, `workflow/adr-candidates.md`,
-`quality/technical-debt-register.md`, `maintenance/repo-hygiene-report.md`. Don't create
+`quality/technical-debt-register.md`, `maintenance/repo-hygiene-report.md`. `AGENTS.md` must include a compact Runtime Work Cycle section mirrored from Common §C31. Existing-project adoption should not rely on long owner prompts for closure discipline; artifact closure must be part of the runtime workflow. **Do not create generic durable implementation plan files such as `implementation_plan.md` or generic `plan.md`.** Don't create
 spec/test-cases/traceability/final-architecture unless the next milestone needs them. Apply Common §C7/§C8/§C16
 only to **new** work going forward.
 
@@ -175,7 +175,7 @@ else legacy debt → record as checkpoint (§E9) and continue
 
 Don't pause the project because the audit found old problems. Before running, answer: Project/slice; purpose/
 question; Mode; Owned repo? (Scoped: often No); modify code? (No default); change deps? (No); push? (No);
-legacy debt blocking? (No unless active risk).
+legacy debt blocking? (No unless active risk). When adoption work or follow-up implementation creates a completion commit, apply Common §C31 Runtime Work Cycle and Common §C9 Artifact Closure Gate before committing. **Do not create generic durable implementation plan files such as `implementation_plan.md` or generic `plan.md`.** Do not use commit/amend as the normal way to fix stale task state.
 
 
 ## E14. CI/CD adoption — observe, map, then improve
@@ -230,6 +230,11 @@ legacy debt는 active blocker가 아니면 Checkpoint(§E9). dependency 추가·
 
 ## Changelog
 ```text
+v2.8.6 — references Common Runtime Work Cycle.
+  updated E4/E13: existing-project adoption must mirror Common C31 into AGENTS.md and apply Artifact Closure Gate before completion commits.
+  updated E4/E13: explicitly banned generic durable implementation plan files.
+  owner prompts remain short; process lives in harness runtime docs.
+
 v2.8.5 — aligned with Common v2.8.5 snapshot simplification.
   changed E2: project-local adoption snapshot is `harness-common.md` + `harness-mode.md`; no default flat bundle.
   clarified E2: agent creates/updates `.ysda-harness/harness-version.json`.

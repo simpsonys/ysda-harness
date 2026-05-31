@@ -1,10 +1,20 @@
 # YSDA 하네스 적용 진행 보고서 (Progress Report)
 
-본 문서는 `ysda-harness` 표준 저장소의 v2.8.5 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
+본 문서는 `ysda-harness` 표준 저장소의 v2.8.6 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
 
 ---
 
-## 스프린트 진행 일지 (2026-05-31)
+## 스프린트 진행 일지 (2026-05-31) - v2.8.6 업데이트
+
+* **작업 내용:**
+  * 하네스 표준 v2.8.6 판올림 (Artifact Closure Gate 도입 및 런타임 사이클 강화)
+  * 임시 계획 파일(`implementation_plan.md`) 생성 금지 규칙 명시
+  * `ysdadev`에 `device`, `package` 관련 표준 명령어 추가
+  * 본 저장소 자체에 `tasks/task-001-v2.8.6-update.md` 생성 및 폐쇄 절차 적용
+* **검증:**
+  * `.\ysdadev.cmd list`, `doctor` 패스
+  * 모든 표준 문서(Common, Init, Existing) 간의 정합성 확인
+* **커밋 메시지:** `chore: update harness runtime closure workflow to v2.8.6`
 
 ### Phase 0: 계획 및 사전 작업 (완료)
 * [x] `ysda_harness_v2_8_5_package.zip` 임시 해제 후 세부 검토 수행.
