@@ -35,7 +35,7 @@ It helps a project start with:
 - [Repository structure](docs/repository-structure.md)
 - [Public release checklist](docs/public-release-checklist.md)
 - [Reusable prompts](prompts/README.md)
-- [Current harness standard](templates/project_init_harness_standard_v2_4.md)
+- [Current harness standard](standards/ysda-project-init-harness-standard.md)
 
 ## Minimal project init prompt
 
@@ -44,7 +44,7 @@ Local: <project-local-path>
 Git: <git-remote-or-none>
 Purpose: <project-purpose>
 
-Harness: <path-to>/templates/project_init_harness_standard_v2_4.md
+Harness: <path-to>/standards/ysda-project-init-harness-standard.md
 
 첨부 또는 지정한 Init Harness 기준으로 harness만 초기화해줘.
 제품 코드는 아직 구현하지 말고, 결과는 한국어로 요약해줘.
@@ -62,7 +62,7 @@ Default to **Lite** or **Standard**. Do not use Full unless the project really n
 
 ## Runtime rule
 
-The full Init Harness is a bootstrap/reference document. Normal AI work should not reload the full harness.
+The full Init/Adoption Harness is a bootstrap/reference document. Normal AI work should not reload the full harness.
 
 Normal work should read only:
 
@@ -70,6 +70,13 @@ Normal work should read only:
 2. `workflow/STATUS.md`
 3. active `spec/`, `ADR`, `task`, and `qa` files directly relevant to the task
 
+## DevTool Façade (`ysdadev`)
+
+To check the repository compliance and status, use the project-local devtool wrapper:
+- Windows: `.\ysdadev.cmd check`
+- macOS/Linux: `./ysdadev check`
+
 ## Core principle
 
 A harness is successful only if it makes development clearer and faster after the first setup. If the harness becomes larger than the product, reduce the mode.
+

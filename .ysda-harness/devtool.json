@@ -1,0 +1,21 @@
+{
+  "devtool_version": "2.8.5",
+  "commands": {
+    "info": {
+      "description": "Show project harness metadata and configuration details",
+      "requires_owner_execution": false
+    },
+    "list": {
+      "description": "List all configured ysdadev facade commands and their gating status",
+      "requires_owner_execution": false
+    },
+    "doctor": {
+      "description": "Run environmental diagnostics to check pre-requisites (Python, Git)",
+      "requires_owner_execution": false
+    },
+    "check": {
+      "description": "Verify harness file completeness and clean workspace templates",
+      "requires_owner_execution": false
+    }
+  }
+}

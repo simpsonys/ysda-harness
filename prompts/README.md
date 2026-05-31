@@ -1,47 +1,47 @@
-# Reusable Prompts
+# YSDA Harness Reusable Prompts Guide
 
-## New project init
+This directory contains short, reusable prompts for various stages of the YSDA Harness lifecycle. To use them, copy the text or reference the respective prompt files.
 
+## Prompts Directory Map
+
+- **[init-ysda-harness.md](init-ysda-harness.md):** Greenfield project initialization.
+- **[adopt-existing-project.md](adopt-existing-project.md):** Harness adoption for pre-existing projects.
+- **[upgrade-ysda-harness.md](upgrade-ysda-harness.md):** Compare and upgrade repository harness version.
+- **[organize-ysda-harness-repo.md](organize-ysda-harness-repo.md):** Reorganize the canonical repository (this utility).
+
+---
+
+## 1. Greenfield Initialization Prompt
+
+Used when starting a new project from scratch. Establishes the core harness structures first.
 ```text
-Local: <project-local-path>
-Git: <git-remote-or-none>
-Purpose: <project-purpose>
-
-Harness: <path-to>/templates/project_init_harness_standard_v2_4.md
-
-첨부 또는 지정한 Init Harness 기준으로 harness만 초기화해줘.
-제품 코드는 아직 구현하지 말고, 결과는 한국어로 요약해줘.
+이 프로젝트를 현재 YSDA Harness Standard 기준으로 초기화해줘.
+프로젝트 성격을 파악해서 필요한 workflow 문서와 owner용 ysdadev command façade까지 준비해줘.
+다운로드 가능한 산출물이 있는 프로젝트면 CI/CD artifact retention 정책도 필요한 최소 수준으로 준비해줘.
+제품 기능 구현은 아직 하지 말고, 결과는 한국어로 compact하게 요약해줘.
 ```
+*Details in [init-ysda-harness.md](init-ysda-harness.md).*
 
-## Existing project retrofit
+---
 
+## 2. Existing Project Adoption Prompt
+
+Used to retroactively apply harness disciplines (`AGENTS.md`, `STATUS.md`, `ysdadev` façade) into an existing codebase.
 ```text
-Local: <existing-project-path>
-Git: <git-remote-or-none>
-Purpose: <current-project-purpose>
-
-Harness: <path-to>/templates/project_init_harness_standard_v2_4.md
-
-기존 프로젝트에 harness-lite를 적용해줘.
-제품 코드는 수정하지 마.
-현재 상태를 분석하고 AGENTS.md, workflow/STATUS.md, artifact-registry, current-state, ADR-000 baseline만 생성/보강해줘.
-결과는 한국어로 요약해줘.
+이 기존 프로젝트를 현재 YSDA Harness 기준으로 점검하고 필요한 부분만 보강해줘.
+제품 코드 변경 없이 workflow, .ysda-harness, .gitignore, owner-facing ysdadev façade, 필요한 경우 CI/CD artifact retention 정책을 프로젝트 성격에 맞게 준비해줘.
+결과는 한국어로 compact하게 요약해줘.
 ```
+*Details in [adopt-existing-project.md](adopt-existing-project.md).*
 
-## Goal-first implementation
+---
 
+## 3. Harness Version Upgrade Prompt
+
+Used to update a repository's harness snapshot to the latest canonical version.
 ```text
-/goal <task-name>을 build/test 가능한 working version으로 완성해줘.
-성공 기준은 STATUS와 QA 문서 기준으로 판단해줘.
-scope 확장하지 마.
-실제 개인정보/원문 데이터는 repo에 저장하지 마.
-remote push는 하지 마.
+현재 프로젝트 harness 상태를 확인하고 canonical 최신본과 버전 비교해서 차이 나는 부분만 보강해줘.
+.ysda-harness/, workflow 문서, .gitignore, ysdadev façade를 확인하고, 전체 덮어쓰기 말고 diff만 적용해줘.
+제품 기능 변경·push 금지, 결과는 한국어로 compact하게.
 ```
-
-## Stop documentation expansion
-
-```text
-이제 설계 산출물 확장을 멈추고 Standard mode 기준으로 구현 readiness만 확인해줘.
-필수 산출물이 준비됐으면 구현 시작 가능 상태로 STATUS만 업데이트해줘.
-제품 코드는 아직 수정하지 마.
-```
+*Details in [upgrade-ysda-harness.md](upgrade-ysda-harness.md).*
