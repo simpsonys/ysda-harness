@@ -1,4 +1,4 @@
-# 저장소 활성 구조 가이드 (Harness Repository Structure Guide v2.8.7)
+# 저장소 활성 구조 가이드 (Harness Repository Structure Guide v2.8.8)
 
 ## 1. 권장 활성 작업 트리 구조
 
@@ -38,6 +38,12 @@ D:\Project\ysda-harness\
     adr-004-ci-artifact-retention-and-rolling-release.md
     adr-005-git-history-over-versioned-file-hoarding.md
     adr-006-self-apply-harness-to-canonical-repo.md
+    adr-007-v2.8.6-runtime-closure-workflow.md
+    adr-008-v2.8.7-integrity-consistency-pass.md
+    adr-009-v2.8.8-diagnostics-list-registry.md
+
+  specs/
+    spec-001-v2.8.8-diagnostics-list-registry.md
 
   workflow/                 # 실시간 진척 상황
     STATUS.md               # 실시간 프로젝트 대시보드
@@ -53,6 +59,12 @@ D:\Project\ysda-harness\
     progress.md             # 진척 상황 기록 로그
     qna-log.md              # 결정 사항 질의응답 로그
 
+  tasks/
+    task-003-v2.8.8-diagnostics-list-registry.md
+
+  tests/
+    test_ysdadev.py         # registry/list/diagnostics drift 테스트
+
   .ysda-harness/            # 하네스 버전 및 도구 매핑 메타데이터
     harness-version.json
     invocation-prompts.md
@@ -60,7 +72,7 @@ D:\Project\ysda-harness\
     devtool.md
 
   scripts/
-    ysdadev.py              # 로컬 devtool python 스크립트
+    ysdadev.py              # registry-backed 로컬 devtool python 스크립트
 
   ysdadev.cmd               # Windows PowerShell 래퍼
   ysdadev                   # POSIX 래퍼

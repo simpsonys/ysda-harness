@@ -66,4 +66,12 @@
   * **체크포인트 스윕(Sweep):** 특정 영역 수정 시에만 트리거되던 체크포인트가 방치되는 것을 막기 위해 마일스톤/릴리즈 경계에서의 정기 검토 규칙을 추가했습니다.
   * **Scoped 모드 보안 강화:** Scoped 번들 내 메타데이터에서 내부 인프라 경로가 유출되지 않도록 마스킹 규칙을 강화했습니다.
 
+---
 
+## v2.8.8 — 진단 번들 및 명령 목록 무결성 강화
+* **주요 내용:** `ysdadev list`가 실제 실행 registry와 drift 나지 않도록 구조를 강화하고, 문제 조사용 diagnostics/log bundle 흐름을 표준화했습니다.
+* **조정 사항:**
+  * **Registry-backed list:** `ysdadev list`와 `list --json`을 실행 registry에서 렌더링하여 새 명령 추가 시 목록 누락을 테스트로 탐지합니다.
+  * **Diagnostics flow:** `diagnose`, `log collect`, `log summarize <bundle>` 명령을 추가하여 read-only 진단 정보와 configured log를 prompt-ready bundle로 모읍니다.
+  * **Redacted handoff:** `diagnostic-summary.md`와 `fix-request-prompt.md`를 redaction 후 생성하여 다음 AI/code-assist 세션에 안전하게 전달할 수 있게 했습니다.
+  * **Transient raw logs:** raw bundle은 `.ysda-harness/run/diagnostics/` 아래 Git ignored 경로에만 생성하도록 표준화했습니다.

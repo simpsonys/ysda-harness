@@ -1,6 +1,6 @@
-# YSDA Existing Project Harness Adoption Standard v2.8.7
+# YSDA Existing Project Harness Adoption Standard v2.8.8
 
-> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.7**
+> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.8**
 > (`ysda-harness-common.md`), referenced as `Common §Cn`. This file holds only adoption-specific behavior.
 > First goal is **visibility, not refactoring.** Primary mode for company work and pre-AGENTS.md projects.
 > Bootstrap/reference document — not loaded during normal work (Common §C4).
@@ -163,14 +163,18 @@ Makefile, etc.). Adoption maps it onto the Common §C25 contract; it does not re
 3. Add thin project-root wrappers: ysdadev.cmd and/or ysdadev, plus scripts/ysdadev.py if useful.
 4. Classify each command agent-safe vs owner-gated (Common §C25).
 5. devtool.md lists only commands that work today and shows official explicit invocation.
+6. Ensure `ysdadev list` is generated from the same command registry/devtool map used for execution.
+7. If meaningful project logs exist, expose diagnostics using Common §C25 `diagnose` / `log collect` /
+   `log summarize`, writing raw bundles only under ignored `.ysda-harness/run/diagnostics/`.
 ```
 
 Do not install or depend on a global/portfolio `ysdadev`. If a legacy global `ysdadev` exists and shadows the
 local wrapper, remove/rename it or document that official commands use `.\ysdadev.cmd` / `./ysdadev` only.
 Bare `ysdadev ...` is a local shell convenience, not the project contract.
 
-Scoped mode: expose only read-only verbs defined in Common §C25 (`info`/`list`/`doctor`, plus a read-only
-`release verify` if it touches nothing); never wire install/run/device/migration into a repo you don't own.
+Scoped mode: expose only read-only verbs defined in Common §C25 (`info`/`list`/`doctor`, read-only `diagnose`,
+plus a read-only `release verify` if it touches nothing); never wire install/run/device/migration or raw
+device/OS log collection into a repo you don't own.
 
 ## E12. current-architecture snapshot
 
@@ -244,6 +248,11 @@ legacy debt는 active blocker가 아니면 Checkpoint(§E9). dependency 추가·
 
 ## Changelog
 ```text
+v2.8.8 — synced to Common v2.8.8 diagnostics/devtool-list update.
+  E11: ysdadev adoption now requires `list` to render from the execution registry/devtool map, preventing stale command help.
+  E11: adoption may wire `diagnose` / `log collect` / `log summarize` when meaningful logs exist, with raw bundles ignored under `.ysda-harness/run/diagnostics/`.
+  E11: Scoped mode allows read-only `diagnose` but forbids raw device/OS/private log collection in unowned repos.
+
 v2.8.7 — synced to Common v2.8.7 integrity pass.
   E2/E3: record §E3 depth in `adoption_depth`; Lite/Standard/Full → applied_mode="adopt" + depth, so the operation/depth axes no longer collide (Common §C3).
   E4/E13: AGENTS.md runtime mirror must carry the Common version marker (§C4); the generic-plan-file ban now references the single Common §C9 source instead of restating it.
@@ -266,4 +275,3 @@ v2.8.4 — added E14 CI/CD adoption: observe/map/improve existing workflows and 
 
 v2.8.2 — extracted shared rules into Common Core; this file holds adoption lifecycle only.
 ```
-

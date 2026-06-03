@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-06-03 세션 기록
+
+### Q1: `ysdadev list` 누락 drift는 어떻게 방지합니까?
+* **답변:** `ysdadev list`와 `list --json`은 `scripts/ysdadev.py`의 execution registry에서 렌더링하고, `.ysda-harness/devtool.json` 및 `.ysda-harness/devtool.md`와의 drift는 테스트로 검증합니다.
+* **관련 문서:** Common §C25, [ADR-009](../arch/adr-009-v2.8.8-diagnostics-list-registry.md).
+
+### Q2: 실패 조사 로그는 어디에 남겨야 합니까?
+* **답변:** raw diagnostic bundle은 Git ignored transient path인 `.ysda-harness/run/diagnostics/` 아래에만 생성합니다. durable 기록이 필요하면 redaction된 요약만 `reports/` 계열 문서에 남깁니다.
+* **관련 문서:** Common §C25, [Spec-001](../specs/spec-001-v2.8.8-diagnostics-list-registry.md).
+
+---
+
 ## 2026-05-31 세션 기록
 
 ### Q1: canonical 표준 저장소 자체의 스냅샷은 어떻게 관리합니까?

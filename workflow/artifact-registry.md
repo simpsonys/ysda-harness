@@ -15,9 +15,14 @@
 | [quality/quality-bar.md](../quality/quality-bar.md) | 최소 품질 기준 | 검증자/QA | Active | 저장소 품질을 결정하는 5대 정량적 기준 수립 |
 | [reports/progress.md](../reports/progress.md) | 진척 로그 저널 | 기획자 | Active | 프로젝트 개발 히스토리 및 스프린트 마일스톤 로그 |
 | [reports/qna-log.md](../reports/qna-log.md) | 질의응답 저널 | 기획자 | Active | 주요 설계 의문 사항 및 소유자 결정 답변 영구 아카이빙 |
+| [specs/spec-001-v2.8.8-diagnostics-list-registry.md](../specs/spec-001-v2.8.8-diagnostics-list-registry.md) | 기능 명세서 | 기획자 | Active | v2.8.8 diagnostics 및 registry-backed list 수용 기준 |
 | [arch/adr-001-common-core-and-mode-adapters.md](../arch/adr-001-common-core-and-mode-adapters.md) | ADR 결정서 | 설계자 | Accepted | Common Core와 Mode 어댑터 분리 설계 승인안 |
 | [arch/adr-002-project-local-ysdadev-facade.md](../arch/adr-002-project-local-ysdadev-facade.md) | ADR 결정서 | 설계자 | Accepted | 프로젝트 로컬 `ysdadev` Façade 도입 승인안 |
 | [arch/adr-003-two-file-snapshot-no-default-flat-bundle.md](../arch/adr-003-two-file-snapshot-no-default-flat-bundle.md) | ADR 결정서 | 설계자 | Accepted | 2파일 하네스 로컬 스냅샷 규격 승인안 |
 | [arch/adr-004-ci-artifact-retention-and-rolling-release.md](../arch/adr-004-ci-artifact-retention-and-rolling-release.md) | ADR 결정서 | 설계자 | Accepted | CI/CD 빌드 산출물 보존 및 롤링 배포 채널 설계 승인안 |
 | [arch/adr-005-git-history-over-versioned-file-hoarding.md](../arch/adr-005-git-history-over-versioned-file-hoarding.md) | ADR 결정서 | 설계자 | Accepted | 템플릿 버전 백업 제거 및 Git 이력 대체 원칙 승인안 |
 | [arch/adr-006-self-apply-harness-to-canonical-repo.md](../arch/adr-006-self-apply-harness-to-canonical-repo.md) | ADR 결정서 | 설계자 | Accepted | 본 표준 저장소 자체에 대하 하네스 자체 적용 가이드 승인안 |
+| [arch/adr-007-v2.8.6-runtime-closure-workflow.md](../arch/adr-007-v2.8.6-runtime-closure-workflow.md) | ADR 결정서 | 설계자 | Accepted | 런타임 종료 절차 및 Artifact Closure Gate 승인안 |
+| [arch/adr-008-v2.8.7-integrity-consistency-pass.md](../arch/adr-008-v2.8.7-integrity-consistency-pass.md) | ADR 결정서 | 설계자 | Accepted | 하네스 운영 무결성 및 일관성 강화 승인안 |
+| [arch/adr-009-v2.8.8-diagnostics-list-registry.md](../arch/adr-009-v2.8.8-diagnostics-list-registry.md) | ADR 결정서 | 설계자 | Accepted | ysdadev diagnostics 및 registry-backed list 도입 승인안 |
+| [tasks/task-003-v2.8.8-diagnostics-list-registry.md](../tasks/task-003-v2.8.8-diagnostics-list-registry.md) | 작업 기록 | 실행자 | Done | v2.8.8 표준/도구/검증 동기화 작업 |

@@ -1,6 +1,6 @@
-# YSDA Project Init Harness Standard v2.8.7
+# YSDA Project Init Harness Standard v2.8.8
 
-> Greenfield (new project) standard. All shared rules live in **YSDA Harness Common Core v2.8.7** (`ysda-harness-common.md`),
+> Greenfield (new project) standard. All shared rules live in **YSDA Harness Common Core v2.8.8** (`ysda-harness-common.md`),
 > referenced here as `Common §Cn`. This file holds only init-specific lifecycle. For existing projects use the
 > companion `ysda-existing-project-harness-adoption-standard.md`.
 > Bootstrap/reference document — not loaded during normal work (Common §C4).
@@ -27,7 +27,7 @@ doc/
 
 Source of truth: `AGENTS.md`, `workflow/STATUS.md`, `ROLES.md`, `IO-CONTRACT.md` (Common §C6). `AGENTS.md` must include a compact Runtime Work Cycle section mirrored from Common §C31, including the Artifact Closure Gate (§C9) before commit, so normal owner prompts can remain short. The mirrored block must carry the Common version marker (Common §C4) and the agent must stamp `agents_md_mirror_version` in `harness-version.json` so later upgrades can detect drift. Generate
 spec/ADR/task/concept thin skills under `.agents/skills/` pointing back to Common §C7/§C8/§C9/§C10. README
-timing per Common §C23. `ysdadev` façade per Common §C25 — create at init unless deferred under Fast MVP (§C15). If the project produces downloadable artifacts, apply Common §C29 before push/public release. The agent, not the owner, creates/updates `.ysda-harness/harness-version.json` (Common §C3).
+timing per Common §C23. `ysdadev` façade per Common §C25 — create at init unless deferred under Fast MVP (§C15); if the project has meaningful runtime/build/test logs, include the Common §C25 diagnostics commands (`diagnose`, `log collect`, `log summarize`) with raw bundles ignored under `.ysda-harness/run/diagnostics/`. If the project produces downloadable artifacts, apply Common §C29 before push/public release. The agent, not the owner, creates/updates `.ysda-harness/harness-version.json` (Common §C3).
 
 ## I3. STATUS dashboard
 
@@ -116,6 +116,11 @@ push는 하지 말고 다음 액션만 compact하게.
 
 ## Changelog
 ```text
+v2.8.8 — synced to Common v2.8.8 diagnostics/devtool-list update.
+  I2: new projects may include `diagnose` / `log collect` / `log summarize` when meaningful logs exist.
+  I2: diagnostics raw bundles must remain transient under ignored `.ysda-harness/run/diagnostics/`.
+  Common §C25 now requires `ysdadev list` to render from the execution registry/devtool map.
+
 v2.8.7 — synced to Common v2.8.7 integrity pass.
   updated I2: AGENTS.md runtime mirror must carry the Common version marker (§C4) and stamp `agents_md_mirror_version` in version.json so upgrade drift is detectable.
   Artifact Closure Gate referenced as the single §C9 source; no duplicate checklist.
@@ -135,4 +140,3 @@ v2.8.4 — added I7 CI/CD/artifact policy sequence for new projects; references 
 
 v2.8.2 — refactored to reference Common Core; this file now holds only greenfield lifecycle + owner prompts.
 ```
-

@@ -1,4 +1,4 @@
-# YSDA Harness Common Core v2.8.7
+# YSDA Harness Common Core v2.8.8
 
 > Single source of the reusable, project-neutral, provider-neutral rules shared by both YSDA harness
 > standards (Init and Existing-Project Adoption). Those standards reference sections here as `Common §Cn`
@@ -73,7 +73,7 @@ or update it. A minimal valid shape:
 
 ```json
 {
-  "harness_version": "2.8.7",
+  "harness_version": "2.8.8",
   "applied_mode": "init | adopt | audit | scoped | upgrade | self-hosted",
   "adoption_depth": "lite | standard | full | null",
   "applied_date": "YYYY-MM-DD",
@@ -84,7 +84,7 @@ or update it. A minimal valid shape:
   "source_mode": "standards/<selected-mode-standard>.md",
   "common_checksum": "<sha256>",
   "mode_checksum": "<sha256>",
-  "agents_md_mirror_version": "2.8.7",
+  "agents_md_mirror_version": "2.8.8",
   "notes": [
     "Project-local snapshot. Update through harness init/adopt/upgrade, not manual edits.",
     "Official Windows command is .\ysdadev.cmd <command>."
@@ -132,7 +132,7 @@ task-specific skills when needed. Read the full standard only at init/adopt/upgr
 Runtime-critical workflow must be mirrored into `AGENTS.md`. The standards remain bootstrap/reference documents, but rules required for every coding session — especially the Runtime Work Cycle (§C31), task closure (§C9), git safety (§C20), and compact output (§C19) — must be summarized in `AGENTS.md` during init/adopt/upgrade. Daily prompts stay short because the agent reads `AGENTS.md`, not the full standard.
 
 **Mirror marker (drift detection).** The mirrored runtime block in `AGENTS.md` must open with a version marker
-comment, e.g. `<!-- ysda-runtime-mirror: Common v2.8.7 (C31/C9/C20/C19) -->`, and the same version must be
+comment, e.g. `<!-- ysda-runtime-mirror: Common v2.8.8 (C31/C9/C20/C19) -->`, and the same version must be
 recorded as `agents_md_mirror_version` in `harness-version.json` (§C3). On init/adopt/upgrade the agent compares
 this marker against `harness_version`; if they differ, the `AGENTS.md` runtime section is stale and must be
 re-mirrored before relying on it. This makes the mirror versioned instead of silently rotting across upgrades.
@@ -355,11 +355,30 @@ must not run owner-gated commands without explicit owner intent in the current t
 reports, prefer the official explicit project-local form (`.\ysdadev.cmd ...` / `./ysdadev ...`) to avoid shell
 resolution ambiguity.
 
+### Command registry + `list` drift rule
+
+`ysdadev list` must be generated from the same command registry / `devtool.json` used for execution. Do not
+maintain a separate hardcoded help text that can drift when a command is added.
+
+Minimum registry discipline:
+
+1. Every executable command has one registry entry: name, summary, gating, handler/mapping, platform/profile
+   constraints, and whether it is visible in `list`.
+2. `ysdadev list` renders from that registry; `ysdadev list --json` may expose the same registry for tests/tools.
+3. `devtool.md` is either generated from the registry or checked by a drift test.
+4. A devtool change is not complete unless tests prove every visible registry command appears in `ysdadev list`
+   and no documented command is missing from the registry.
+5. Deprecated aliases may exist, but `list` shows the canonical command and marks aliases as aliases, not
+   separate first-class verbs.
+
 Vocabulary + gating:
 
 | Command | Meaning | Gated? |
 |---|---|---|
 | `info` / `list` / `doctor` | metadata / available commands / prereq check | agent-safe |
+| `diagnose` | run declared read-only diagnostics and create a prompt-ready diagnostic bundle | agent-safe unless configured to include device/OS/private logs |
+| `log collect` | collect configured repo/build/test/runtime logs into an ignored transient bundle | conditional; owner-gated for device/OS/external/private logs |
+| `log summarize <bundle>` | create a redacted concise summary and fix-request prompt from a diagnostic/log bundle | agent-safe |
 | `build` / `build <profile>` | build artifact/profile/variant | agent-safe |
 | `test unit` / `test smoke` / `test localhost` | tests / local web smoke | agent-safe |
 | `clean` | remove build/cache only (no source/data) | agent-safe |
@@ -378,6 +397,45 @@ or `main`. Expose only profiles that actually work today. Destructive actions (u
 example an unsigned Android `release` APK can validate path/build mapping but may fail device install with a
 signing error. Treat that as `mapping verified / install blocked by signing`, not as a successful install. If the
 owner wants installable release builds, add an explicit signing decision/gate instead of silently using secrets.
+
+### Diagnostics and log bundles
+
+Problem investigation should be reproducible without pasting scattered terminal output into chat. A project may
+expose `diagnose`, `log collect`, and `log summarize` when it has meaningful logs or failure artifacts.
+
+Default behavior:
+
+```text
+.ysda-harness/run/diagnostics/<YYYYMMDD-HHMMSS>/
+  manifest.json              # commands, timestamps, exit codes, tool versions
+  command-output/            # captured stdout/stderr from declared diagnostics
+  logs/                      # configured log files or command outputs
+  diagnostic-summary.md      # redacted concise summary
+  fix-request-prompt.md      # copyable prompt for the next AI/code-assist session
+```
+
+Rules:
+
+1. Bundles are transient and ignored by Git. Raw logs must not be committed. If a durable lesson is needed,
+   summarize it in `reports/progress.md`, `reports/qna-log.md`, or `reports/eval/*` with sensitive content
+   redacted.
+2. `diagnose` should prefer read-only commands: `info`, `doctor`, version checks, recent failed command output,
+   `git status --short`, and project-specific safe log locations declared in `devtool.json`.
+3. Device logs (`adb logcat`, simulator logs), OS logs, user-data paths, network traces, and app-private raw data
+   are privacy-sensitive. They require owner intent in the current task unless the project explicitly declares a
+   safe, redacted, repo-local source.
+4. Redaction is mandatory before generating `diagnostic-summary.md` or `fix-request-prompt.md`. Default redaction
+   covers tokens, passwords, authorization headers, private keys, API keys, cookies, e-mail-like identifiers when
+   not essential, and obvious home-directory/private path fragments when they do not aid diagnosis.
+5. Output is bounded. Default to recent logs / tail windows / size caps. A failed command should show the failing
+   command, exit code, cause hint, and bundle path — not dump the full log to the terminal.
+6. `fix-request-prompt.md` should include: problem statement, reproduction command, expected vs actual result,
+   key redacted log excerpts, environment summary, files likely relevant, and explicit constraints (`no push`,
+   `no real-data apply`, owner-gated commands require approval).
+7. If a command in the diagnostic pipeline fails, record it in `manifest.json` and continue where safe; do not
+   hide partial failures.
+8. `log collect` must never auto-discover arbitrary user files. All log sources are explicit project config,
+   command output, or owner-provided paths.
 
 push/deploy/migration/real-data: always owner-gated, `requires_owner_execution: true` in `devtool.json`.
 `test localhost` manages full lifecycle (check → start server → wait URL → smoke → PASS/FAIL → shutdown unless
@@ -546,6 +604,12 @@ Do not paste full diffs, logs, or long restatements unless needed to diagnose a 
 ## Changelog
 
 ```text
+v2.8.8 — added ysdadev diagnostics/log collection and command-list drift prevention.
+  C25: added command registry discipline so `ysdadev list` is generated from the same registry/devtool map used for execution.
+  C25: added `diagnose`, `log collect`, and `log summarize` vocabulary with privacy-aware gating and ignored transient bundles.
+  C25: defined diagnostic bundle shape and prompt-ready `fix-request-prompt.md` output for failure handoff.
+  synced Init/Adoption version references to v2.8.8.
+
 v2.8.7 — consistency / traceability / maintainability pass (cross-file integrity fixes).
   C3: added `agents_md_mirror_version` + `adoption_depth` to version.json; documented applied_mode semantics and the `self-hosted` (§C30) operation; required Scoped redaction of canonical_root/source paths.
   C4: added the AGENTS.md runtime mirror version-marker rule so mirror drift across upgrades is detectable.
@@ -582,4 +646,3 @@ v2.8.2 — extracted shared core from Init and Adoption standards.
   contains all reusable rules (C0–C28). Init/Adoption now reference Common §Cn and hold only lifecycle-specific content.
   includes snapshot discipline (C3), ysdadev contract+gating (C25), Fast MVP (C15), compact output (C19).
 ```
-

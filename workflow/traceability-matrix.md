@@ -10,3 +10,4 @@ Common §C14 가이드라인에 따라 모든 핵심 요구사항 및 아키텍�
 | **CI 산출물 임시 보존** | 해당 없음 (단순화) | [ADR-004](../arch/adr-004-ci-artifact-retention-and-rolling-release.md) | Simplicity (간결성) | 해당 없음 | Passed |
 | **저장소 클러터 백업 제거** | 해당 없음 (단순화) | [ADR-005](../arch/adr-005-git-history-over-versioned-file-hoarding.md) | Maintainability (유지보수성) | `ysdadev check` 클러터 탐지 | Passed |
 | **본 레포 자체 하네스 적용** | 해당 없음 (단순화) | [ADR-006](../arch/adr-006-self-apply-harness-to-canonical-repo.md) | Simplicity (간결성) | `ysdadev check` 구성 요소 체크 | Passed |
+| **ysdadev diagnostics/list registry** | [Spec-001](../specs/spec-001-v2.8.8-diagnostics-list-registry.md) | [ADR-009](../arch/adr-009-v2.8.8-diagnostics-list-registry.md) | Reproducibility / Maintainability | `tests/test_ysdadev.py`, `ysdadev diagnose` | Passed |

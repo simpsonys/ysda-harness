@@ -1,21 +1,65 @@
 {
-  "devtool_version": "2.8.7",
+  "devtool_version": "2.8.8",
   "commands": {
     "info": {
       "description": "Show project harness metadata and configuration details",
-      "requires_owner_execution": false
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "mapping": "scripts/ysdadev.py"
     },
     "list": {
       "description": "List all configured ysdadev facade commands and their gating status",
-      "requires_owner_execution": false
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "mapping": "scripts/ysdadev.py"
     },
     "doctor": {
       "description": "Run environmental diagnostics to check pre-requisites (Python, Git)",
-      "requires_owner_execution": false
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "mapping": "scripts/ysdadev.py"
     },
     "check": {
       "description": "Verify harness file completeness and clean workspace templates",
-      "requires_owner_execution": false
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "mapping": "scripts/ysdadev.py"
+    },
+    "diagnose": {
+      "description": "Create a prompt-ready read-only diagnostic bundle",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "mapping": "scripts/ysdadev.py"
+    },
+    "log collect": {
+      "description": "Collect configured repo-local logs into an ignored transient bundle",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "mapping": "scripts/ysdadev.py"
+    },
+    "log summarize": {
+      "description": "Generate a redacted summary and fix-request prompt from a bundle",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "mapping": "scripts/ysdadev.py"
     }
+  },
+  "diagnostics": {
+    "bundle_path": ".ysda-harness/run/diagnostics/<YYYYMMDD-HHMMSS>/",
+    "log_sources": []
   }
 }

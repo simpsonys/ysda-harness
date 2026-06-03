@@ -1,6 +1,21 @@
 # YSDA 하네스 적용 진행 보고서 (Progress Report)
 
-본 문서는 `ysda-harness` 표준 저장소의 v2.8.7 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
+본 문서는 `ysda-harness` 표준 저장소의 v2.8.8 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
+
+---
+
+## 스프린트 진행 일지 (2026-06-03) - v2.8.8 업데이트
+
+* **작업 내용:**
+  * 하네스 표준 v2.8.8 동기화 (`ysdadev` diagnostics 및 registry-backed list)
+  * `ysdadev list` / `list --json`을 execution registry에서 렌더링하도록 개선
+  * `diagnose`, `log collect`, `log summarize <bundle>` 명령 추가
+  * diagnostic bundle redaction 및 `fix-request-prompt.md` 생성 흐름 추가
+  * registry/list/devtool drift, diagnostics bundle, redaction 테스트 추가
+* **검증:**
+  * `.\ysdadev.cmd list`, `list --json`, `doctor`, `diagnose` 패스
+  * Python test suite 패스
+* **커밋 메시지:** `feat: add ysdadev diagnostics and registry-backed list`
 
 ---
 

@@ -22,9 +22,11 @@
   * [artifact-registry.md](workflow/artifact-registry.md) (산출물 관리 대장)
   * [traceability-matrix.md](workflow/traceability-matrix.md) (요구사항-설계-검증 추적 표)
 * **[arch/](arch/):** 아키텍처 결정 레코드 (ADR) 및 최종 구조 문서.
+* **[specs/](specs/):** 비자명 변경의 요구사항 및 수용 기준.
 * **[quality/](quality/):** 프로젝트가 준수해야 할 최소한의 품질 수준([quality-bar.md](quality/quality-bar.md)).
 * **[qa/](qa/):** 테스트 케이스 및 수동 검증 체크리스트.
 * **[tasks/](tasks/):** 커밋 및 롤백이 가능한 작은 단위의 실행 태스크 목록.
+* **[tests/](tests/):** 하네스 도구 및 drift 방지 검증 테스트.
 * **[reports/](reports/):** 진행 로그([progress.md](reports/progress.md)) 및 결정 의문 사항 해결을 위한 [qna-log.md](reports/qna-log.md).
 * **[prompts/](prompts/):** AI 협업을 즉시 재개할 수 있는 목적별 단축 프롬프트 묶음.
 
@@ -46,7 +48,7 @@
 에이전트는 오직 아래 핵심 실시간 파일만 조회하여 토큰 소모와 지연 시간을 최소화합니다:
 1. `AGENTS.md` (동작 규칙)
 2. `workflow/STATUS.md` (현황판)
-3. 현재 다루고 있는 구체적인 `spec/`, `ADR`, `task` 파일
+3. 현재 다루고 있는 구체적인 `specs/`, `ADR`, `task` 파일
 
 ---
 
@@ -56,6 +58,8 @@
 
 * **Windows PowerShell:** `.\ysdadev.cmd check`
 * **macOS / Linux / WSL:** `./ysdadev check`
+
+명령 목록은 `.\ysdadev.cmd list`에서 execution registry 기준으로 확인할 수 있으며, 문제 조사 시 `.\ysdadev.cmd diagnose`로 prompt-ready 진단 번들을 만들 수 있습니다.
 
 자세한 명령어와 사용법은 [.ysda-harness/devtool.md](.ysda-harness/devtool.md) 가이드를 참고하세요.
 
