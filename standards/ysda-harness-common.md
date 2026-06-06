@@ -1,4 +1,4 @@
-# YSDA Harness Common Core v2.8.8
+# YSDA Harness Common Core v2.8.9
 
 > Single source of the reusable, project-neutral, provider-neutral rules shared by both YSDA harness
 > standards (Init and Existing-Project Adoption). Those standards reference sections here as `Common §Cn`
@@ -73,7 +73,7 @@ or update it. A minimal valid shape:
 
 ```json
 {
-  "harness_version": "2.8.8",
+  "harness_version": "2.8.9",
   "applied_mode": "init | adopt | audit | scoped | upgrade | self-hosted",
   "adoption_depth": "lite | standard | full | null",
   "applied_date": "YYYY-MM-DD",
@@ -84,7 +84,7 @@ or update it. A minimal valid shape:
   "source_mode": "standards/<selected-mode-standard>.md",
   "common_checksum": "<sha256>",
   "mode_checksum": "<sha256>",
-  "agents_md_mirror_version": "2.8.8",
+  "agents_md_mirror_version": "2.8.9",
   "notes": [
     "Project-local snapshot. Update through harness init/adopt/upgrade, not manual edits.",
     "Official Windows command is .\ysdadev.cmd <command>."
@@ -132,7 +132,7 @@ task-specific skills when needed. Read the full standard only at init/adopt/upgr
 Runtime-critical workflow must be mirrored into `AGENTS.md`. The standards remain bootstrap/reference documents, but rules required for every coding session — especially the Runtime Work Cycle (§C31), task closure (§C9), git safety (§C20), and compact output (§C19) — must be summarized in `AGENTS.md` during init/adopt/upgrade. Daily prompts stay short because the agent reads `AGENTS.md`, not the full standard.
 
 **Mirror marker (drift detection).** The mirrored runtime block in `AGENTS.md` must open with a version marker
-comment, e.g. `<!-- ysda-runtime-mirror: Common v2.8.8 (C31/C9/C20/C19) -->`, and the same version must be
+comment, e.g. `<!-- ysda-runtime-mirror: Common v2.8.9 (C31/C9/C20/C19) -->`, and the same version must be
 recorded as `agents_md_mirror_version` in `harness-version.json` (§C3). On init/adopt/upgrade the agent compares
 this marker against `harness_version`; if they differ, the `AGENTS.md` runtime section is stale and must be
 re-mirrored before relying on it. This makes the mirror versioned instead of silently rotting across upgrades.
@@ -188,19 +188,63 @@ Owner stop only for: data-loss risk, schema/migration, external auth, deploy, re
 public release, ADR-needing decision, 2 consecutive failures. Otherwise auto-proceed and update STATUS. No
 micro-checkpoints.
 
+### Artifact Lifecycle Matrix
+
+| Artifact | Path / Pattern | Create Condition | Update Condition | Closure / Commit Gate | Omit / Archive Condition |
+|---|---|---|---|---|---|
+| `workflow/STATUS.md` | `workflow/STATUS.md` | Initial bootstrap / adoption | Task/milestone state change, blocker/checkpoint update, owner decision affecting next action, validation failure affecting continuation, release readiness | Freshness pass: reflects current next action, blockers, and checkpoint queue | Never omitted; keep active |
+| `reports/progress.md` | `reports/progress.md` | Initial bootstrap / adoption | After every non-trivial session & commit claiming completion | Append session summary, validation command/result, commit hash (if any), next action | Never omitted; keep active |
+| `reports/qna-log.md` | `reports/qna-log.md` | Initial bootstrap / adoption | Durable owner decision, rationale, failed attempt cause, trade-off, changed assumption | Append entry for session if durable decision/rationale occurred | Limit to ~5 entries/session; omit trivial commands/syntax or off-project research |
+| `workflow/artifact-registry.md` | `workflow/artifact-registry.md` | Initial bootstrap / adoption | New/renamed/superseded/archived/deleted durable artifact | Freshness pass: register new/renamed/superseded durable files | Never omitted; keep active |
+| `tasks/task-*` | `tasks/task-{nnn}-*.md` | Non-trivial unit of work | Progress during execution | Mark DoD items; mark deferred with reason + follow-up task | Omit for trivial work (task-only allowed) |
+| `arch/adr-*` | `arch/adr-{nnn}-*.md` | Non-trivial architectural decision proposal | Owner review feedback, implementation | If approved, promote Proposed -> Accepted before product implementation | Archive/supersede via ADR-000 or successor ADR |
+| `workflow/adr-candidates.md` | `workflow/adr-candidates.md` | Standard/Audit adoption / non-trivial checkpoint | Triggered checkpoints / owner reviews | Update candidate status (keep, promote, resolve, drop) | Omit in Lite mode; backlog title-only if >5 |
+| `quality/technical-debt-register.md` | `quality/technical-debt-register.md` | Standard/Audit adoption / discovery | Triggered checkpoints / debt resolution | Update debt status and dated notes; reflect in STATUS | Omit in Lite mode; limit to 10 active items |
+| `arch/current-architecture.md` | `arch/current-architecture.md` | Standard/Audit adoption / init | Structural changes during milestone | Sync with baseline architecture and major module changes | Omit in Lite/Scoped mode |
+| `arch/final-architecture.md` | `arch/final-architecture.md` | Before non-trivial implementation | Design adjustments | Sync component structural boundaries | Omit for Fast MVP / trivial work |
+| `quality/quality-bar.md` | `quality/quality-bar.md` | Initial bootstrap / adoption | Critical quality constraint change | Verify compliance with all 5-7 quality bars | Never omitted; keep active |
+| `qa/manual-test-checklist.md` | `qa/manual-test-checklist.md` | Before MVP release / adoption | New manual verification scenarios | Verify commands run successfully | Omit if purely automated |
+| `qa/test-plan-*`, `qa/test-cases-*` | `qa/test-plan-{nnn}-*.md`, `qa/test-cases-{nnn}-*.md` | Before non-trivial implementation | New coverage requirements | Verify test definitions are complete | Omit for Fast MVP / trivial work |
+| `reports/eval/*` | `reports/eval/eval-{nnn}-*.md` | After non-trivial implementation | Test result updates | Verify execution outputs against spec/TDR | Omit for Fast MVP / trivial work |
+| `ops/debugging-guide.md` | `ops/debugging-guide.md` | Before MVP release | New troubleshooting paths | Verify commands and debug logs map correctly | Omit if trivial |
+| `release/release-checklist.md` / `ops/release-artifacts.md` | `release/release-checklist.md`, `ops/release-artifacts.md` | Before MVP release / CI adoption | Target releases / triggers | Verify version tags, checksums, and assets | Omit if no public distribution |
+| `README.md` | `README.md` | Initial bootstrap / adoption | Commands, architecture, folder, workflow, release changes | Verify navigation maps are up to date | Placeholder allowed at bootstrap |
+| `.ysda-harness/devtool.json` | `.ysda-harness/devtool.json` | Façade implementation | Facade commands, profiles, log sources changes | Verify command registry & execution map are in sync | Defer under Fast MVP |
+| `.ysda-harness/devtool.md` | `.ysda-harness/devtool.md` | Façade implementation | Facade commands/usage changes | Sync with `devtool.json` registry | Defer under Fast MVP |
+| `AGENTS.md` runtime mirror | `AGENTS.md` | Initial bootstrap / adoption | Upgrade / runtime cycle changes | Verify mirror marker matches metadata | Never omitted; keep active |
+| `.ysda-harness/harness-version.json` | `.ysda-harness/harness-version.json` | Init / Adopt / Upgrade | Upgrade, mode changes | Verify `harness_version`, `agents_md_mirror_version` match | Never omitted; keep active |
+
+#### Required Semantics
+- **STATUS.md**: Update after any task/milestone state change, blocker/checkpoint change, owner decision affecting next action, validation failure that affects continuation, or release/readiness state change.
+- **progress.md**: Append after every non-trivial implementation/adoption/upgrade/diagnostic session and every commit that claims completion. Include summary, validation, commit hash if any, and next action.
+- **qna-log.md**: Append only when a project-relevant answer/decision/rationale will help future work: owner clarification, owner approval/rejection, architecture rationale, failed attempt cause, changed assumption, trade-off. Do not log trivial command syntax or off-project research. Limit to about 5 entries/session.
+- **artifact-registry.md**: Update whenever a durable artifact is created, renamed, superseded, archived, or deleted.
+- **ADRs**: If owner approval exists for a Proposed ADR or ADR candidate, update/promote it before product implementation and before any completion commit. Do not leave implemented decisions as `Proposed`.
+- **adr-candidates.md / technical-debt-register.md**: When a checkpoint trigger fires, either keep, promote, resolve, or drop with a dated note; reflect the result in STATUS.
+- **Devtool docs**: Any change to executable ysdadev commands, profile mapping, gating, diagnostics, or wrapper behavior must update both `devtool.json` and `devtool.md`, or ensure `devtool.md` is generated/checked from the same registry.
+- **AGENTS/runtime mirror**: On init/adopt/upgrade, if the mirror marker differs from `harness-version.json`, re-mirror before relying on AGENTS.
+
+#### Documentation impact rule
+- For each completion commit, the task/progress entry should say either `Documentation impact: updated <files>` or `Documentation impact: none — <reason>`.
+- This is not required for tiny purely mechanical commits unless the commit changes user-visible behavior, commands, architecture, workflow, release, data/privacy behavior, diagnostics, or tests.
+
 ### Artifact Closure Gate
 
-Before creating a local commit that claims a task, checkpoint, or milestone is complete, close all linked durable artifacts first. **Do not create generic durable planning files such as `implementation_plan.md` or generic `plan.md`.** Use `tasks/task-*` for work execution and `reports/progress.md` for session history.
+Before creating a local commit that claims a task, checkpoint, or milestone is complete, the agent must run a "durable artifact freshness pass" to ensure no linked durable artifacts silently rot:
 
-Required before commit:
-
-1. **Task Closure**: Re-open every active `tasks/task-*` file touched or completed. Mark DoD items as checked; mark incomplete items as Deferred with reason + follow-up. Record validation command + PASS/FAIL.
-2. **ADR Closure**: If the work implemented an approved ADR, ensure the ADR status is updated (e.g., `Proposed` → `Accepted`).
-3. **Status Sync**: Update `workflow/STATUS.md` to reflect the current state of tasks and milestones.
-4. **Traceability**: Update `reports/progress.md` and linked eval/registry files if validation or new durable artifacts were added.
-5. **Stage & Inspect**: Stage and inspect changed files before commit. Artifact updates must be included in the commit that claims completion.
+1. **Task Closure**: Re-open every active `tasks/task-*` file touched or completed. Mark DoD items as checked `[x]`; mark incomplete items as Deferred `[ ]` with reason + follow-up. Record validation command + PASS/FAIL.
+2. **ADR Closure**: If the work implemented an approved ADR, ensure the ADR status is updated (e.g., `Proposed` → `Accepted` or `Accepted` → `Superseded`).
+3. **Status Sync**: Update `workflow/STATUS.md` to reflect the current state of tasks and milestones (current next action, blockers, and checkpoints).
+4. **Progress Logging**: Append progress entry to `reports/progress.md` with session summary, validation command, commit hash, and next action. Include `Documentation impact: updated <files>` or `Documentation impact: none — <reason>` where required.
+5. **Q&A Log**: Append to `reports/qna-log.md` if the session included a durable owner decision, rationale, failed attempt cause, or changed assumption.
+6. **Registry Sync**: Update `workflow/artifact-registry.md` for new, renamed, superseded, archived, or deleted durable files.
+7. **Devtool & Documentation Docs**: Update `devtool.json`, `devtool.md`, README, and release checklists when commands, release, or user-facing behavior changed.
+8. **Validation Proof**: Ensure the exact validation command run and PASS/FAIL status are recorded in the task/progress files.
+9. **Stage & Inspect**: Stage and inspect changed files before commit. Artifact updates must be included in the commit that claims completion.
 
 A commit must not claim completion while linked artifacts remain inconsistent or have unchecked required DoD items (unless explicitly deferred).
+
+**Mechanical enforcement.** `ysdadev check` runs a release/version consistency gate over this Freshness Pass: it fails if the ADR matching the current `harness_version` is not `Accepted` (catching a version stamp that ran ahead of approval) and if `traceability-matrix.md`, `artifact-registry.md`, `reports/progress.md`, or `doc/harness-evolution-history.md` do not reference the current version. Run it before any completion commit so closure drift is detected automatically rather than by review (ADR-010).
 
 ## C10. Concept capture
 
@@ -323,17 +367,16 @@ Mode first.
 
 ## C25. DevTool contract (`ysdadev`)
 
-Mandatory = the **contract** (`.ysda-harness/devtool.json` map + `devtool.md` guide + the `ysdadev` vocabulary
-and safety below). Recommended default impl = a Python CLI adapter (`scripts/ysdadev.py`) + thin root wrappers:
+Mandatory = the **contract** (`.ysda-harness/devtool.json` map + `devtool.md` guide + the `ysdadev` vocabulary and safety below). Recommended default impl = a Python CLI adapter (`scripts/ysdadev.py`) + thin root wrappers:
 
 ```text
 ysdadev.cmd     # Windows PowerShell / cmd
 ysdadev         # macOS / Linux / WSL
 ```
 
-A stack where Python is a burden may use a stack-native adapter; the contract is unchanged. **Deferral (Fast
-MVP, C15):** defer the façade until ≥2–3 commands are worth wrapping or just after the first working version;
-doc/research/design-only projects may limit to `info`/`list`/`doctor` or omit.
+A stack where Python is a burden may use a stack-native adapter; the contract is unchanged. **Façade First, Legacy Second:** `ysdadev` is the project-local harness façade and must not be a pass-through alias that simply invokes legacy tool help. Legacy tools (e.g. `DevToolFora.ps1`, Gradle scripts, npm scripts, Makefiles) are handlers/mappings behind the façade, never the user-facing command surface. `./ysdadev list` and `./ysdadev.cmd list` must show the canonical ysdadev registry, not legacy tool usage text. If a legacy command maps cleanly, wire it as a handler. If a canonical command is applicable but missing, implement the smallest safe handler or mark it `deferred` with a reason. If a canonical command is not applicable, mark it `not_applicable` with a reason. Do not silently omit commands from the capability model.
+
+**Deferral (Fast MVP, C15):** defer the façade until ≥2–3 commands are worth wrapping or just after the first working version; doc/research/design-only projects may limit to `info`/`list`/`doctor` or omit.
 
 Official invocation is project-local and explicit:
 
@@ -343,33 +386,35 @@ cmd.exe:             ysdadev.cmd <command>
 macOS/Linux/WSL:     ./ysdadev <command>
 ```
 
-Bare `ysdadev <command>` is optional owner convenience only. It may be provided by the owner's shell profile
-function/alias that delegates to the current directory's project-local wrapper. A global/portfolio-level
-`ysdadev` command must not be required, must not shadow project-local wrappers, and should be removed or
-renamed if it collides. The harness standard assumes the legacy global/portfolio `ysdadev` has been retired;
-portfolio dashboards may exist later under a different name or as a delegator that never overrides local intent.
+Bare `ysdadev <command>` is optional owner convenience only. It may be provided by the owner's shell profile function/alias that delegates to the current directory's wrapper. A global/portfolio-level `ysdadev` command must not shadow project-local wrappers. The harness standard assumes the legacy global/portfolio `ysdadev` has been retired.
 
-Principles: standardize the contract, not one global orchestrator. Primary user = owner, not autonomous agent —
-agents must not invent commands (only those in `devtool.json` / project-local `ysdadev list` are valid) and
-must not run owner-gated commands without explicit owner intent in the current task. In documentation and agent
-reports, prefer the official explicit project-local form (`.\ysdadev.cmd ...` / `./ysdadev ...`) to avoid shell
-resolution ambiguity.
+Principles: standardize the contract, not one global orchestrator. Primary user = owner, not autonomous agent — agents must not invent commands (only those in `devtool.json` / project-local `ysdadev list` are valid) and must not run owner-gated commands without explicit owner intent in the current task. Prefer the official explicit project-local form (`.\ysdadev.cmd ...` / `./ysdadev ...`).
 
-### Command registry + `list` drift rule
+### Command capability registry + `list` drift rule
 
-`ysdadev list` must be generated from the same command registry / `devtool.json` used for execution. Do not
-maintain a separate hardcoded help text that can drift when a command is added.
+`ysdadev list` must be generated from the same command registry / `devtool.json` used for execution. Do not maintain a separate hardcoded help text that can drift.
 
 Minimum registry discipline:
-
-1. Every executable command has one registry entry: name, summary, gating, handler/mapping, platform/profile
-   constraints, and whether it is visible in `list`.
-2. `ysdadev list` renders from that registry; `ysdadev list --json` may expose the same registry for tests/tools.
-3. `devtool.md` is either generated from the registry or checked by a drift test.
-4. A devtool change is not complete unless tests prove every visible registry command appears in `ysdadev list`
-   and no documented command is missing from the registry.
-5. Deprecated aliases may exist, but `list` shows the canonical command and marks aliases as aliases, not
-   separate first-class verbs.
+1. `devtool.json` must contain a full capability registry of the canonical harness command vocabulary.
+2. Each command/capability entry must declare:
+   - `canonical_name`: canonical name string.
+   - `summary`: concise description.
+   - `status`: capability state: `supported` (executable handler configured), `unsupported` (not implemented yet), `deferred` (delayed, with reason), `not_applicable` (not relevant to this project type, with reason), or `alias` (pointing to another canonical verb).
+   - `gating`: `agent-safe` or `owner-gated`.
+   - `handler` / `mapping`: executable legacy command, script path, or target action.
+   - `platform_constraints` / `profile_constraints`: e.g. "all", "windows", "macos", "debug", "release".
+   - `list_visible`: Boolean flag determining default visibility in help.
+   - `reason`: string explaining why status is `unsupported`, `deferred`, or `not_applicable`.
+3. `ysdadev list` renders `supported` (and visible) canonical commands by default.
+4. `ysdadev list --all` renders supported + deferred + unsupported + not_applicable capabilities with status and reason.
+5. `ysdadev list --json` exposes the entire capability registry for automated tests and tools.
+6. `devtool.md` is either generated from the registry or tested against it.
+7. A devtool change is incomplete unless tests prove:
+   - the local wrapper invokes the harness adapter, not legacy help directly;
+   - every supported visible command appears in `ysdadev list`;
+   - `ysdadev list --all` accounts for every canonical vocabulary command;
+   - every documented command exists in the registry;
+   - every supported command has a handler/mapping and correct gating.
 
 Vocabulary + gating:
 
@@ -378,7 +423,8 @@ Vocabulary + gating:
 | `info` / `list` / `doctor` | metadata / available commands / prereq check | agent-safe |
 | `diagnose` | run declared read-only diagnostics and create a prompt-ready diagnostic bundle | agent-safe unless configured to include device/OS/private logs |
 | `log collect` | collect configured repo/build/test/runtime logs into an ignored transient bundle | conditional; owner-gated for device/OS/external/private logs |
-| `log summarize <bundle>` | create a redacted concise summary and fix-request prompt from a diagnostic/log bundle | agent-safe |
+| `log stream` / `log stream <source>` | start live reproduction logging (e.g. `device`, `app`, `runtime`) to a transient bundle | conditional; owner-gated unless explicitly declared as safe redacted source |
+| `log summarize <bundle>` | create a redacted concise summary and fix-request prompt from a diagnostic/log/stream bundle | agent-safe |
 | `build` / `build <profile>` | build artifact/profile/variant | agent-safe |
 | `test unit` / `test smoke` / `test localhost` | tests / local web smoke | agent-safe |
 | `clean` | remove build/cache only (no source/data) | agent-safe |
@@ -392,16 +438,9 @@ Vocabulary + gating:
 | `run` / `run <profile>` | launch app/process/profile | owner-gated |
 | `release prepare` / `release verify` | local release readiness checks; no upload/push | owner-gated unless read-only |
 
-`<profile>` is an optional project-local name such as `debug`, `release`, `web`, `desktop`, `package`, `device`,
-or `main`. Expose only profiles that actually work today. Destructive actions (uninstall, clean install) must carry a clear data-loss warning for the owner. A profile may be buildable but not installable; for
-example an unsigned Android `release` APK can validate path/build mapping but may fail device install with a
-signing error. Treat that as `mapping verified / install blocked by signing`, not as a successful install. If the
-owner wants installable release builds, add an explicit signing decision/gate instead of silently using secrets.
-
 ### Diagnostics and log bundles
 
-Problem investigation should be reproducible without pasting scattered terminal output into chat. A project may
-expose `diagnose`, `log collect`, and `log summarize` when it has meaningful logs or failure artifacts.
+Problem investigation should be reproducible without pasting scattered terminal output into chat. A project may expose `diagnose`, `log collect`, `log stream`, and `log summarize` when it has meaningful logs or failure artifacts.
 
 Default behavior:
 
@@ -415,33 +454,26 @@ Default behavior:
 ```
 
 Rules:
-
-1. Bundles are transient and ignored by Git. Raw logs must not be committed. If a durable lesson is needed,
-   summarize it in `reports/progress.md`, `reports/qna-log.md`, or `reports/eval/*` with sensitive content
-   redacted.
-2. `diagnose` should prefer read-only commands: `info`, `doctor`, version checks, recent failed command output,
-   `git status --short`, and project-specific safe log locations declared in `devtool.json`.
-3. Device logs (`adb logcat`, simulator logs), OS logs, user-data paths, network traces, and app-private raw data
-   are privacy-sensitive. They require owner intent in the current task unless the project explicitly declares a
-   safe, redacted, repo-local source.
-4. Redaction is mandatory before generating `diagnostic-summary.md` or `fix-request-prompt.md`. Default redaction
-   covers tokens, passwords, authorization headers, private keys, API keys, cookies, e-mail-like identifiers when
-   not essential, and obvious home-directory/private path fragments when they do not aid diagnosis.
-5. Output is bounded. Default to recent logs / tail windows / size caps. A failed command should show the failing
-   command, exit code, cause hint, and bundle path — not dump the full log to the terminal.
-6. `fix-request-prompt.md` should include: problem statement, reproduction command, expected vs actual result,
-   key redacted log excerpts, environment summary, files likely relevant, and explicit constraints (`no push`,
-   `no real-data apply`, owner-gated commands require approval).
-7. If a command in the diagnostic pipeline fails, record it in `manifest.json` and continue where safe; do not
-   hide partial failures.
-8. `log collect` must never auto-discover arbitrary user files. All log sources are explicit project config,
-   command output, or owner-provided paths.
+1. Bundles are transient and ignored by Git. Raw logs must not be committed. If a durable lesson is needed, summarize it in `reports/progress.md`, `reports/qna-log.md`, or `reports/eval/*` with sensitive content redacted.
+2. `diagnose` should prefer read-only commands: `info`, `doctor`, version checks, recent failed command output, `git status --short`, and project-specific safe log locations.
+3. **Live reproduction logging (`log stream`):** For transient, short-buffered, or device/app-specific issues, `log stream` is preferred.
+   - Flow: **Start streaming first → user reproduces the issue → Ctrl+C stops capture → finalize bundle → summarize → create fix-request prompt.**
+   - During streaming:
+     - Print the transient bundle path immediately.
+     - Write metadata to `manifest.json` (start time, command, source, filters, env/tool versions).
+     - Capture stream output to bounded log files under `logs/`.
+     - Tee concise status updates to the console without flooding/spamming the output.
+     - Ctrl+C must terminate child processes gracefully, record end time, size statistics, exit reasons, and display the next suggested command (e.g. `log summarize`).
+     - Generate or update `diagnostic-summary.md` and `fix-request-prompt.md` after stream termination.
+     - If summarization fails, retain raw logs/manifest and report the partial failure clearly.
+4. Device logs (`adb logcat`, simulator logs), OS logs, user-data paths, network traces, and app-private raw data are privacy-sensitive. They require owner intent in the current task unless the project explicitly declares a safe, redacted, repo-local source.
+5. Redaction is mandatory before generating `diagnostic-summary.md` or `fix-request-prompt.md`. Default redaction covers tokens, passwords, authorization headers, private keys, API keys, cookies, e-mail-like identifiers, and home-directory/private path fragments.
+6. Output is bounded. Default to recent logs / tail windows / size caps (max bytes, max duration limits where supported). A failed command should show the failing command, exit code, cause hint, and bundle path — not dump the full log to the terminal.
+7. If a command in the diagnostic pipeline fails, record it in `manifest.json` and continue where safe.
+8. `log collect` and `log stream` must never auto-discover arbitrary user files. All log sources must be explicitly declared in `devtool.json`.
 
 push/deploy/migration/real-data: always owner-gated, `requires_owner_execution: true` in `devtool.json`.
-`test localhost` manages full lifecycle (check → start server → wait URL → smoke → PASS/FAIL → shutdown unless
-`--keep`); never a hanging `npm run dev`. `devtool.json` is a declarative committed map; transient outputs go
-to ignored `.ysda-harness/{local,tmp,run,cache}/`. If a configured command fails, fail clearly — don't invent
-a fallback. Output follows C19.
+`test localhost` manages full lifecycle (check → start server → wait URL → smoke → PASS/FAIL → shutdown unless `--keep`); never a hanging `npm run dev`. `devtool.json` is a declarative committed map; transient outputs go to ignored `.ysda-harness/{local,tmp,run,cache}/`. If a configured command fails, fail clearly. Output follows C19.
 
 ## C26. Phase Runner (optional)
 
@@ -604,6 +636,14 @@ Do not paste full diffs, logs, or long restatements unless needed to diagnose a 
 ## Changelog
 
 ```text
+v2.8.9 — artifact lifecycle matrix, ysdadev capability registry/list contract, `log stream` live diagnostics.
+  C9: defined explicit Artifact Lifecycle Matrix defining create/update/closure/omit conditions for harness docs.
+  C9: added a "Documentation impact" rule for completion commits.
+  C9/C31: strengthened the Artifact Closure Gate to require a "durable artifact freshness pass" before completion commits.
+  C25: added `log stream` and `log stream <source>` commands for live reproduction logging.
+  C25: defined the project façade contract where ysdadev is the façade, and legacy tools are hidden handlers.
+  C25: updated devtool.json command registry schema to support capability models (canonical name, status, reason, etc.) and `ysdadev list --all`.
+
 v2.8.8 — added ysdadev diagnostics/log collection and command-list drift prevention.
   C25: added command registry discipline so `ysdadev list` is generated from the same registry/devtool map used for execution.
   C25: added `diagnose`, `log collect`, and `log summarize` vocabulary with privacy-aware gating and ignored transient bundles.

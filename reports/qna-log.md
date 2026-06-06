@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-06-06 세션 기록 (v2.8.9 closure)
+
+### Q1: v2.8.9 구현은 끝났는데 왜 STATUS/ADR/task가 "진행 중·미승인"으로 남아 있었습니까?
+* **답변:** 버전 스탬프(`harness-version.json`, `AGENTS.md` 미러, 표준 헤더)가 거버넌스/closure 계층보다 앞서 박혔기 때문입니다. ADR-010이 `Proposed`인 채 구현이 들어가 ADR 게이트(ROLES/IO-CONTRACT/§C9) 순서가 역전됐고, task-004 DoD·STATUS·progress·qna·traceability·registry가 닫히지 않았습니다. 이번 closure pass에서 ADR-010을 Accepted로, task-004를 Done으로 닫고 추적 문서를 v2.8.9로 맞췄습니다.
+* **관련 문서:** Common §C9, [ADR-010](../arch/adr-010-v2.8.9-artifact-registry-streaming.md), ROLES.md, IO-CONTRACT.md.
+
+### Q2: 같은 drift가 반복되지 않게 자동으로 막을 방법은?
+* **답변:** `ysdadev check`에 release/version 일관성 게이트를 추가했습니다. 현재 `harness_version`에 대응하는 ADR이 `Accepted`인지, traceability-matrix/artifact-registry/progress/evolution-history가 현재 버전을 반영하는지를 커밋 전에 검사합니다. 버전만 올리고 승인/추적이 비면 `check`가 ERROR로 떨어집니다.
+* **관련 문서:** Common §C9 (Artifact Closure Gate — Freshness Pass), `scripts/ysdadev.py` `check_release_consistency`.
+
+### Q3: v2.8.9 단위 테스트가 깨져 있던 이유는?
+* **답변:** v2.8.9에서 `list`를 capability registry 기반으로 바꾸면서 `--json` 페이로드 키가 `name`→`canonical_name`으로, 기본 `list`는 `supported` 명령만 노출하도록 바뀌었는데 테스트가 구(舊) contract를 그대로 단언하고 있었습니다. 도구 동작이 의도된 v2.8.9 contract이므로 테스트를 그 기준으로 정정했습니다(`--all`은 전체, 기본은 supported, `--json`은 full registry).
+* **관련 문서:** [ADR-010](../arch/adr-010-v2.8.9-artifact-registry-streaming.md), `tests/test_ysdadev.py`.
+
+---
+
 ## 2026-06-03 세션 기록
 
 ### Q1: `ysdadev list` 누락 drift는 어떻게 방지합니까?

@@ -1,4 +1,6 @@
-# 저장소 활성 구조 가이드 (Harness Repository Structure Guide v2.8.8)
+# 저장소 활성 구조 가이드 (Harness Repository Structure Guide)
+
+> 버전리스 문서입니다. 구체적 규격 버전은 `.ysda-harness/harness-version.json`과 각 표준 헤더에 명시됩니다 (현재 v2.8.9).
 
 ## 1. 권장 활성 작업 트리 구조
 
@@ -41,6 +43,7 @@ D:\Project\ysda-harness\
     adr-007-v2.8.6-runtime-closure-workflow.md
     adr-008-v2.8.7-integrity-consistency-pass.md
     adr-009-v2.8.8-diagnostics-list-registry.md
+    adr-010-v2.8.9-artifact-registry-streaming.md
 
   specs/
     spec-001-v2.8.8-diagnostics-list-registry.md
@@ -60,7 +63,10 @@ D:\Project\ysda-harness\
     qna-log.md              # 결정 사항 질의응답 로그
 
   tasks/
+    task-001-v2.8.6-update.md
+    task-002-v2.8.7-update.md
     task-003-v2.8.8-diagnostics-list-registry.md
+    task-004-v2.8.9-standards-and-facade-update.md
 
   tests/
     test_ysdadev.py         # registry/list/diagnostics drift 테스트

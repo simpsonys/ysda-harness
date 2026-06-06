@@ -1,6 +1,6 @@
-# YSDA Project Init Harness Standard v2.8.8
+# YSDA Project Init Harness Standard v2.8.9
 
-> Greenfield (new project) standard. All shared rules live in **YSDA Harness Common Core v2.8.8** (`ysda-harness-common.md`),
+> Greenfield (new project) standard. All shared rules live in **YSDA Harness Common Core v2.8.9** (`ysda-harness-common.md`),
 > referenced here as `Common §Cn`. This file holds only init-specific lifecycle. For existing projects use the
 > companion `ysda-existing-project-harness-adoption-standard.md`.
 > Bootstrap/reference document — not loaded during normal work (Common §C4).
@@ -27,7 +27,7 @@ doc/
 
 Source of truth: `AGENTS.md`, `workflow/STATUS.md`, `ROLES.md`, `IO-CONTRACT.md` (Common §C6). `AGENTS.md` must include a compact Runtime Work Cycle section mirrored from Common §C31, including the Artifact Closure Gate (§C9) before commit, so normal owner prompts can remain short. The mirrored block must carry the Common version marker (Common §C4) and the agent must stamp `agents_md_mirror_version` in `harness-version.json` so later upgrades can detect drift. Generate
 spec/ADR/task/concept thin skills under `.agents/skills/` pointing back to Common §C7/§C8/§C9/§C10. README
-timing per Common §C23. `ysdadev` façade per Common §C25 — create at init unless deferred under Fast MVP (§C15); if the project has meaningful runtime/build/test logs, include the Common §C25 diagnostics commands (`diagnose`, `log collect`, `log summarize`) with raw bundles ignored under `.ysda-harness/run/diagnostics/`. If the project produces downloadable artifacts, apply Common §C29 before push/public release. The agent, not the owner, creates/updates `.ysda-harness/harness-version.json` (Common §C3).
+timing per Common §C23. `ysdadev` façade per Common §C25 — create at init unless deferred under Fast MVP (§C15); the new façade must be registry-backed from the start. If the project has meaningful runtime/build/test logs, include the Common §C25 diagnostics commands (`diagnose`, `log collect`, `log stream`, `log summarize`) in the capability registry, with raw transient bundles ignored under `.ysda-harness/run/diagnostics/`. If the project produces downloadable artifacts, apply Common §C29 before push/public release. The agent, not the owner, creates/updates `.ysda-harness/harness-version.json` (Common §C3).
 
 ## I3. STATUS dashboard
 
@@ -91,6 +91,7 @@ owner explicitly asks. For Fast MVP, CI/CD can be deferred and recorded in STATU
 이 프로젝트를 현재 YSDA Harness Standard 기준으로 초기화해줘.
 AGENTS.md에는 짧은 runtime work cycle을 포함해서 이후 작업 prompt가 길어지지 않게 해줘.
 프로젝트 성격을 파악해서 필요한 workflow 문서와 owner용 ysdadev command façade까지 준비해줘.
+ysdadev façade는 처음부터 registry-backed 형태로 구성해주고, 런타임/디바이스 로그 수집이 의미 있다면 log stream을 포함하여 diagnostics 관련 명령어(diagnose, log collect, log stream, log summarize)를 설정해줘. raw diagnostics bundle은 `.ysda-harness/run/diagnostics/` 아래에서 git ignore되게 해줘.
 제품 기능 구현은 아직 하지 말고, 결과는 한국어로 compact하게 요약해줘.
 ```
 Optional when the standard isn't in the repo: `Harness standard: <path> / Local: <path> / Git: <remote> / Purpose: <…>`.
@@ -116,6 +117,10 @@ push는 하지 말고 다음 액션만 compact하게.
 
 ## Changelog
 ```text
+v2.8.9 — new projects inherit the same diagnostics/log stream and registry/list contract.
+  I2: new project ysdadev façade must be registry-backed from the start; diagnostics commands include log stream where applicable; raw diagnostics transient bundles ignored.
+  Appendix prompts: updated to require registry-backed façade and diagnostics commands list.
+
 v2.8.8 — synced to Common v2.8.8 diagnostics/devtool-list update.
   I2: new projects may include `diagnose` / `log collect` / `log summarize` when meaningful logs exist.
   I2: diagnostics raw bundles must remain transient under ignored `.ysda-harness/run/diagnostics/`.

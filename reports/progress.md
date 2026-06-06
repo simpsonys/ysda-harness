@@ -1,6 +1,36 @@
 # YSDA 하네스 적용 진행 보고서 (Progress Report)
 
-본 문서는 `ysda-harness` 표준 저장소의 v2.8.8 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다.
+본 문서는 `ysda-harness` 표준 저장소의 자체 적용(Self-Adoption) 및 소유자용 문서 현지화 진행 역사를 기록하는 개발 히스토리 저널입니다. (최신 반영: v2.8.9)
+
+---
+
+## 스프린트 진행 일지 (2026-06-06) - v2.8.9 거버넌스/Closure 정합화
+
+* **작업 내용:**
+  * v2.8.9 구현(표준 3종/`ysdadev`/메타데이터)은 완료돼 있었으나, ADR/task/STATUS/추적 문서 등 closure 계층이 어긋난 상태를 정합화
+  * ADR-010 `Proposed` → `Accepted` 처리 (구현이 승인보다 앞서 있던 순서 역전 해소)
+  * task-004 DoD 마감 및 phantom spec 참조 정리 (ADR-010 Verification Plan 기준으로 정정)
+  * traceability-matrix에 ADR-007/008/010 누락 행 보강, artifact-registry에 ADR-010·task-001/002/004 등재 및 추적 범위 명시
+  * 진화 이력(harness-evolution-history)에 v2.8.9 항목 추가
+  * v2.8.9 변경으로 깨져 있던 단위 테스트 2건(`list --json` 키, 기본 list 노출 범위)을 v2.8.9 contract에 맞춰 정정
+  * `ysdadev check`에 release/version 일관성 게이트(현재 버전 ADR Accepted 여부 + 추적 문서 freshness) 추가 — 이번 같은 drift를 자동 탐지
+  * 버전 라벨이 stale했던 STATUS §6 및 구조 가이드(파일명 versionless화) 정리
+* **검증:**
+  * `.\ysdadev.cmd check` PASS (release 일관성 게이트 포함, 에러 0건)
+  * `python -m unittest discover -s tests` 전체 PASS
+* **커밋 메시지(예정):** `chore: close v2.8.9 governance/closure pass`
+
+---
+
+## 스프린트 진행 일지 (2026-06-03) - v2.8.9 업데이트 (구현)
+
+* **작업 내용:**
+  * 하네스 표준 v2.8.9 동기화 (Artifact Lifecycle Matrix, ysdadev Façade & Capability Registry, `log stream`)
+  * `ysdadev`에 `log stream` 실시간 로깅 및 `list --all`/`list --json` capability 노출 구현
+  * `devtool.json`/`harness-version.json`/`AGENTS.md` 미러 v2.8.9 동기화
+* **검증:**
+  * `.\ysdadev.cmd check`, `list`, `list --json`, `doctor` 패스
+* **커밋 메시지:** `feat: add artifact lifecycle, capability registry, and log stream (v2.8.9)`
 
 ---
 

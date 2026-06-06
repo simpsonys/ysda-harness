@@ -1,6 +1,6 @@
-# YSDA Existing Project Harness Adoption Standard v2.8.8
+# YSDA Existing Project Harness Adoption Standard v2.8.9
 
-> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.8**
+> For existing projects — or a slice of a large one. All shared rules live in **YSDA Harness Common Core v2.8.9**
 > (`ysda-harness-common.md`), referenced as `Common §Cn`. This file holds only adoption-specific behavior.
 > First goal is **visibility, not refactoring.** Primary mode for company work and pre-AGENTS.md projects.
 > Bootstrap/reference document — not loaded during normal work (Common §C4).
@@ -159,22 +159,18 @@ Makefile, etc.). Adoption maps it onto the Common §C25 contract; it does not re
 
 ```text
 1. Detect existing devtool scripts and their commands.
-2. .ysda-harness/devtool.json maps ysdadev vocabulary → existing commands (no rewrite of the underlying script).
-3. Add thin project-root wrappers: ysdadev.cmd and/or ysdadev, plus scripts/ysdadev.py if useful.
-4. Classify each command agent-safe vs owner-gated (Common §C25).
-5. devtool.md lists only commands that work today and shows official explicit invocation.
-6. Ensure `ysdadev list` is generated from the same command registry/devtool map used for execution.
-7. If meaningful project logs exist, expose diagnostics using Common §C25 `diagnose` / `log collect` /
-   `log summarize`, writing raw bundles only under ignored `.ysda-harness/run/diagnostics/`.
+2. Create/repair project-local ysdadev façade. ysdadev is the main façade and must NOT be a pass-through alias that simply invokes legacy help. Legacy tools are handlers/mappings behind the façade, never the user-facing command surface.
+3. Build a command capability registry in .ysda-harness/devtool.json.
+4. Define capability status for each canonical command: supported, unsupported, deferred, or not_applicable. Do not silently omit commands just because the legacy tool lacks them.
+5. Wire legacy commands as handlers for supported canonical commands. If a command is applicable but missing, implement the smallest safe handler or mark as deferred.
+6. Ensure `./ysdadev list` and `./ysdadev.cmd list` render supported canonical commands from the registry, not legacy usage text. ysdadev list --all must show all commands including deferred/unsupported/not_applicable with reasons.
+7. Include `log stream` in the registry and facade commands when runtime/device/app logs are meaningful.
+8. Expose diagnostics using Common §C25 diagnose / log collect / log stream / log summarize, writing raw bundles only under ignored .ysda-harness/run/diagnostics/.
 ```
 
-Do not install or depend on a global/portfolio `ysdadev`. If a legacy global `ysdadev` exists and shadows the
-local wrapper, remove/rename it or document that official commands use `.\ysdadev.cmd` / `./ysdadev` only.
-Bare `ysdadev ...` is a local shell convenience, not the project contract.
+Do not install or depend on a global/portfolio `ysdadev`. If a legacy global `ysdadev` exists and shadows the local wrapper, remove/rename it or document that official commands use `.\ysdadev.cmd` / `./ysdadev` only. Bare `ysdadev ...` is a local shell convenience, not the project contract.
 
-Scoped mode: expose only read-only verbs defined in Common §C25 (`info`/`list`/`doctor`, read-only `diagnose`,
-plus a read-only `release verify` if it touches nothing); never wire install/run/device/migration or raw
-device/OS log collection into a repo you don't own.
+Scoped mode: expose only read-only verbs defined in Common §C25 (`info`/`list`/`doctor`, read-only `diagnose`, plus a read-only `release verify` if it touches nothing); never wire install/run/device/migration, raw device/OS log collection, or `log stream` into a repo you don't own.
 
 ## E12. current-architecture snapshot
 
@@ -223,7 +219,9 @@ flows just because a cleaner workflow is possible.
 ### A.1 Adopt — short default
 ```text
 이 기존 프로젝트를 현재 YSDA Harness 기준으로 점검하고 필요한 부분만 보강해줘.
-제품 코드 변경 없이 workflow, .ysda-harness, .gitignore, owner-facing ysdadev façade, 필요한 경우 CI/CD artifact retention 정책을 프로젝트 성격에 맞게 준비해줘.
+제품 코드 변경 없이 workflow, .ysda-harness, .gitignore, ysdadev façade 및 capability registry, 필요한 경우 CI/CD artifact retention 정책을 프로젝트 성격에 맞게 준비해줘.
+기존 도구를 단순히 pass-through하여 도움말을 보여주지 말고, 독자적인 façade와 capability registry를 devtool.json에 구축해줘. 런타임/디바이스/앱 로그가 의미 있다면 log stream 명령어를 포함해줘.
+커밋 및 마일스톤 완료 전에는 반드시 Artifact Closure GateFreshness Pass를 거치도록 설계해줘.
 결과는 한국어로 compact하게 요약해줘.
 ```
 
@@ -231,8 +229,10 @@ flows just because a cleaner workflow is possible.
 ```text
 이 기존 프로젝트를 현재 YSDA Harness 기준으로 점검하고 필요한 부분만 보강해줘. 제품 코드 수정 금지.
 현재 구조를 먼저 이해(§E5/E12)하고, §E7 11개 렌즈로 숨은 결정 발굴 → adr-candidates(최대 5, 기본 Blocking=No).
-기존 devtool은 다시 짜지 말고 ysdadev로 매핑(§E11). CI/CD/릴리즈 산출물이 있으면 retention/release 정책은 Common §C29에 맞춰 점검. global ysdadev에 의존하지 말고 project-local wrapper만 사용.
+기존 devtool을 단순히 pass-through하지 말고 project-local ysdadev façade와 capability registry로 매핑(§E11)해줘. ysdadev list는 registry에서 렌더링되게 하고, 런타임/디바이스 로그가 유의미하면 log stream을 추가해줘.
+CI/CD/릴리즈 산출물이 있으면 retention/release 정책은 Common §C29에 맞춰 점검. global ysdadev에 의존하지 말고 project-local wrapper만 사용.
 legacy debt는 active blocker가 아니면 Checkpoint(§E9). dependency 추가·migration·push 금지.
+커밋 전에 task DoD, STATUS, progress, qna-log, artifact-registry 등의 freshness pass를 필수로 거치게 해줘.
 결과는 한국어로 compact하게(수정 파일 / 현재 상태 / 발견 문제 / ADR 후보 / Checkpoints / 다음 액션).
 ```
 
@@ -248,6 +248,11 @@ legacy debt는 active blocker가 아니면 Checkpoint(§E9). dependency 추가·
 
 ## Changelog
 ```text
+v2.8.9 — adoption agents must create a project-local ysdadev façade even when a legacy DevTool exists; legacy scripts are only handlers/mappings, never the user-facing command surface.
+  E4/E13: updated Artifact Closure Gate reference and artifact freshness pass checks.
+  E11: ysdadev adoption clarified where ysdadev is the façade, not a pass-through alias; list must render registry commands; capability models defined including unsupported/deferred/not_applicable status.
+  Appendix owner prompts: updated to direct agents to establish ysdadev façade first, define registry capability status, map legacy scripts as handlers, add `log stream` when applicable, and enforce artifact freshness checks.
+
 v2.8.8 — synced to Common v2.8.8 diagnostics/devtool-list update.
   E11: ysdadev adoption now requires `list` to render from the execution registry/devtool map, preventing stale command help.
   E11: adoption may wire `diagnose` / `log collect` / `log summarize` when meaningful logs exist, with raw bundles ignored under `.ysda-harness/run/diagnostics/`.

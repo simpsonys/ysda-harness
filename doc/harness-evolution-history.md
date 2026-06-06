@@ -75,3 +75,14 @@
   * **Diagnostics flow:** `diagnose`, `log collect`, `log summarize <bundle>` 명령을 추가하여 read-only 진단 정보와 configured log를 prompt-ready bundle로 모읍니다.
   * **Redacted handoff:** `diagnostic-summary.md`와 `fix-request-prompt.md`를 redaction 후 생성하여 다음 AI/code-assist 세션에 안전하게 전달할 수 있게 했습니다.
   * **Transient raw logs:** raw bundle은 `.ysda-harness/run/diagnostics/` 아래 Git ignored 경로에만 생성하도록 표준화했습니다.
+
+---
+
+## v2.8.9 — 산출물 수명 주기 및 실시간 로그 스트리밍
+
+* **주요 내용:** 산출물 방치(Artifact Rot)와 명령 표면(command surface)의 표준 괴리를 줄이고, 실패 재현용 실시간 로그 수집을 도입했습니다.
+* **조정 사항:**
+  * **Artifact Lifecycle Matrix:** 주요 하네스 산출물의 생성/변경/종료/생략 조건을 §C9에 매트릭스로 명시하고, Artifact Closure Gate에 커밋 전 Freshness Pass를 강화했습니다.
+  * **ysdadev Façade & Capability Registry:** `ysdadev`가 legacy 도구의 도움말이 아니라 canonical command registry를 렌더링하도록 하고, `supported`/`unsupported`/`not_applicable` 등 capability 상태를 `devtool.json`에 모델링했습니다. `list --all`/`list --json`로 전체·기계가독 형태를 노출합니다.
+  * **log stream:** 실시간 재현 로그 캡처와 graceful Ctrl+C 종료를 포함하는 `log stream` 명령을 표준/façade에 추가했습니다.
+  * **Release 일관성 게이트:** `ysdadev check`가 현재 버전 ADR의 Accepted 여부와 추적 문서 freshness를 커밋 전에 검사하여, "버전만 올리고 승인·추적이 비는" drift를 자동 탐지합니다 (v2.8.9 closure pass에서 보강).

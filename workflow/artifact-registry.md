@@ -1,6 +1,6 @@
 # YSDA 하네스 산출물 관리 대장 (Artifact Registry)
 
-본 대장은 저장소 내부에서 현재 관리 및 활용 중인 모든 활성 하네스 문서들의 상태와 목적을 투명하게 추적합니다.
+본 대장은 저장소 내부에서 현재 관리 및 활용 중인 **거버넌스·워크플로우·추적 산출물**(런타임 규칙, 워크플로우 문서, 품질 기준, 리포트, Spec/ADR/Task)의 상태와 목적을 추적합니다. `standards/`·`doc/`·`prompts/`·`scripts/`·`tests/`는 본 대장이 아니라 구조 가이드(`doc/harness-repository-structure-guide.md`)가 안내합니다.
 
 ## 활성 산출물 대장 (Active Artifact Registry)
 
@@ -25,4 +25,8 @@
 | [arch/adr-007-v2.8.6-runtime-closure-workflow.md](../arch/adr-007-v2.8.6-runtime-closure-workflow.md) | ADR 결정서 | 설계자 | Accepted | 런타임 종료 절차 및 Artifact Closure Gate 승인안 |
 | [arch/adr-008-v2.8.7-integrity-consistency-pass.md](../arch/adr-008-v2.8.7-integrity-consistency-pass.md) | ADR 결정서 | 설계자 | Accepted | 하네스 운영 무결성 및 일관성 강화 승인안 |
 | [arch/adr-009-v2.8.8-diagnostics-list-registry.md](../arch/adr-009-v2.8.8-diagnostics-list-registry.md) | ADR 결정서 | 설계자 | Accepted | ysdadev diagnostics 및 registry-backed list 도입 승인안 |
+| [arch/adr-010-v2.8.9-artifact-registry-streaming.md](../arch/adr-010-v2.8.9-artifact-registry-streaming.md) | ADR 결정서 | 설계자 | Accepted | Artifact Lifecycle Matrix, capability registry, log stream 도입 승인안 (v2.8.9) |
+| [tasks/task-001-v2.8.6-update.md](../tasks/task-001-v2.8.6-update.md) | 작업 기록 | 실행자 | Done | v2.8.6 Artifact Closure Gate/런타임 워크플로우 작업 |
+| [tasks/task-002-v2.8.7-update.md](../tasks/task-002-v2.8.7-update.md) | 작업 기록 | 실행자 | Done | v2.8.7 무결성/일관성 강화 작업 |
 | [tasks/task-003-v2.8.8-diagnostics-list-registry.md](../tasks/task-003-v2.8.8-diagnostics-list-registry.md) | 작업 기록 | 실행자 | Done | v2.8.8 표준/도구/검증 동기화 작업 |
+| [tasks/task-004-v2.8.9-standards-and-facade-update.md](../tasks/task-004-v2.8.9-standards-and-facade-update.md) | 작업 기록 | 실행자 | Done | v2.8.9 표준/façade/closure 정합화 작업 |

@@ -1,5 +1,5 @@
 {
-  "devtool_version": "2.8.8",
+  "devtool_version": "2.8.9",
   "commands": {
     "info": {
       "description": "Show project harness metadata and configuration details",
@@ -7,6 +7,8 @@
       "platform_constraints": "all",
       "profile_constraints": "default",
       "list_visible": true,
+      "status": "supported",
+      "reason": "",
       "mapping": "scripts/ysdadev.py"
     },
     "list": {
@@ -15,6 +17,8 @@
       "platform_constraints": "all",
       "profile_constraints": "default",
       "list_visible": true,
+      "status": "supported",
+      "reason": "",
       "mapping": "scripts/ysdadev.py"
     },
     "doctor": {
@@ -23,6 +27,8 @@
       "platform_constraints": "all",
       "profile_constraints": "default",
       "list_visible": true,
+      "status": "supported",
+      "reason": "",
       "mapping": "scripts/ysdadev.py"
     },
     "check": {
@@ -31,6 +37,8 @@
       "platform_constraints": "all",
       "profile_constraints": "default",
       "list_visible": true,
+      "status": "supported",
+      "reason": "",
       "mapping": "scripts/ysdadev.py"
     },
     "diagnose": {
@@ -39,6 +47,8 @@
       "platform_constraints": "all",
       "profile_constraints": "default",
       "list_visible": true,
+      "status": "supported",
+      "reason": "",
       "mapping": "scripts/ysdadev.py"
     },
     "log collect": {
@@ -47,6 +57,18 @@
       "platform_constraints": "all",
       "profile_constraints": "default",
       "list_visible": true,
+      "status": "supported",
+      "reason": "",
+      "mapping": "scripts/ysdadev.py"
+    },
+    "log stream": {
+      "description": "Start live reproduction logging to a transient bundle",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "supported",
+      "reason": "",
       "mapping": "scripts/ysdadev.py"
     },
     "log summarize": {
@@ -55,7 +77,169 @@
       "platform_constraints": "all",
       "profile_constraints": "default",
       "list_visible": true,
+      "status": "supported",
+      "reason": "",
       "mapping": "scripts/ysdadev.py"
+    },
+    "build": {
+      "description": "Build artifact/profile/variant",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "unsupported",
+      "reason": "This is a standards-only canonical repository. Product build tools are not implemented.",
+      "mapping": "unsupported"
+    },
+    "clean": {
+      "description": "Remove build/cache only (no source/data)",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "unsupported",
+      "reason": "This is a standards-only canonical repository. Product clean tools are not implemented.",
+      "mapping": "unsupported"
+    },
+    "test unit": {
+      "description": "Run unit tests",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "unsupported",
+      "reason": "Tests are limited to compliance checks in this repo.",
+      "mapping": "unsupported"
+    },
+    "test smoke": {
+      "description": "Run smoke tests",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "unsupported",
+      "reason": "Tests are limited to compliance checks in this repo.",
+      "mapping": "unsupported"
+    },
+    "test localhost": {
+      "description": "Run local web smoke tests",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "unsupported",
+      "reason": "Tests are limited to compliance checks in this repo.",
+      "mapping": "unsupported"
+    },
+    "device list": {
+      "description": "List connected devices / check connectivity",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "device doctor": {
+      "description": "Check device connectivity diagnostics",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "device connect": {
+      "description": "Connect to a specific device/emulator",
+      "requires_owner_execution": true,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "package status": {
+      "description": "Check if package is installed / version",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "package uninstall": {
+      "description": "Remove package from device (destructive)",
+      "requires_owner_execution": true,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "install": {
+      "description": "Install local artifact/profile to device/runtime",
+      "requires_owner_execution": true,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "install clean": {
+      "description": "Uninstall existing package then install (destructive)",
+      "requires_owner_execution": true,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "test device": {
+      "description": "Device/instrumented checks",
+      "requires_owner_execution": true,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "run": {
+      "description": "Launch app/process/profile",
+      "requires_owner_execution": true,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "not_applicable",
+      "reason": "This repository has no device/package runtimes.",
+      "mapping": "not_applicable"
+    },
+    "release prepare": {
+      "description": "Local release readiness checks",
+      "requires_owner_execution": true,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "unsupported",
+      "reason": "This is a standards-only canonical repository. Product release tools are not implemented.",
+      "mapping": "unsupported"
+    },
+    "release verify": {
+      "description": "Verify local release checklist without upload",
+      "requires_owner_execution": false,
+      "platform_constraints": "all",
+      "profile_constraints": "default",
+      "list_visible": true,
+      "status": "unsupported",
+      "reason": "This is a standards-only canonical repository. Product release tools are not implemented.",
+      "mapping": "unsupported"
     }
   },
   "diagnostics": {
