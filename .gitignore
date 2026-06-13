@@ -1,0 +1,130 @@
+# ==================================================
+# YSDA Life Harness — .gitignore
+# --------------------------------------------------
+# Track ONLY the reusable Harness Core:
+#   README.md AGENTS.md CHANGELOG.md ROADMAP.md STATUS.md
+#   harness/  examples/  docs/  tests/  .gitignore
+#
+# Everything else in this directory is the PRIVATE runtime
+# vault (or local state) and must NOT be committed.
+# ==================================================
+
+# --------------------------------------------------
+# Private vault data (runtime data target)
+# --------------------------------------------------
+vault/
+private/
+*.private.md
+*.local.md
+
+# Local config (real, secret) — never commit
+vault_config.local.yaml
+
+# Private domain folders of the live vault (kept on disk, not tracked).
+# Anchored to repo root (leading slash) so identically-named folders
+# under examples/sample_vault/ are NOT ignored.
+/00_Inbox/
+/05_Sources/
+/20_Weekly/
+/25_Monthly/
+/30_Health/
+/40_Finance/
+/50_Family/
+/60_WorkBoundary/
+/70_Projects/
+/80_Learning/
+/90_YSDA/
+/95_Retirement/
+/99_Legacy/
+/99_System/
+/_dashboard/
+/_templates/
+/attachments/
+/NVIDIA Corporation/
+
+# --------------------------------------------------
+# Temporary or generated files
+# --------------------------------------------------
+tmp/
+.cache/
+.local/
+latest_md.md
+*.bak
+*.backup
+*.orig
+*.rej
+*.tmp
+*.temp
+*.log
+
+# Agent brain / planning artifacts
+implementation_plan.md
+task.md
+walkthrough.md
+
+# --------------------------------------------------
+# Local tool / app state
+# --------------------------------------------------
+.obsidian/
+.omx/
+.claude/
+
+# --------------------------------------------------
+# Large / private binary artifacts anywhere
+# --------------------------------------------------
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.heic
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.pptx
+*.zip
+*.7z
+*.rar
+*.mp3
+*.csv
+*.tsv
+
+# Allow images intentionally added to harness/examples (e.g. diagrams)
+!harness/**/*.png
+!examples/**/*.png
+!docs/**/*.png
+
+# --------------------------------------------------
+# OS / editor noise
+# --------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --------------------------------------------------
+# Script cache (if helper scripts are ever added)
+# --------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# --------------------------------------------------
+# Sync / cloud conflict files
+# --------------------------------------------------
+*conflicted copy*
+*Conflicted copy*
+*충돌*
+*.sync-conflict*
+.gdrive/
+.dropbox

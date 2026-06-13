@@ -1,0 +1,92 @@
+# =====================================================================
+# YSDA Life Harness — Vault Config (EXAMPLE)
+# ---------------------------------------------------------------------
+# This is a SAMPLE configuration. Copy it to the repository root as
+# `vault_config.local.yaml` and edit the paths to match your own vault.
+#
+#     cp harness/config/vault_config.example.yaml vault_config.local.yaml
+#
+# `vault_config.local.yaml` is git-ignored and must NEVER be committed.
+#
+# The harness reads domains through this mapping instead of hard-coding
+# folder names. To rename, reorder, or add a domain folder, change it
+# here — the harness rules refer to domains by KEY (e.g. `health`),
+# not by concrete folder name (e.g. `30_Health`).
+# =====================================================================
+
+vault:
+  # Absolute path to your real, private Obsidian vault (the runtime
+  # data target). Keep this OUTSIDE the shareable harness repository.
+  root: "D:/Obsidian/YSDA-Life-Vault"
+
+  # Default user-facing language for generated notes and replies.
+  language: "ko"
+
+# ---------------------------------------------------------------------
+# Domain → path mapping
+# ---------------------------------------------------------------------
+# `path` values are relative to `vault.root`. The numeric prefixes are
+# the recommended default layout, but only the KEYS are contractual.
+domains:
+  inbox:
+    path: "00_Inbox"
+  sources:
+    path: "05_Sources"
+  weekly:
+    path: "20_Weekly"
+  monthly:
+    path: "25_Monthly"
+  health:
+    path: "30_Health"
+  finance:
+    path: "40_Finance"
+  family:
+    path: "50_Family"
+  work_boundary:
+    path: "60_WorkBoundary"
+  projects:
+    path: "70_Projects"
+  learning:
+    path: "80_Learning"
+  ysda:
+    path: "90_YSDA"
+  retirement:
+    path: "95_Retirement"
+  legacy:
+    path: "99_Legacy"
+
+# ---------------------------------------------------------------------
+# Operational folders (not life domains)
+# ---------------------------------------------------------------------
+system:
+  dashboard:
+    path: "_dashboard"
+  templates:
+    path: "_templates"
+  # Where the harness rules/prompts/contracts live inside the runtime
+  # vault. In the shareable repo these are under `harness/`.
+  system:
+    path: "99_System"
+
+# ---------------------------------------------------------------------
+# Inbox entry points
+# ---------------------------------------------------------------------
+inbox:
+  latest_md: "00_Inbox/latest_md.md"
+  raw_dir: "00_Inbox/raw"
+  attachments_dir: "00_Inbox/attachments"
+  # `.md` files under this folder are treated as scratch storage and are
+  # never analyzed, routed, or cleared by the harness.
+  tmp_dir: "00_Inbox/tmp"
+
+# ---------------------------------------------------------------------
+# Source Bundle archive layout (under `sources.path`)
+# ---------------------------------------------------------------------
+sources:
+  # Folder name pattern for each processed input bundle.
+  bundle_pattern: "YYYY/YYYY-MM/YYYYMMDD_HHMM_{domain}_{short_topic}"
+  files:
+    source: "source.md"
+    extracted: "extracted.md"
+    manifest: "manifest.md"
+    attachments: "attachments"
