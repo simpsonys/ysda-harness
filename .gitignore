@@ -1,0 +1,92 @@
+# ==================================================
+# YSDA Work Harness — .gitignore
+# --------------------------------------------------
+# Track ONLY the reusable Harness Core:
+#   README/AGENTS/CHANGELOG/ROADMAP/STATUS, harness/, examples/, docs/, tests/
+# Everything else is the PRIVATE work vault or local/sensitive state.
+# ==================================================
+
+# Private work vault (runtime data target)
+vault/
+private/
+*.private.md
+*.local.md
+
+# Confidentiality safety-net — never commit these even if misplaced
+*.sensitive.md
+*.restricted.md
+
+# Local config (real) — never commit
+vault_config.local.yaml
+
+# Sensitive exports / captures
+exports/
+attachments/
+recordings/
+transcripts/
+
+# Temporary / generated
+tmp/
+.cache/
+.local/
+latest_md.md
+*.bak
+*.backup
+*.orig
+*.rej
+*.tmp
+*.log
+
+# Agent brain / planning artifacts
+implementation_plan.md
+task.md
+walkthrough.md
+
+# Local tool / app state
+.obsidian/
+.omx/
+.claude/
+
+# Large / binary artifacts (allow diagrams under harness/examples/docs)
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.pptx
+*.zip
+*.7z
+*.rar
+*.mp3
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+!harness/**/*.png
+!examples/**/*.png
+!docs/**/*.png
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Script cache (if helpers are ever added)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Sync / cloud conflict files
+*conflicted copy*
+*Conflicted copy*
+*충돌*
+*.sync-conflict*

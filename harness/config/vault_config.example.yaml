@@ -1,0 +1,79 @@
+# =====================================================================
+# YSDA Work Harness — Vault Config (EXAMPLE)
+# ---------------------------------------------------------------------
+# Copy this file to the repository root as `vault_config.local.yaml`
+# and edit the paths to match your own private work vault.
+#
+#     cp harness/config/vault_config.example.yaml vault_config.local.yaml
+#
+# `vault_config.local.yaml` is git-ignored and must NEVER be committed.
+#
+# The harness refers to domains by KEY (e.g. `meetings`), not by concrete
+# folder name (e.g. `40_Meetings`). Rename/reorder/add folders here only.
+# =====================================================================
+
+vault:
+  # Absolute path to your real, private work vault (runtime data target).
+  # Keep this OUTSIDE the shareable harness repository.
+  root: "D:/Obsidian/YSDA-Work-Vault"
+
+  # Default user-facing language for generated notes and replies.
+  language: "ko"
+
+  # Default confidentiality applied when a note does not declare one.
+  default_confidentiality: "internal"
+
+# ---------------------------------------------------------------------
+# Domain → path mapping  (paths are relative to vault.root)
+# ---------------------------------------------------------------------
+domains:
+  inbox:
+    path: "00_Inbox"
+  daily:
+    path: "10_Daily"
+  weekly:
+    path: "20_Weekly"
+  projects:
+    path: "30_Projects"
+  meetings:
+    path: "40_Meetings"
+  decisions:
+    path: "50_Decisions"
+  actions:
+    path: "60_Actions"
+  risks:
+    path: "70_Risks"
+  people:
+    path: "80_People"
+  references:
+    path: "90_References"
+
+# ---------------------------------------------------------------------
+# Operational folders (not work domains)
+# ---------------------------------------------------------------------
+system:
+  dashboard:
+    path: "_dashboard"
+  templates:
+    path: "_templates"
+
+# ---------------------------------------------------------------------
+# Inbox entry points
+# ---------------------------------------------------------------------
+inbox:
+  latest_md: "00_Inbox/latest_md.md"
+  # `.md` files under tmp/ are scratch and are never analyzed or cleared.
+  tmp_dir: "00_Inbox/tmp"
+
+# ---------------------------------------------------------------------
+# Confidentiality levels (lowest → highest sensitivity)
+# ---------------------------------------------------------------------
+confidentiality:
+  levels:
+    - public_sample    # fake/sanitized data only — safe to share
+    - personal_work    # personal work management content
+    - internal         # ordinary internal work content (default)
+    - sensitive        # sensitive company/project/person details
+    - restricted       # never copy into external tools or shared repos
+  # Levels at or above this are never archived verbatim by the harness.
+  no_verbatim_archive_at: "restricted"
