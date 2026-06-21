@@ -6,6 +6,7 @@ YSDA Life Harness Core의 방향성입니다. (사적 삶의 로드맵이 아니
 - [x] Harness Core / Private Vault 분리 구조 도입.
 - [x] 도메인→경로 매핑 config 개념 도입.
 - [x] 가짜 데이터 예시(`examples/`) 및 수동 스모크 테스트.
+- [x] Structure Sync 계약과 Startup Cockpit 샘플 도입.
 
 ## Next
 - [ ] 사적 볼트를 별도 `YSDA-Life-Vault/` 디렉터리/repo로 물리적 이주 (현재는 git-ignore 격리).

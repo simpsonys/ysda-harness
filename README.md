@@ -68,6 +68,7 @@ ysda-life-harness/
 | 도메인 키 | 기본 폴더 | 용도 |
 |---|---|---|
 | `inbox` | `00_Inbox` | 미처리 입력 큐 |
+| `archive` | `04_Archive` | 계속 남길 standing reference 원본 코퍼스 |
 | `sources` | `05_Sources` | 처리 완료 원본 아카이브(Source Bundle) |
 | `weekly` | `20_Weekly` | 주간 회고 + 일별 통합 기입 |
 | `monthly` | `25_Monthly` | 월간 거시 흐름 |
@@ -95,6 +96,12 @@ ysda-life-harness/
 
 상세: `harness/workflows/inbox_processing.md`, `harness/prompts/process_inbox.md`, `harness/contracts/inbox_io_contract.md`.
 
+### Startup Cockpit 원칙
+- 매일 여는 첫 화면은 `Today / Next 3 / Attention`을 분리한 cockpit으로 구성합니다.
+- `Today`는 날짜·주차·날씨/상태·우선순위·짧은 quote를 담고, 내부 상태값(`fresh`, `stale`) 대신 `Last updated ...` 같은 사용자-facing 문구를 사용합니다.
+- `Next 3`는 실행 항목 3개 이하, `Attention`은 놓치면 안 되는 리스크/경계 신호 3개 이하로 제한합니다.
+- 상세 setup 원칙은 `docs/obsidian_startup_dashboard_setup.md`, 가짜 예시는 `examples/sample_vault/_dashboard/life_dashboard.md`를 참조하십시오.
+
 ### Inbox 처리 핵심 규칙
 - `inbox/`는 **큐**이며 보관소가 아니다. `inbox/tmp/**/*.md`는 scratch로 처리 대상에서 제외.
 - 입력 1건당 **하나의 Source Bundle**(`source.md`/`extracted.md`/`manifest.md`/`attachments/`).
@@ -116,6 +123,7 @@ ysda-life-harness/
 - `README.md` (구조 개요)
 - `AGENTS.md` (도메인 목록·정책)
 - `harness/config/vault_config.example.yaml` (도메인→경로 매핑)
+- `harness/contracts/structure_sync_contract.md` (구조 동기화 체크리스트)
 - `harness/contracts/inbox_io_contract.md` (라우팅 계약)
 - `harness/prompts/process_inbox.md` (시스템 프롬프트)
 - `harness/templates/`, `harness/schemas/` (관련 템플릿·스키마)

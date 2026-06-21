@@ -23,6 +23,8 @@
 - [ ] `README.md`가 Harness Core vs Private Vault, 폴더 의미, 워크플로우를 설명한다.
 - [ ] `AGENTS.md`에 운영 규칙(언어 한국어 기본, 개인 데이터 비노출, 도메인 추상화 등)이 반영됐다.
 - [ ] 구조 변경 시 README/AGENTS/contracts/prompts/templates/schemas/examples/tests가 함께 갱신됐다.
+- [ ] `harness/contracts/structure_sync_contract.md`가 최신 동기화 대상과 완료 기준을 담는다.
+- [ ] `docs/obsidian_startup_dashboard_setup.md`와 sample dashboard가 `Today / Next 3 / Attention` 분리 원칙을 반영한다.
 
 ## 5. 도메인 경로 매핑 존재 (Domain path mapping)
 - [ ] `harness/config/vault_config.example.yaml`이 존재하고 도메인→경로 매핑을 담는다.
@@ -38,9 +40,15 @@
 ## 빠른 검증 명령
 ```bash
 grep -rinE "을왕리|페낭|파트장|통관|음주|무호흡|인센티브|simpsonys|youngsoo" \
-  harness examples docs tests README.md AGENTS.md || echo "CLEAN"
+  harness examples docs tests README.md AGENTS.md \
+  | grep -vE "docs/(harness-core-checklist|migration-private-vault-separation)\.md|tests/harness_smoke_test\.md" \
+  || echo "CLEAN"
 grep -rinE "file:///|[A-Za-z]:/(Harness|Obsidian|Users)" \
-  harness examples docs tests README.md AGENTS.md || echo "NO ABSOLUTE PATHS"
+  harness examples docs tests README.md AGENTS.md \
+  | grep -vE "docs/(harness-core-checklist|migration-private-vault-separation)\.md|tests/harness_smoke_test\.md" \
+  || echo "NO ABSOLUTE PATHS"
+grep -rinE '(fresh|stale) ·' \
+  harness examples docs tests README.md AGENTS.md || echo "NO INTERNAL STATUS PILLS"
 git status --porcelain | grep -E "^\?\?|^ M" | grep -vE "^...(harness/|examples/|docs/|tests/|README|AGENTS|CHANGELOG|ROADMAP|STATUS|\.gitignore)" \
   && echo "REVIEW: non-core paths staged" || echo "ONLY CORE TRACKED"
 ```

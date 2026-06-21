@@ -21,6 +21,7 @@ status: stable
 *   **입력 도구 비중 최소화**: 외부 캡처 도구(필기 앱, 노트 앱, 챗봇, 모바일 메모 등)는 단지 캡처 도구입니다. 폴더 구조를 입력 도구별로 과설계하지 말고, 내용 중심으로 라우팅합니다.
 *   **허용 입력 타입**: markdown, plain text, image, screenshot, spreadsheet, CSV / TSV, PDF, exported report, notification capture, chat transcript.
 *   **Inbox queue rule**: `<inbox>/`는 미처리 입력만 두는 공간입니다. `<inbox>/processed`는 운영상 사용하지 않습니다. 단, `<inbox>/tmp/` 폴더 하위의 `.md` 파일들은 임시 저장소로 간주되어 분석 및 정리 대상에서 예외 처리(Ignore)됩니다.
+*   **Deprecated folder rule**: 과거식 inbox, journal, work, project, travel, knowledge, personal 폴더는 신규 출력 대상으로 사용하지 않습니다. 내용이 발견되면 Domain Intake Gate를 통과시켜 canonical 도메인 키로 이관합니다.
 
 ## 1A. Artifact Source Policy
 
@@ -31,6 +32,7 @@ status: stable
 | **Processed Note** | Status, Log, Weekly, Monthly, Dashboard, Action, Risk 등 | `<sources>`의 `source.md`, `extracted.md`, `manifest.md`로 역추적 가능해야 함 |
 | **Evidence Link** | 결론의 근거를 검증할 수 있는 링크 | 사용자 검증 가능성이 최우선 |
 | **Source Archive** | 원본과 파생 raw 자료를 보관하는 공간 | `<sources>/YYYY/YYYY-MM/YYYYMMDD_HHMM_domain_short-topic/` 구조 유지 |
+| **Standing Reference Archive** | 처리 이벤트가 아니라 계속 남길 원본 코퍼스 | `<archive>/<corpus>/` 구조 유지. Source Bundle과 혼동 금지 |
 
 ### 권장 보관 구조
 
@@ -49,6 +51,10 @@ status: stable
          ├─ manifest.md
          └─ attachments/
             └─ original-or-renamed-attachment.ext
+
+<archive>/
+├─ corpus-name/
+└─ README.md
 ```
 
 ### 파일명 규칙
@@ -72,6 +78,7 @@ status: stable
 | **action_board** | 작고 구체적인 실행 항목 | `dashboard/action_board.md` | 프로젝트 백로그를 배제하고 Life OS 단위의 핵심 Actions 및 이번 주 실행 항목 위주로 누적. |
 | **risk_board** | 탐지된 리스크 신호 및 대응방안 | `dashboard/risk_board.md` | 리스크가 크지 않다면 리스트에 한 줄로 누적하고, 치명적인 리스크만 개별 파일로 분리하여 보드에 링크. |
 | **life_dashboard** | 현재 포커스 및 핵심 지표 | `dashboard/life_dashboard.md` | 이번 주 핵심 기준, 수면/건강 리스크, 회사 업무 리스크 등 핵심 상태를 동기화. 도메인별 진입점은 랜덤 요약이 아니라 각 **Status Note 링크**를 우선 사용. |
+| **startup_cockpit** | 매일 열리는 첫 화면 | `dashboard/life_dashboard.canvas` 또는 fallback `dashboard/life_dashboard.md` | `Today`, `Next 3`, `Attention`을 분리하고, 내부 상태값 대신 `Last updated` 같은 사용자-facing 문구를 사용. |
 | **review_board** | 작성된 주간/월간/도메인 회고 링크 | `dashboard/review_board.md` | 새로 생성된 Weekly/Monthly Review 및 Domain Note(Status, Principle 등) 파일의 링크를 보드에 추가하여 추적 가능하게 함. |
 
 ---
@@ -169,12 +176,24 @@ status: stable
 *   `<inbox>/latest_md.md`에서 텍스트를 처리한 후, 분석이 완전히 끝나고 라우팅 대상 파일에 적용되기 전까지는 원본 메모 내용을 파괴하거나 삭제하지 마십시오.
 *   처리 완료 후에는 원본 텍스트, 첨부파일, 추출본을 `<sources>/` Source Bundle로 이동/복사하여 안전하게 보관하십시오.
 *   `<inbox>/latest_md.md`는 성공적으로 처리되면 비웁니다.
-*   `<inbox>/attachments/`에는 처리 완료된 orphan 파일을 남기지 않습니다. 단, Source Bundle에 안전하게 보관되기 전에는 삭제/이동하지 않습니다.
+*   `<inbox>/raw/` 및 `<inbox>/attachments/`에는 처리 완료된 queue 파일이나 orphan 파일을 남기지 않습니다. 단, Source Bundle에 안전하게 보관되기 전에는 삭제/이동하지 않습니다.
+*   `<inbox>/tmp/`는 임시 저장 예외이므로 자동 정리하지 않습니다.
 *   **추적성 보장 (Traceability Link)**: 처리 완료 후, 해당 주차 주간 리뷰의 `## 수집 근거 및 원천 링크 (Raw References)` 섹션에 Source Bundle의 `source.md`, `extracted.md`, 필요 시 `manifest.md` 위키링크를 기입하여 결론의 근거를 보존해야 합니다.
 *   월간 리뷰의 `## 주간 회고 링크 (Weekly References)`에는 연결된 주간 리뷰 목록을 반드시 기입합니다.
 *   비텍스트 입력의 경우 `extracted.md`만 남기고 Original Artifact를 잃어버리면 **추적성 실패**로 간주합니다.
 *   **Mermaid 문법 및 렌더링 무결성 검증**: 새로 생성하거나 수정한 모든 마크다운 파일 내의 Mermaid 다이어그램은 문법적 무결성을 자체 검증하여 렌더링 오류가 없음을 확실히 점검한 후 반영을 마무리하십시오.
 
+### G-1. Obsidian Refresh Bridge 규칙
+
+Harness의 파일 작업은 로컬 Markdown 파일시스템과 Git을 canonical source of truth로 사용합니다. Obsidian URI나 Advanced URI는 UI control bridge로만 사용합니다.
+
+1. Source Bundle 생성, 첨부파일 이동/복사, 도메인 노트 생성/수정/삭제처럼 파일/폴더 목록이 바뀐 batch operation이 성공하면 마지막에 File Explorer refresh를 한 번만 실행할 수 있습니다.
+2. 파일마다 refresh를 반복 실행하지 않습니다.
+3. refresh 실패는 인박스 처리 실패로 간주하지 않습니다. 경고와 수동 fallback을 남기고 처리를 완료합니다.
+4. URI bridge로 전체 Markdown 생성, YAML/frontmatter 수정, raw 파일 이동, batch note update를 수행하지 않습니다.
+5. primary output note가 명확한 경우에만 선택적으로 해당 노트를 열 수 있습니다.
+
 ### H. 사용자 언어 및 README 동기화 규약 (User Language & README Sync Contract)
 1.  **사용자 대면 한국어 기본 규칙**: 사용자가 읽는 모든 최종 답변, 분석 보고서, 새로 작성되는 Markdown 문서, 회고록 및 대시보드 요약 텍스트는 **자연스러운 한국어**로 작성되어야 합니다. 기술 용어(Source Bundle, frontmatter 등)나 파일명, 식별자, 코드 등은 표준 영어 표기를 유지합니다.
-2.  **README.md 동기화 의무**: 에이전트는 폴더 구조 변경, 새로운 도메인 추가, 소스 번들 메타데이터 키 변경, 또는 템플릿의 변형 등 시스템 구조와 관련된 작업을 수행한 경우, 동일 작업 범위 내에서 반드시 루트 `README.md`와 `AGENTS.md`를 점검하고 업데이트하여 문서의 최신성을 유지해야 합니다.
+2.  **Structure Sync 의무**: 에이전트는 폴더 구조 변경, 새로운 도메인 추가, 소스 번들 메타데이터 키 변경, 또는 템플릿 변형 등 시스템 구조와 관련된 작업을 수행한 경우, 동일 작업 범위 내에서 `harness/contracts/structure_sync_contract.md`를 기준으로 README, AGENTS, config, contracts, prompts, templates, schemas, examples, tests를 함께 점검하고 업데이트해야 합니다.
+3.  **README.md 단독 갱신 금지**: README는 최상위 매뉴얼이지만 단일 진실 공급원이 아닙니다. 구조 변경이 있으면 README와 실행 계약서/프롬프트가 같은 라우팅 규칙을 말해야 합니다.

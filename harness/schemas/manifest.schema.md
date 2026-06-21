@@ -20,6 +20,7 @@ status: stable
 | `bundle_root` | path | Source Bundle 루트 |
 | `source_path` | path | `source.md` 경로 |
 | `extracted_path` | path | `extracted.md` 경로 (없으면 빈 값) |
+| `archive_refs` | list[path] | standing reference archive와 연결된 원본 코퍼스 경로 (없으면 빈 list) |
 | `processed_into` | list[path] | 라우팅된 대상 노트들 |
 | `status` | enum | `processed` \| `partial` \| `blocked` |
 | `missing_attachment_warning` | string | 누락 첨부 경고 (없으면 `""`) |
@@ -29,7 +30,7 @@ status: stable
 | :--- | :--- | :--- |
 | `operational_value` | enum | `high` \| `medium` \| `low` |
 | `routing_decision` | enum | `existing_domain` \| `existing_domain_reference` \| `existing_domain_topic` \| `existing_domain_log` \| `existing_domain_status` \| `merge_existing_note` \| `new_subdomain_candidate` \| `new_top_level_domain_candidate` \| `source_only_archive` \| `user_confirmation_required` |
-| `primary_domain` | domain-key | `health` \| `finance` \| `family` \| `work_boundary` \| `projects` \| `learning` \| `ysda` \| `retirement` |
+| `primary_domain` | domain-key | `health` \| `finance` \| `family` \| `work_boundary` \| `projects` \| `learning` \| `ysda` \| `retirement` \| optional extension such as `lifeadmin` |
 | `secondary_domains` | list[domain-key] | 교차 영향 도메인 |
 | `note_type` | enum | `status` \| `log` \| `principle` \| `decision` \| `risk` \| `topic` \| `reference` \| `source_only` |
 | `route_reason` | string | 라우팅 근거 |

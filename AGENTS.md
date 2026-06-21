@@ -11,9 +11,10 @@
 1. **사용자 대면 기본 언어는 한국어다.** 최종 답변, 생성/수정되는 Markdown, 보고서, 회고록, 대시보드 등 사용자가 읽는 텍스트는 명시적 요청이 없는 한 자연스러운 한국어로 작성한다.
 2. **기술 용어는 영어 유지 가능.** Source Bundle, Domain Intake Gate, Status, Log, frontmatter, template, prompt 등 표준 용어와 파일명/YAML 키/코드/식별자는 영문 그대로 둔다.
 3. **사적 노트 내용을 노출하지 않는다.** harness core(공유 영역)에 실제 개인 데이터(건강 수치, 금액, 가족/회사 사건, 실명 등)를 옮기거나 예시로 박제하지 않는다.
-4. **사적 폴더 구조를 하드코딩하지 않는다.** 절대 경로(`D:/...`, `file:///...`) 금지.
+4. **사적 폴더 구조를 하드코딩하지 않는다.** 절대 경로(`<absolute-vault-path>`, `<file-uri>`) 금지.
 5. **구체 폴더명보다 도메인 추상화를 우선한다.** 도메인은 키(`health`, `finance`, …)로 참조하고 실제 경로는 `vault_config.local.yaml`에서 해석한다.
 6. **도메인 구조를 바꿀 때는 함께 갱신한다.** README, AGENTS, `harness/config`, contracts, prompts, templates, schemas, examples, tests를 동일 작업 내에서 동기화한다 (README §5).
+   - Canonical 체크리스트는 `harness/contracts/structure_sync_contract.md`이다.
 7. **Harness Core는 재사용 가능하고 개인 데이터가 없어야 한다.** 특정인의 실제 데이터에 의존하지 않는다.
 8. **Private Vault는 런타임 데이터 타깃이며 harness의 일부가 아니다.** 사적 데이터는 절대 커밋하지 않는다.
 9. **생성된 산출물은 영구 기록으로 확정하기 전에 검토 대상으로 다룬다.** inbox 비우기 등 비가역 단계는 보존·라우팅 검증 후에만 수행한다.
@@ -53,6 +54,7 @@
 7. **도메인 운영 모델 (6종 노트)**: Status / Log / Principle / Decision / Risk / Topic(Project). 라우팅 시 Status·Log 존재 여부를 먼저 확인해 없으면 생성, 있으면 갱신/append.
 8. **추적성·증거 의무**: 모든 요약은 원본까지 위키링크로 역추적 가능해야 한다. `Dashboard → Status → Evidence → Log → Weekly/Monthly → Source Bundle`.
 9. **Inbox 예외**: `inbox/tmp/**/*.md`는 scratch로 분석/정리 대상에서 제외.
+10. **Startup Cockpit 원칙**: 매일 여는 대시보드는 `Today`, `Next 3`, `Attention`을 분리하고, 내부 상태값(`fresh`, `stale`)보다 `Last updated` 같은 사용자-facing 문구를 사용한다.
 
 ---
 
@@ -109,4 +111,4 @@
 
 ## 6. 동기화 의무 (Sync Contract)
 
-폴더 구조·도메인·소스 번들 메타데이터·템플릿·스키마 등 구조 변경 시, 동일 작업 내에서 README §5의 동기화 대상(README/AGENTS/config/contracts/prompts/templates/schemas/examples/tests)을 함께 점검·갱신한다. 싱크 불일치는 버그로 간주하고 즉시 패치한다.
+폴더 구조·도메인·소스 번들 메타데이터·템플릿·스키마 등 구조 변경 시, 동일 작업 내에서 `harness/contracts/structure_sync_contract.md`의 동기화 대상(README/AGENTS/config/contracts/prompts/templates/schemas/examples/tests)을 함께 점검·갱신한다. 싱크 불일치는 버그로 간주하고 즉시 패치한다.

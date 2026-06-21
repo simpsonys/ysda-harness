@@ -2,14 +2,15 @@
 type: source_manifest
 source_id: YYYYMMDD_HHMM_domain_short-topic
 created_at: YYYY-MM-DD HH:MM
-original_inbox_path: 00_Inbox/latest_md.md
+original_inbox_path: <inbox>/latest_md.md
 attachment_paths:
-  - 00_Inbox/attachments/original-attachment.ext
-bundle_root: 05_Sources/YYYY/YYYY-MM/YYYYMMDD_HHMM_domain_short-topic
-source_path: 05_Sources/YYYY/YYYY-MM/YYYYMMDD_HHMM_domain_short-topic/source.md
-extracted_path: 05_Sources/YYYY/YYYY-MM/YYYYMMDD_HHMM_domain_short-topic/extracted.md
+  - <inbox>/attachments/original-attachment.ext
+bundle_root: <sources>/YYYY/YYYY-MM/YYYYMMDD_HHMM_domain_short-topic
+source_path: <sources>/YYYY/YYYY-MM/YYYYMMDD_HHMM_domain_short-topic/source.md
+extracted_path: <sources>/YYYY/YYYY-MM/YYYYMMDD_HHMM_domain_short-topic/extracted.md
+archive_refs: []
 processed_into:
-  - 20_Weekly/YYYY-Www.md
+  - <weekly>/YYYY-Www.md
 status: processed
 missing_attachment_warning: ""
 
@@ -21,7 +22,7 @@ domain_intake:
   secondary_domains: []
   note_type: status / log / principle / decision / risk / topic / reference / source_only
   route_reason: ""
-  merge_target: ""  # e.g., 50_Family/생활_운영_레퍼런스.md
+  merge_target: ""  # e.g., <family>/생활_운영_레퍼런스.md
   new_domain_candidate: ""
   source_only_reason: ""
   user_confirmation_required: false
@@ -30,10 +31,10 @@ domain_intake:
   lifeadmin_candidate:
     is_candidate: false
     category: identity_account / household_admin / device_equipment_specs / insurance_warranty_subscription / shopping_comparison / logistics_transport / info_links / home_infrastructure / legal_tax_admin / family_admin_tasks / personal_records
-    interim_route: ""  # e.g., 50_Family/생활_운영_레퍼런스.md
+    interim_route: ""  # e.g., <family>/생활_운영_레퍼런스.md
     promotion_signal: false
     promotion_reason: ""
-    future_domain_candidate: 55_LifeAdmin
+    future_domain_candidate: lifeadmin
 ---
 
 # Source Manifest - <source_id>

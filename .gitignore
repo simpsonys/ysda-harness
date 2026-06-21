@@ -24,6 +24,7 @@ vault_config.local.yaml
 # Anchored to repo root (leading slash) so identically-named folders
 # under examples/sample_vault/ are NOT ignored.
 /00_Inbox/
+/04_Archive/
 /05_Sources/
 /20_Weekly/
 /25_Monthly/

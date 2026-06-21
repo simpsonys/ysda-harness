@@ -28,14 +28,28 @@
 - [ ] `learning` 레퍼런스로 라우팅(또는 확장 후보로 표시)한다.
 - [ ] 확장 후보가 3개 미만이면 독립 도메인을 신설하지 않는다.
 
+## 시나리오 4 — Startup Cockpit
+입력: `examples/sample_vault/_dashboard/life_dashboard.md`
+- [ ] `Today`, `Next 3`, `Attention`이 분리되어 있다.
+- [ ] 사용자 화면에 내부 상태값(`fresh`, `stale`)이 주요 문구로 노출되지 않는다.
+- [ ] 갱신 시각은 `Last updated ...` 형식으로 표시된다.
+- [ ] 샘플 내용은 모두 가짜 데이터다.
+
 ## 정적 검증 (Static checks)
 - [ ] `harness/`, `examples/`, `docs/`, `tests/` 어디에도 실제 개인 데이터가 없다 (아래 grep).
 - [ ] 하드코딩된 절대 vault 경로가 없다.
 
 ```bash
 # 개인 데이터 마커 스캔 (harness core 영역)
-grep -rinE "을왕리|페낭|파트장|통관|음주|무호흡|인센티브|simpsonys|youngsoo" harness examples docs tests README.md AGENTS.md || echo "CLEAN"
+grep -rinE "을왕리|페낭|파트장|통관|음주|무호흡|인센티브|simpsonys|youngsoo" harness examples docs tests README.md AGENTS.md \
+  | grep -vE "docs/(harness-core-checklist|migration-private-vault-separation)\.md|tests/harness_smoke_test\.md" \
+  || echo "CLEAN"
 
 # 절대 경로 스캔
-grep -rinE "file:///|[A-Za-z]:/(Harness|Obsidian|Users)" harness examples docs tests README.md AGENTS.md || echo "NO ABSOLUTE PATHS"
+grep -rinE "file:///|[A-Za-z]:/(Harness|Obsidian|Users)" harness examples docs tests README.md AGENTS.md \
+  | grep -vE "docs/(harness-core-checklist|migration-private-vault-separation)\.md|tests/harness_smoke_test\.md" \
+  || echo "NO ABSOLUTE PATHS"
+
+# 사용자-facing cockpit 문구 스캔
+grep -rinE '(fresh|stale) ·' examples docs README.md AGENTS.md harness || echo "NO INTERNAL STATUS PILLS"
 ```

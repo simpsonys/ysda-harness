@@ -30,6 +30,8 @@ vault:
 domains:
   inbox:
     path: "00_Inbox"
+  archive:
+    path: "04_Archive"
   sources:
     path: "05_Sources"
   weekly:
